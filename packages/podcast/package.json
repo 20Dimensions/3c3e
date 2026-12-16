@@ -1,0 +1,53 @@
+{
+    "name": "@20dimensions/3c3e-podcast",
+    "version": "0.1.0",
+    "description": "3c3e (<>) podcast plugin — RSS 2.0 + Apple Podcasts + Podcasting 2.0 feed generator, Liquid tags/filters, HTTP 206 local audio streaming, guardrails & CLI",
+    "homepage": "https://3c3e.de",
+    "private": true,
+    "type": "module",
+    "license": "UNLICENSED",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/20Dimensions/3c3e.git",
+        "directory": "packages/podcast"
+    },
+    "engines": {
+        "node": ">=20.0.0"
+    },
+    "files": [
+        "dist",
+        "README.md"
+    ],
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        }
+    },
+    "bin": {
+        "3c3e-podcast": "./dist/cli.js"
+    },
+    "scripts": {
+        "dev": "tsc --watch",
+        "build": "tsc",
+        "test": "vitest run",
+        "test:watch": "vitest"
+    },
+    "dependencies": {
+        "gray-matter": "^4.0.3",
+        "music-metadata": "^10.6.0"
+    },
+    "peerDependencies": {
+        "liquidjs": ">=10.0.0",
+        "vite": ">=5.0.0"
+    },
+    "devDependencies": {
+        "@types/node": "^25.3.5",
+        "liquidjs": "^10.24.0",
+        "typescript": "^5.9.3",
+        "vite": "^5.4.11",
+        "vitest": "^4.1.0"
+    }
+}

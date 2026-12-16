@@ -1,0 +1,33 @@
+{
+  "slug": "packages/image",
+  "meta": {
+    "title": "@20dimensions/3c3e-image — Responsive AVIF/WebP Pipeline",
+    "description": "Sharp-powered {% optimized_image %} Liquid tag and Vite plugin for AVIF/WebP generation, art-direction presets, and CLS prevention."
+  },
+  "page": {
+    "title": "Responsive Images with Sharp",
+    "lead": "The `{% optimized_image %}` Liquid tag processes local images on the fly during `vite dev` and compiles responsive AVIF and WebP `<picture>` sets in `vite build`."
+  },
+  "sections": {
+    "install": {
+      "title": "Package",
+      "body": "The source lives in `packages/image` in the repository. The `liquidImagePlugin()` function registers the plugin with Vite."
+    },
+    "config": {
+      "title": "Plugin Configuration",
+      "body": "Configure output formats, quality, multipliers, and intrinsic dimension injection in `vite.config.js`."
+    },
+    "tag": {
+      "title": "Tag Usage & Liquid Expressions",
+      "body": "Pass quoted paths, dynamic Liquid variables, or filters as the first argument, followed by any standard HTML attribute."
+    },
+    "presets": {
+      "title": "Art Direction & Aspect Ratio Presets",
+      "body": "Define named presets with per-breakpoint media queries, target widths, crop `aspectRatio` values, and Sharp focal position hints."
+    },
+    "guardrail": {
+      "title": "Unoptimized Image Guardrail",
+      "body": "When `warnUnoptimizedImages` is enabled, the builder flags raw local raster `<img>` tags that skip `{% optimized_image %}` so no oversized PNG slips into production."
+    }
+  }
+}

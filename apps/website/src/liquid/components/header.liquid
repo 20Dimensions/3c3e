@@ -1,0 +1,29 @@
+{% capture nav_links %}
+  <a href="{{ 'docs-core' | page_url }}"{% if currentIdentifier == 'docs-core' %} aria-current="page"{% elsif currentIdentifier contains 'docs-' %} aria-current="location"{% endif %}>{{ i18n.nav.docs }}</a>
+  <a href="{{ 'packages' | page_url }}"{% if currentIdentifier == 'packages' %} aria-current="page"{% endif %}>{{ i18n.nav.packages }}</a>
+  <a href="{{ 'ai-guide' | page_url }}"{% if currentIdentifier == 'ai-guide' %} aria-current="page"{% endif %}>{{ i18n.nav.ai_guide }}</a>
+  <a href="{{ 'showcase' | page_url }}"{% if currentIdentifier == 'showcase' %} aria-current="page"{% endif %}>{{ i18n.nav.showcase }}</a>
+{% endcapture %}
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="{{ 'home' | page_url }}" aria-label="3c3e — {{ i18n.nav.home_label }}">
+      {% render 'brand-mark', size: 32 %}
+      <span class="brand-wordmark">3c3e</span>
+    </a>
+    <nav class="primary-nav" aria-label="{{ i18n.nav.aria_label }}">{{ nav_links }}</nav>
+    <div class="header-actions">
+      <a class="github-link" href="{{ globals.repoUrl }}" target="_blank" rel="noopener noreferrer" aria-label="{{ i18n.nav.github_label }}">
+        {% icon 'github', width: '20', height: '20' %}
+        <span>GitHub</span>
+        {% icon 'arrow-up-right', width: '14', height: '14' %}
+      </a>
+      <button type="button" class="mobile-nav-btn" data-mobile-nav-toggle aria-expanded="false" aria-controls="mobile-nav-panel" aria-label="{{ i18n.nav.menu_toggle }}">
+        {% icon 'menu', width: '22', height: '22', class: 'icon-menu' %}
+        {% icon 'close', width: '22', height: '22', class: 'icon-close' %}
+      </button>
+    </div>
+  </div>
+  <div class="mobile-nav-panel" id="mobile-nav-panel" hidden>
+    <nav class="container" aria-label="{{ i18n.nav.mobile_aria_label }}">{{ nav_links }}</nav>
+  </div>
+</header>

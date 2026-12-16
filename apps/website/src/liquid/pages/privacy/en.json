@@ -1,0 +1,28 @@
+{
+  "slug": "privacy",
+  "meta": {
+    "title": "Privacy Policy — 3c3e",
+    "description": "Privacy policy pursuant to GDPR for 3c3e.de."
+  },
+  "page": {
+    "title": "Privacy Policy",
+    "phone_label": "Phone",
+    "s1_title": "1. Privacy at a glance",
+    "s1_general_title": "General information",
+    "s1_general_body": "The following notes provide a simple overview of what happens to your personal data when you visit 3c3e.de. This documentation site is compiled as static HTML and uses no analytics trackers or advertising cookies.",
+    "s1_collection_title": "Data processing on this website",
+    "s1_collection_body": "Technical server access logs (such as IP address, timestamp, and browser user-agent) may be processed temporarily by our static hosting infrastructure to deliver the website reliably and securely (Art. 6(1)(f) GDPR). Any manual theme preference (light or dark) is stored strictly locally in your browser via localStorage.",
+    "s2_title": "2. Controller",
+    "s2_intro": "The controller responsible for data processing on this website is:",
+    "s3_title": "3. SSL / TLS encryption",
+    "s3_body": "This site uses SSL/TLS encryption for security reasons and to protect data transmission.",
+    "s4_title": "4. Your rights under GDPR",
+    "s4_body": "You have the right at any time to receive free information about the origin, recipient, and purpose of your stored personal data, as well as the right to rectification, restriction of processing, erasure, data portability, objection pursuant to Art. 21 GDPR, and the right to lodge a complaint with a competent supervisory authority.",
+    "hosting_title": "Hosting by Cloudflare",
+    "hosting_body": "Cloudflare serves the site and processes the IP address, time of access, requested URL and browser information. Data may be processed outside the European Economic Area.",
+    "forms_title": "Forms and GitHub",
+    "forms_body": "Questions, site submissions and package suggestions are drafted in your browser. This site does not store entries on its server. Opening a draft on GitHub sends the entries to GitHub in the URL, which may remain in your browsing history. Submitting the issue publishes the text under your GitHub profile. Please leave out confidential information.",
+    "cloudflare": "Cloudflare privacy policy",
+    "github": "GitHub privacy statement"
+  }
+}

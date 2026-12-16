@@ -1,0 +1,9 @@
+{%- assign parts = text | split: '`' -%}
+{%- for part in parts -%}
+  {%- assign isCode = forloop.index0 | modulo: 2 -%}
+  {%- if isCode == 1 -%}
+    <code>{{ part | escape }}</code>
+  {%- else -%}
+    {{ part | escape }}
+  {%- endif -%}
+{%- endfor -%}

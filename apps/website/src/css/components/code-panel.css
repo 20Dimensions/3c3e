@@ -1,0 +1,146 @@
+.code-panel {
+  color-scheme: only dark;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  border: 1px solid var(--code-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  accent-color: var(--phosphor);
+
+  & .code-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 2.65rem;
+    padding: 0 0.75rem;
+    background: var(--code-header-bg);
+    border-bottom: 1px solid var(--code-border);
+  }
+
+  & .code-panel-title {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--code-muted);
+  }
+
+  & .code-tabs {
+    display: flex;
+    align-items: stretch;
+    gap: 0.25rem;
+    overflow-x: auto;
+  }
+
+  & .code-tab {
+    padding: 0.65rem 0.7rem;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--code-muted);
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--code-ink);
+    }
+
+    &[aria-selected="true"] {
+      color: #ffffff;
+      border-bottom-color: var(--phosphor);
+    }
+  }
+
+  & .code-panel-body {
+    padding: 1rem 1.15rem;
+    overflow-x: auto;
+
+    & pre {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.835rem;
+      line-height: 1.62;
+      color: var(--code-ink);
+    }
+
+    & code {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      color: inherit;
+    }
+  }
+
+  & .tok-kw {
+    color: #ffab88;
+  }
+
+  & .tok-fn {
+    color: #d2a8ff;
+  }
+
+  & .tok-str {
+    color: #bde9cd;
+  }
+
+  & .tok-lit {
+    color: #9ed2ec;
+  }
+
+  & .tok-cmt {
+    color: var(--code-muted);
+  }
+
+  & .tok-tag {
+    color: var(--phosphor);
+  }
+
+  & .tok-attr {
+    color: #9ed2ec;
+  }
+
+  & .tok-ok {
+    color: var(--phosphor);
+    font-weight: 600;
+  }
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+
+  & .copy-icon-done {
+    display: none;
+    color: var(--phosphor);
+  }
+
+  &.is-copied {
+    & .copy-icon-default {
+      display: none;
+    }
+
+    & .copy-icon-done {
+      display: inline-flex;
+    }
+  }
+}
+
+.code-panel .copy-btn {
+  border-color: var(--code-border);
+  color: var(--code-muted);
+
+  &:hover {
+    color: #ffffff;
+    border-color: #485466;
+  }
+}

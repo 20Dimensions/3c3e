@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <title>3c3e</title>
+  <style>
+    .f { fill: #059669; }
+    .b { fill: #34D399; }
+    @media (prefers-color-scheme: dark) {
+      .f { fill: #10B981; }
+      .b { fill: #6EE7B7; }
+    }
+  </style>
+  <polygon class="b" points="15.5,38 18.7,31.5 46.5,2 46.5,21 43.5,27.5 43.5,8.5"/>
+  <polygon class="b" points="26.5,45 31.2,39.8 46.5,55.5 46.5,74.5 43.5,81 43.5,63"/>
+  <polygon class="f" points="43.5,8.5 15.5,38 15.5,52 43.5,81 43.5,63 26.5,45 43.5,27.5"/>
+  <polygon class="b" points="50.5,19 78.8,48.5 81.8,55 53.5,25.5 53.5,44.5 50.5,38"/>
+  <polygon class="b" points="70.5,62 65.8,56.8 50.5,72.5 50.5,91.5 53.5,98.5 53.5,79.5"/>
+  <polygon class="f" points="53.5,25.5 81.8,55 81.8,69 53.5,98.5 53.5,79.5 70.5,62 53.5,44.5"/>
+</svg>

@@ -1,0 +1,132 @@
+.compare-section {
+  scroll-margin-top: 5.5rem;
+  padding-block: clamp(2.5rem, 5vw, 3.75rem);
+
+  & + .compare-section {
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  & .compare-header {
+    margin-bottom: 1.75rem;
+
+    & h2 {
+      margin-bottom: 0.55rem;
+    }
+
+    & p {
+      max-width: 60ch;
+      color: var(--ink-muted);
+    }
+  }
+}
+
+.compare-two-col {
+  display: grid;
+  gap: clamp(1.6rem, 4vw, 4rem);
+  margin-bottom: 1.25rem;
+
+  @media (min-width: 780px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.compare-ssg-grid {
+  display: grid;
+  gap: clamp(1.6rem, 4vw, 4rem);
+
+  @media (min-width: 780px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.compare-card,
+.about-card {
+  padding-block: 1.4rem .5rem;
+  border-top: 1px solid var(--border-strong);
+  min-width: 0;
+  overflow-wrap: anywhere;
+
+  & h2,
+  & h3 {
+    margin-bottom: 0.75rem;
+  }
+
+  & p + p {
+    margin-top: 0.75rem;
+  }
+
+  &.compare-card--accent {
+    border-color: var(--accent-border);
+  }
+}
+
+.compare-eyebrow {
+  margin-bottom: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+
+.compare-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+  font-size: 0.935rem;
+  color: var(--ink-secondary);
+
+  & li {
+    position: relative;
+    padding-left: 1.1rem;
+
+    &::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--accent-ink);
+    }
+  }
+}
+
+.not-for-box {
+  padding: 1.5rem;
+  background: var(--bg-subtle);
+  border-left: 3px solid var(--accent-ink);
+
+  & h2 {
+    margin-bottom: 0.65rem;
+  }
+
+  & > p {
+    margin-bottom: 1rem;
+    max-width: 60ch;
+  }
+}
+
+.compare-cta-row {
+  margin-top: 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.about-section {
+  padding-block: clamp(2.5rem, 5vw, 3.75rem) 4.5rem;
+}
+
+.about-grid {
+  display: grid;
+  gap: clamp(1.6rem, 4vw, 4rem);
+
+  @media (min-width: 780px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  & .about-card--wide {
+    @media (min-width: 780px) {
+      grid-column: span 2;
+    }
+  }
+}

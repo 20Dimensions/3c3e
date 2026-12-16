@@ -1,0 +1,33 @@
+{
+  "slug": "pakete/image",
+  "meta": {
+    "title": "@20dimensions/3c3e-image — Responsive AVIF/WebP-Pipeline",
+    "description": "Sharp-basiertes {% optimized_image %}-Tag und Vite-Plugin für AVIF/WebP-Varianten, Art-Direction-Presets und CLS-Schutz."
+  },
+  "page": {
+    "title": "Responsive Bilder mit Sharp",
+    "lead": "Das Liquid-Tag `{% optimized_image %}` verarbeitet lokale Bilder bei `vite dev` direkt im Speicher. Beim Build erzeugt es responsive `<picture>`-Elemente mit AVIF- und WebP-Bildern."
+  },
+  "sections": {
+    "install": {
+      "title": "Paket",
+      "body": "Das Paket liegt unter `packages/image` im Repository. Die Funktion `liquidImagePlugin()` bindet es in Vite ein."
+    },
+    "config": {
+      "title": "Plugin-Konfiguration",
+      "body": "Lege Ausgabeformate, Qualität, Retina-Multiplikatoren und automatische Maße in `vite.config.js` fest."
+    },
+    "tag": {
+      "title": "Tag-Verwendung & Liquid-Ausdrücke",
+      "body": "Akzeptiert feste Dateipfade genauso wie Liquid-Variablen und -Filter als Quelle, gefolgt von beliebigen HTML-Attributen."
+    },
+    "presets": {
+      "title": "Art-Direction-Presets",
+      "body": "Definiere benannte Presets mit Breakpoint-Media-Queries, Zielbreiten, festem `aspectRatio`-Zuschnitt und Sharp-Fokuspunkt."
+    },
+    "guardrail": {
+      "title": "Build-Guardrail für unoptimierte Bilder",
+      "body": "Mit `warnUnoptimizedImages: true` meldet der Build lokale `<img>`-Tags, die du ohne `{% optimized_image %}` eingebunden hast."
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "imprint",
+  "meta": {
+    "title": "Imprint — 3c3e",
+    "description": "Legal notice and provider information for 3c3e.de."
+  },
+  "page": {
+    "title": "Imprint",
+    "contact_title": "Contact",
+    "phone_label": "Phone",
+    "responsible_title": "Responsible for content",
+    "intro": "Provider under Section 5 of the German Digital Services Act (DDG)"
+  }
+}

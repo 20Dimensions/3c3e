@@ -1,0 +1,32 @@
+<section class="guardrails-section" aria-labelledby="guardrails-heading">
+  <div class="container">
+    <div class="guardrail-header">
+      <div>
+        <h2 id="guardrails-heading">{{ i18n.guardrails.heading }}</h2>
+        <p>{{ i18n.guardrails.lead }}</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="{{ i18n.guardrails.filter_label }}" data-guardrail-filters hidden>
+        {% assign categories = 'all,routing,seo,plugins' | split: ',' %}
+        {% for category in categories %}
+          <button type="button" class="filter-btn" aria-pressed="{{ forloop.first }}" data-filter="{{ category }}">{{ i18n.guardrails.filters[category] | escape }}</button>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="guardrail-grid" data-guardrail-grid>
+      {% for rule in i18n.guardrails.rules %}
+        <details class="guardrail-rule" data-category="{{ rule.category }}">
+          <summary>
+            <span class="rule-index" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+            {{ rule.title | escape }}
+            {% icon 'chevron-down', width: '17', height: '17' %}
+          </summary>
+          <div class="rule-description">
+            <code>{{ rule.code | escape }}</code>
+            <span class="guardrail-severity{% if rule.level == 'fatal' %} is-fatal{% endif %}">{{ rule.levelLabel | escape }}</span>
+            <p>{% render 'inline-code', text: rule.desc %}</p>
+          </div>
+        </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>

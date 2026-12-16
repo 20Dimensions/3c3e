@@ -1,0 +1,16 @@
+{
+    "about": {
+        "title": "Über diese Demo",
+        "meta": {
+            "title": "Über uns - Static Site Builder Demo",
+            "description": "Erfahren Sie mehr über den Technologie-Stack und die Architektur hinter diesem Demonstration-Playground des Static Site Builders."
+        },
+        "content": "Dieser Playground demonstriert die Funktionen des @20dimensions/liquid-site-builder-Pakets. Er zeigt mehrsprachige Unterstützung, dateibasiertes Routing, Layout-Templates, Partials und automatische Sitemap-Generierung.",
+        "techStack": "Technologie-Stack",
+        "techItems": {
+            "liquid": "LiquidJS Template-Engine",
+            "vite": "Vite Build-Tool-Integration",
+            "i18n": "JSON-basierte Übersetzungen"
+        }
+    }
+}

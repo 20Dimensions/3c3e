@@ -1,0 +1,83 @@
+{
+  "slug": "docs",
+  "meta": {
+    "title": "3c3e Docs — Liquid & Vite Setup, i18n & Guardrails",
+    "description": "Project overview, configuration reference, localized routing, page_url linking, SVG spritemaps, and enterprise build guardrails for @20dimensions/3c3e."
+  },
+  "page": {
+    "title": "Core Documentation",
+    "lead": "Set up 3c3e in Vite, create your first Liquid page and link its language versions."
+  },
+  "table": {
+    "option": "Option",
+    "variable": "Variable",
+    "type": "Type",
+    "default": "Default",
+    "description": "Description"
+  },
+  "sections": {
+    "quickstart": {
+      "title": "Project overview",
+      "body": "The example in the repository shows a bilingual Liquid and Vite site. The packages are local workspaces. They are not yet published on npm."
+    },
+    "structure": {
+      "title": "Project Structure",
+      "body": "Drop a .liquid page under src/liquid/pages/ and it compiles to every detected language in src/liquid/locales/.",
+      "dev_note": "During vite serve, HTML previews are isolated in .liquid-dev/ so production dist/ builds and CI never collide. Always keep dist/, .liquid-dev/, and .liquid-build.lock in .gitignore."
+    },
+    "config": {
+      "title": "Configuration",
+      "body": "Register liquidSitePlugin() in vite.config.js. Only domain and defaultLanguage are required.",
+      "rows": {
+        "domain": "Canonical production origin used in sitemap.xml and hreflang links",
+        "defaultLanguage": "Fallback language code used for root redirects and x-default",
+        "pagesDir": "Directory containing page .liquid templates",
+        "componentsDir": "Directory for partial templates included via {% render %}",
+        "layoutsDir": "Directory for HTML layout shells containing {% block content %}",
+        "localesDir": "Directory for global {lang}.json translation dictionaries",
+        "strictLinks": "Abort the build if broken internal links or missing #anchors exist",
+        "checkAnchors": "Verify every #fragment matches an id or name attribute",
+        "warnDirectLinks": "Warn when hardcoded internal href=\"/de/...\" paths bypass page_url",
+        "checkHead": "Validate <title>, canonical, hreflang=\"x-default\", and duplicates",
+        "checkHeadings": "Verify every rendered page contains exactly one <h1>",
+        "checkJsonLd": "Parse every <script type=\"application/ld+json\"> block",
+        "generator": "Inject <meta name=\"generator\" content=\"3c3e\"> into <head> (false to disable, or custom string)"
+      }
+    },
+    "routing": {
+      "title": "Routing, Identifiers & Translated Slugs",
+      "body": "Assign a stable identifier in frontmatter and colocate {lang}.json files next to index.liquid to translate slugs cleanly without changing template paths."
+    },
+    "linking": {
+      "title": "Resilient Linking with page_url",
+      "body": "Always link internally via page_url so localized slugs, anchor fragments, and cross-language links resolve dynamically."
+    },
+    "context": {
+      "title": "Template Context",
+      "body": "Every page and layout receives the full localized render context automatically.",
+      "rows": {
+        "i18n": "Merged global and page-local translation data for the current language",
+        "lang": "Active language code (for example 'en' or 'de')",
+        "allLangs": "Array of all configured language codes",
+        "canonicalUrl": "Full canonical URL with localized slug",
+        "alternateUrls": "Absolute URL map keyed by language plus x-default",
+        "alternatePaths": "Root-relative path map ideal for header language switchers",
+        "globals": "Static globals passed via vite.config.js",
+        "page": "Frontmatter values of the current page"
+      }
+    },
+    "icons": {
+      "title": "SVG Spritemaps",
+      "body": "Drop monochrome .svg icons into src/icons/ and render them cleanly using the built-in {% icon %} tag with automatic aria-hidden handling."
+    },
+    "redirects": {
+      "title": "Root Redirects & Hosting",
+      "body": "Production builds emit _worker.js for Cloudflare Pages server-side 302 Accept-Language negotiation, plus an instant client fallback in index.html and Netlify _redirects."
+    },
+    "guardrails": {
+      "title": "Enterprise Guardrails",
+      "body": "Twelve compile-time and post-render checks run automatically on every build without extra test setup.",
+      "link_label": "Inspect all 12 guardrails on the home page"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.8rem;
+  font-family: var(--font-display);
+  padding: 0.55rem 1.05rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-size: 0.97rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.btn-primary {
+  background: var(--accent-fill);
+  color: #ffffff;
+
+  &:hover {
+    background: var(--accent-fill-hover);
+    color: #ffffff;
+  }
+}
+
+.btn-secondary {
+  background: var(--bg-surface);
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+
+  &:hover {
+    background: var(--bg-subtle);
+    border-color: var(--ink-muted);
+  }
+}
+
+.inline-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  font: 600 1rem/1.35 var(--font-display);
+  color: var(--ink-primary);
+  text-decoration: none;
+  padding-block: .6rem;
+
+  &:hover { color: var(--accent-ink); text-decoration: underline; }
+}
+
+.hero-actions .source-link { margin-inline: .5rem; }
+.docs-section .source-link { margin: .6rem 1.25rem 0 0; }

@@ -1,0 +1,23 @@
+{
+    "meta": {
+        "title": "Static Site Builder Demo",
+        "description": "Eine Demonstration des @20dimensions/liquid-site-builder"
+    },
+    "nav": {
+        "home": "Startseite",
+        "about": "Über uns",
+        "features": "Funktionen"
+    },
+    "error404": {
+        "title": "404 - Seite nicht gefunden",
+        "message": "Hoppla! Die von Ihnen gesuchte Seite konnte nicht gefunden werden.",
+        "back": "Zurück zur Startseite"
+    },
+    "footer": {
+        "copyright": "© 2026 @20dimensions/liquid-site-builder",
+        "tagline": "Erstellt mit dem Static Site Builder"
+    },
+    "languageSwitcher": {
+        "label": "Sprache"
+    }
+}

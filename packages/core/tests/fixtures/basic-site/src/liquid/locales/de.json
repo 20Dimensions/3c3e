@@ -1,0 +1,18 @@
+{
+    "meta": {
+        "title": "Beispiel-Seite",
+        "description": "Eine Testseite"
+    },
+    "nav": {
+        "home": "Startseite",
+        "about": "Über uns"
+    },
+    "hero": {
+        "title": "Willkommen",
+        "subtitle": "Das ist eine Testseite"
+    },
+    "about": {
+        "title": "Über uns",
+        "content": "Wir sind eine Testseite."
+    }
+}

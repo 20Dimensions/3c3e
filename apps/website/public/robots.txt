@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://3c3e.de/sitemap.xml

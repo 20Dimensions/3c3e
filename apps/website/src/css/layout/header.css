@@ -1,0 +1,111 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg-canvas);
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-display);
+  font-weight: 550;
+
+  & a {
+    text-decoration: none;
+    color: var(--ink-primary);
+  }
+
+  & a:hover, & a[aria-current] {
+    color: var(--accent-ink);
+  }
+}
+
+.header-inner, .header-actions, .brand-link, .github-link {
+  display: flex;
+  align-items: center;
+}
+
+.header-inner {
+  min-height: 4.875rem;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand-link {
+  gap: .35rem;
+  margin-left: -.28rem;
+  font-size: 1.8rem;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -.075em;
+}
+
+.brand-mark {
+  flex-shrink: 0;
+  height: auto;
+
+  & .brand-face { fill: #059669; fill: light-dark(#059669, #10b981); }
+  & .brand-bevel { fill: #34d399; fill: light-dark(#34d399, #6ee7b7); }
+  &.is-monochrome .brand-face { fill: currentColor; }
+  &.is-monochrome .brand-bevel { fill: currentColor; opacity: .45; }
+}
+
+.primary-nav {
+  display: flex;
+  gap: clamp(1.3rem, 2.8vw, 2.75rem);
+  font-size: .96rem;
+
+  & a { padding-block: .6rem; }
+}
+
+.header-actions {
+  gap: .875rem;
+
+  & .mobile-nav-btn {
+    width: 2.15rem;
+    height: 2.5rem;
+    border: 0;
+    color: var(--ink-primary);
+    background: none;
+    cursor: pointer;
+    padding: 0;
+    &:hover { color: var(--accent-ink); }
+  }
+}
+
+.github-link {
+  gap: .38rem;
+  font-size: .94rem;
+}
+
+.mobile-nav-btn, .mobile-nav-panel { display: none; }
+
+@media (max-width: 899px) {
+  .header-inner { min-height: 4.25rem; }
+  .primary-nav, .github-link span, .github-link svg:last-child { display: none; }
+  .github-link { padding: .5rem .3rem; }
+  .header-actions { gap: .45rem; }
+  .brand-link { font-size: 1.55rem; gap: .4rem; }
+  .brand-mark { width: 1.875rem; }
+
+  .mobile-nav-btn {
+    display: grid;
+    place-items: center;
+
+    & .icon-close, &[aria-expanded="true"] .icon-menu { display: none; }
+    &[aria-expanded="true"] .icon-close { display: block; }
+  }
+
+  .mobile-nav-panel:not([hidden]) {
+    display: block;
+    border-top: 1px solid var(--border-subtle);
+
+    & nav {
+      display: grid;
+      padding-block: .65rem;
+    }
+    & a { padding-block: .6rem; }
+  }
+}
+
+@media (max-width: 380px) {
+  .header-actions { gap: .1rem; }
+  .header-inner { gap: .35rem; }
+}

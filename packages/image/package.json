@@ -1,0 +1,49 @@
+{
+    "name": "@20dimensions/3c3e-image",
+    "version": "0.2.0",
+    "description": "3c3e (<>) image plugin — LiquidJS {% optimized_image %} tag + Vite pipeline for responsive AVIF/WebP images using Sharp",
+    "homepage": "https://3c3e.de",
+    "private": true,
+    "type": "module",
+    "license": "UNLICENSED",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/20Dimensions/3c3e.git",
+        "directory": "packages/image"
+    },
+    "engines": {
+        "node": ">=20.0.0"
+    },
+    "files": [
+        "dist",
+        "README.md"
+    ],
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        }
+    },
+    "scripts": {
+        "dev": "tsc --watch",
+        "build": "tsc",
+        "test": "vitest run",
+        "test:watch": "vitest"
+    },
+    "dependencies": {
+        "sharp": "^0.35.0"
+    },
+    "peerDependencies": {
+        "liquidjs": ">=10.0.0",
+        "vite": ">=5.0.0"
+    },
+    "devDependencies": {
+        "@types/node": "^25.3.5",
+        "liquidjs": "^10.24.0",
+        "typescript": "^5.9.3",
+        "vite": "^5.4.11",
+        "vitest": "^4.1.0"
+    }
+}

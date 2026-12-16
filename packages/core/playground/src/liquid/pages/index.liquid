@@ -1,0 +1,35 @@
+{% block head %}
+  <script type="application/ld+json">
+    {{ i18n.schema | json_ld }}
+  </script>
+{% endblock %}
+
+<section class="hero">
+  <div class="container">
+    <h1>{{ i18n.hero.title }}</h1>
+    <p class="hero-subtitle">{{ i18n.hero.subtitle }}</p>
+    <a href="/{{ lang }}/features/" class="btn">{{ i18n.hero.cta }} →</a>
+  </div>
+</section>
+
+<section class="features-preview">
+  <div class="container">
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">{% icon 'arrow-right' %}</div>
+        <h3>{{ i18n.features.items.routing.title }}</h3>
+        <p>{{ i18n.features.items.routing.description }}</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">{% icon 'globe' %}</div>
+        <h3>{{ i18n.features.items.i18n.title }}</h3>
+        <p>{{ i18n.features.items.i18n.description }}</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">{% icon 'check' %}</div>
+        <h3>{{ i18n.features.items.sitemap.title }}</h3>
+        <p>{{ i18n.features.items.sitemap.description }}</p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="ltr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if page.title %}{{ page.title | t }}{% else %}{{ i18n.meta.title }}{% endif %}</title>
+    <meta name="description" content="{% if page.description %}{{ page.description | t }}{% else %}{{ i18n.meta.description }}{% endif %}">
+    <link rel="canonical" href="{{ canonicalUrl }}">
+    {%- for altLang in allLangs -%}
+      <link rel="alternate" hreflang="{{ altLang }}" href="{{ alternateUrls[altLang] }}">
+    {% endfor %}
+    {%- if page.noindex -%}
+      <meta name="robots" content="noindex">
+    {% endif %}
+    {% block head %}{% endblock %}
+    <link rel="stylesheet" href="/src/css/style.css">
+  </head>
+  <body>
+    {% render 'nav' %}
+
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    {% render 'footer' %}
+  </body>
+</html>

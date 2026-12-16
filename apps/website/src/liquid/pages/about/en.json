@@ -1,0 +1,26 @@
+{
+  "slug": "about",
+  "meta": {
+    "title": "About 3c3e – Origins, usage rights and AI",
+    "description": "How 3c3e started in Cologne, what rights apply to its source code and how 20Dimensions uses AI."
+  },
+  "page": {
+    "title": "About 3c3e",
+    "lead": "Built in Cologne out of real client and product launches at 20Dimensions—designed to keep multi-language static websites fast, strict, and maintainable."
+  },
+  "origin": {
+    "title": "Origin & the 0x3C 0x3E name",
+    "body_1": "3c3e takes its name from the ASCII hex codes 0x3C (<) and 0x3E (>): the angle brackets of HTML and Liquid templates. The builder started as internal tooling across 20Dimensions projects including foxable.app, my-relaunch.com, peak-pals.com, wikivents.de, and bodybuildertauben.de.",
+    "body_2": "Three packages cover the work we repeat across projects. Core builds the pages, Image processes photos and Podcast creates RSS feeds."
+  },
+  "funding": {
+    "title": "Usage rights",
+    "body_1": "The source code is public for inspection. Christopher Adels reserves all rights to 3c3e. We currently grant no general license to use, modify or redistribute it.",
+    "body_2": "For permission, contact us using the details in the legal notice. Third-party materials retain their own licenses."
+  },
+  "ai_policy": {
+    "title": "Pragmatic engineering with coding agents",
+    "body_1": "We use AI coding agents extensively during development—which is precisely why 3c3e avoids loose magic and ships an explicit AGENTS.md contract alongside 12 compile-time guardrails.",
+    "body_2": "Automation drafts pages and boilerplate quickly, while strict HTML, heading, #anchor, image, and JSON-LD validation ensures both humans and agents catch regressions before deployment."
+  }
+}

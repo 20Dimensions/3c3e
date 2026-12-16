@@ -1,0 +1,28 @@
+{
+  "slug": "datenschutz",
+  "meta": {
+    "title": "Datenschutzerklärung — 3c3e",
+    "description": "Hinweise zum Datenschutz nach DSGVO für 3c3e.de."
+  },
+  "page": {
+    "title": "Datenschutzerklärung",
+    "phone_label": "Telefon",
+    "s1_title": "1. Datenschutz auf einen Blick",
+    "s1_general_title": "Allgemeine Hinweise",
+    "s1_general_body": "Die folgenden Hinweise geben einen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie 3c3e.de besuchen. Diese Dokumentationsseite besteht aus rein statischem HTML und setzt keine Tracking-Skripte oder Marketing-Cookies ein.",
+    "s1_collection_title": "Datenerfassung auf unserer Website",
+    "s1_collection_body": "Bei jedem Aufruf werden durch die Hosting-Infrastruktur automatisch technische Zugriffsdaten (z. B. Browsertyp, Betriebssystem, Uhrzeit des Abrufs) zur sicheren Auslieferung verarbeitet (Art. 6 Abs. 1 lit. f DSGVO). Eine manuelle Auswahl des hellen oder dunklen Farbschemas wird ausschließlich lokal in Ihrem Browser über localStorage gespeichert.",
+    "s2_title": "2. Verantwortliche Stelle",
+    "s2_intro": "Die verantwortliche Stelle für die Datenverarbeitung auf dieser Website ist:",
+    "s3_title": "3. SSL- bzw. TLS-Verschlüsselung",
+    "s3_body": "Diese Seite nutzt aus Sicherheitsgründen und zum Schutz der Datenübertragung eine SSL- bzw. TLS-Verschlüsselung.",
+    "s4_title": "4. Ihre Rechte nach der DSGVO",
+    "s4_body": "Sie haben jederzeit das Recht auf unentgeltliche Auskunft über Herkunft, Empfänger und Zweck Ihrer gespeicherten personenbezogenen Daten sowie das Recht auf Berichtigung, Einschränkung der Verarbeitung, Löschung, Datenübertragbarkeit, Widerspruch nach Art. 21 DSGVO sowie ein Beschwerderecht bei der zuständigen Aufsichtsbehörde.",
+    "hosting_title": "Hosting über Cloudflare",
+    "hosting_body": "Cloudflare liefert die Seiten aus und verarbeitet dazu insbesondere IP-Adresse, Zeitpunkt, angeforderte URL und Browserinformationen. Dabei können Daten auch außerhalb des Europäischen Wirtschaftsraums verarbeitet werden.",
+    "forms_title": "Formulare und GitHub",
+    "forms_body": "Die Formulare für Fragen, Referenzen und Paketwünsche erstellen den Entwurf im Browser. Diese Website speichert die Eingaben nicht auf dem Server. Erst beim Öffnen des Entwurfs auf GitHub werden die Angaben in der URL an GitHub übertragen. Sie können im Browserverlauf stehen. Wer das Issue dort einreicht, veröffentlicht den Text mit seinem GitHub-Profil. Bitte keine vertraulichen Angaben eintragen.",
+    "cloudflare": "Datenschutz bei Cloudflare",
+    "github": "Datenschutz bei GitHub"
+  }
+}

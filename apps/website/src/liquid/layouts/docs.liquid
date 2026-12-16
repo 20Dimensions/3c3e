@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+  <head>
+    {% render 'head-meta',
+      page: page,
+      i18n: i18n,
+      lang: lang,
+      allLangs: allLangs,
+      globals: globals,
+      canonicalUrl: canonicalUrl,
+      alternateUrls: alternateUrls,
+      xDefaultUrl: xDefaultUrl
+    %}
+    {% block head %}{% endblock %}
+    {% assign packageKey = page.identifier | remove: 'docs-' %}
+    {% assign packageLabel = i18n.nav[packageKey] | default: i18n.nav.docs %}
+    {% capture docs_schema %}
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "TechArticle",
+          "headline": {{ i18n.meta.title | json }},
+          "description": {{ i18n.meta.description | json }},
+          "url": {{ canonicalUrl | json }},
+          "inLanguage": {{ lang | json }},
+          "author": {
+            "@type": "Organization",
+            "name": "20Dimensions",
+            "url": "https://20dimensions.com"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "3c3e",
+              "item": "{{ 'home' | page_url | prepend: 'https://3c3e.de' }}"
+            },
+            {% unless packageKey == 'core' %}
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": {{ i18n.nav.docs | json }},
+              "item": "{{ 'docs-core' | page_url | prepend: 'https://3c3e.de' }}"
+            },
+            {% endunless %}
+            {
+              "@type": "ListItem",
+              "position": {% if packageKey == 'core' %}2{% else %}3{% endif %},
+              "name": {{ packageLabel | json }},
+              "item": {{ canonicalUrl | json }}
+            }
+          ]
+        }
+      ]
+    }
+    {% endcapture %}
+    <script type="application/ld+json">
+      {{ docs_schema }}
+    </script>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">{{ i18n.a11y.skip_to_content }}</a>
+
+    <div class="site-shell">
+      {% render 'header',
+        i18n: i18n,
+        globals: globals,
+        currentIdentifier: page.identifier
+      %}
+
+      <div class="container docs-shell">
+        <div class="docs-mobile-bar">
+          <button
+            type="button"
+            class="docs-drawer-btn"
+            aria-label="{{ i18n.docs.sidebar_toggle }}"
+            data-docs-drawer-toggle
+            aria-expanded="false"
+            aria-controls="docs-sidebar-nav"
+          >
+            {% icon 'menu', width: '16', height: '16' %}
+            <span>{{ i18n.docs.sidebar_toggle }}</span>
+          </button>
+          <nav class="docs-breadcrumb" aria-label="{{ i18n.docs.breadcrumb_label }}">
+            <ol>
+              <li><a href="{{ 'home' | page_url }}">{{ globals.siteName | escape }}</a></li>
+              {% unless packageKey == 'core' %}
+                <li><a href="{{ 'docs-core' | page_url }}">{{ i18n.nav.docs | escape }}</a></li>
+              {% endunless %}
+              <li aria-current="page">{{ packageLabel | escape }}</li>
+            </ol>
+          </nav>
+        </div>
+
+        {% render 'docs-sidebar', i18n: i18n, currentIdentifier: page.identifier %}
+
+        <main id="main-content" class="docs-main">
+          <article class="docs-article">
+            {% block content %}{% endblock %}
+          </article>
+        </main>
+      </div>
+
+      {% render 'footer',
+        i18n: i18n,
+        lang: lang,
+        allLangs: allLangs,
+        alternatePaths: alternatePaths,
+        globals: globals
+      %}
+    </div>
+
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>

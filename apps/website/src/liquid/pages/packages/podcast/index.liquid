@@ -1,0 +1,146 @@
+---
+layout: docs
+identifier: docs-podcast
+slug:
+  en: packages/podcast
+  de: pakete/podcast
+priority: 0.85
+---
+<header class="docs-header">
+  <p class="docs-package-name">
+    {% render 'package-symbol', name: 'podcast' %}
+    <code>@20dimensions/3c3e-podcast</code>
+    <span class="tabular-nums">v{{ globals.versions.podcast }}</span>
+  </p>
+  <h1>{{ i18n.page.title | escape }}</h1>
+  <p class="docs-lead">{{ i18n.page.lead | escape }}</p>
+</header>
+
+<section id="install" class="docs-section">
+  <h2>{{ i18n.sections.install.title }}</h2>
+  <p>{% render 'inline-code', text: i18n.sections.install.body %}</p>
+
+  <a class="source-link" href="{{ globals.repoUrl }}/tree/main/packages/podcast" target="_blank" rel="noopener noreferrer">
+    {% icon 'github', width: '18', height: '18' %}
+    {{ i18n.actions.source }}
+    {% icon 'arrow-up-right', width: '15', height: '15' %}
+  </a>
+</section>
+
+<section id="config" class="docs-section">
+  <h2>{{ i18n.sections.config.title }}</h2>
+  <p>{{ i18n.sections.config.body }}</p>
+
+  <div class="code-panel">
+    <div class="code-panel-header">
+      <span class="code-panel-title">vite.config.js</span>
+    </div>
+    <div class="code-panel-body">
+      <pre><code>import { liquidSitePlugin } from '@20dimensions/3c3e/vite';
+import { liquidPodcastPlugin } from '@20dimensions/3c3e-podcast';
+
+export default {
+  plugins: [
+    liquidSitePlugin({
+      domain: 'https://example-podcast.de',
+      defaultLanguage: 'de',
+      plugins: [
+        liquidPodcastPlugin({
+          title: 'Example Show',
+          description: 'Show summary for RSS and JSON-LD.',
+          author: 'Host Crew',
+          language: 'de-DE',
+          owner: { name: 'Hosts', email: 'hello@example-podcast.de' },
+          categories: [{ name: 'Comedy', subcategory: 'Improv' }],
+          explicit: false,
+          coverImage: 'src/images/podcast-cover.jpg',
+          feedPath: '/feed.xml',
+          audioBaseUrl: 'https://audio.example-podcast.de',
+          localAudioDir: 'podcasts',
+          analyticsPrefix: 'https://op3.dev/e/',
+          locked: true,
+        }),
+      ],
+    }),
+  ],
+};</code></pre>
+    </div>
+  </div>
+</section>
+
+<section id="frontmatter" class="docs-section">
+  <h2>{{ i18n.sections.frontmatter.title }}</h2>
+  <p>{{ i18n.sections.frontmatter.body }}</p>
+
+  <div class="code-panel">
+    <div class="code-panel-header">
+      <span class="code-panel-title">src/liquid/pages/episoden/ep-12/index.liquid</span>
+    </div>
+    <div class="code-panel-body">
+      <pre><code>---
+layout: default
+identifier: ep-12
+episode:
+  guid: ep-12-stable-guid
+  episodeNumber: 12
+  season: 1
+  episodeType: full
+  pubDate: 2026-12-15T10:00:00+01:00
+  audio: episode-12.m4a
+  byteLength: 71288742
+  duration: 4402
+  summary: Short plain-text episode summary for RSS feeds.
+---</code></pre>
+    </div>
+  </div>
+</section>
+
+<section id="liquid" class="docs-section">
+  <h2>{{ i18n.sections.liquid.title }}</h2>
+  <p>{{ i18n.sections.liquid.body }}</p>
+
+  <div class="code-panel">
+    <div class="code-panel-header">
+      <span class="code-panel-title">Liquid Tags &amp; Filters</span>
+    </div>
+    <div class="code-panel-body">
+      <pre><code>{% raw %}{% podcast_show as show %}
+{% podcast_episodes as episodes %}
+
+{% for ep in episodes %}
+  {{ ep.title }} · {{ ep.duration | podcast_duration }}
+  {{ ep.pubDate | podcast_date_de }}
+  {{ ep | podcast_audio_url }}
+{% endfor %}
+
+&lt;script type="application/ld+json"&gt;
+  {{ page | podcast_episode_json_ld | json_ld }}
+&lt;/script&gt;{% endraw %}</code></pre>
+    </div>
+  </div>
+</section>
+
+<section id="cli" class="docs-section">
+  <h2>{{ i18n.sections.cli.title }}</h2>
+  <p>{{ i18n.sections.cli.body }}</p>
+
+  <div class="code-panel">
+    <div class="code-panel-header">
+      <span class="code-panel-title">3c3e-podcast CLI</span>
+    </div>
+    <div class="code-panel-body">
+      <pre><code>node packages/podcast/dist/cli.js new \
+  --title "New Episode" \
+  --audio episode-12.m4a \
+  --summary "Short summary"
+
+node packages/podcast/dist/cli.js probe podcasts
+node packages/podcast/dist/cli.js validate dist/feed.xml</code></pre>
+    </div>
+  </div>
+</section>
+
+<section id="hosting" class="docs-section">
+  <h2>{{ i18n.sections.hosting.title }}</h2>
+  <p>{{ i18n.sections.hosting.body }}</p>
+</section>

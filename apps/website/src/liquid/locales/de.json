@@ -1,0 +1,113 @@
+{
+  "site": {
+    "name": "3c3e"
+  },
+  "meta": {
+    "title": "3c3e (<>) — Liquid- & Vite-Static-Site-Builder",
+    "description": "Konventionsbasiertes Liquid- und Vite-Ökosystem für mehrsprachige statische Websites."
+  },
+  "a11y": {
+    "skip_to_content": "Zum Hauptinhalt springen"
+  },
+  "nav": {
+    "aria_label": "Hauptnavigation",
+    "mobile_aria_label": "Mobile Navigation",
+    "home_label": "Startseite",
+    "docs": "Dokumentation",
+    "packages": "Pakete",
+    "ai_guide": "KI-Leitfaden",
+    "image": "Image",
+    "podcast": "Podcast",
+    "showcase": "Referenzen",
+    "lang_label": "Sprachauswahl",
+    "github_label": "3c3e auf GitHub",
+    "menu_toggle": "Navigationsmenü umschalten"
+  },
+  "theme": {
+    "toggle": "Farbschema wechseln",
+    "to_dark": "Zum dunklen Design wechseln",
+    "to_light": "Zum hellen Design wechseln"
+  },
+  "actions": {
+    "copy_code": "In die Zwischenablage kopieren",
+    "copied": "Kopiert",
+    "starter": "Beispielprojekt",
+    "read_docs": "Zur Dokumentation",
+    "view_github": "GitHub",
+    "explore_package": "Paket-Doku",
+    "view_showcase": "Alle Referenzen",
+    "source": "Quellcode ansehen",
+    "rights": "Nutzungsrechte"
+  },
+  "hero": {
+    "preview_aria": "Konfigurations- und Build-Vorschau",
+    "tab_build": "Build-Ausgabe"
+  },
+  "docs": {
+    "breadcrumb_label": "Brotkrumennavigation",
+    "sidebar_label": "Dokumentationsnavigation",
+    "sidebar_toggle": "Doku-Menü",
+    "switcher_label": "Paket",
+    "sections_label": "Auf dieser Seite",
+    "nav": {
+      "core": {
+        "quickstart": "Projektaufbau",
+        "structure": "Projektstruktur",
+        "config": "Konfiguration",
+        "routing": "Routing & Slugs",
+        "linking": "page_url-Verlinkung",
+        "context": "Template-Kontext",
+        "icons": "SVG-Spritemaps",
+        "redirects": "Root-Redirects",
+        "guardrails": "Guardrails"
+      },
+      "image": {
+        "install": "Paket",
+        "config": "Plugin-Konfiguration",
+        "tag": "Tag-Verwendung",
+        "presets": "Art-Direction-Presets",
+        "guardrail": "Build-Guardrail"
+      },
+      "podcast": {
+        "install": "Paket",
+        "config": "Plugin-Konfiguration",
+        "frontmatter": "Episoden-Frontmatter",
+        "liquid": "Liquid-Tags & Filter",
+        "cli": "Scaffolding & CLI",
+        "hosting": "Streaming & R2"
+      }
+    }
+  },
+  "not_found": {
+    "title": "Seite nicht gefunden",
+    "desc": "Der angeforderte Pfad stimmt mit keiner generierten Route auf 3c3e.de überein.",
+    "back_home": "Zur Startseite"
+  },
+  "footer": {
+    "nav_aria": "Footer-Navigation",
+    "legal_aria": "Rechtliches",
+    "tagline": "Mehrsprachige statische Websites mit Liquid und Vite.",
+    "packages_heading": "Pakete",
+    "resources_heading": "Ressourcen",
+    "project_heading": "Projekt",
+    "pkg_core": "3c3e Core",
+    "pkg_image": "3c3e-image",
+    "pkg_podcast": "3c3e-podcast",
+    "request_package": "Paket vorschlagen",
+    "faq": "FAQ",
+    "ai_guide": "KI-Website-Leitfaden",
+    "compare": "Vergleich",
+    "about": "Über 3c3e",
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
+    "built_with": "Entwickelt mit 3c3e von"
+  },
+  "forms": {
+    "notice": "Du erstellst hier einen Entwurf. Beim Öffnen des Links gehen deine Angaben an GitHub. Das Issue wird öffentlich, sobald du es dort einreichst. Bitte keine privaten Daten eintragen.",
+    "prepare": "GitHub-Issue vorbereiten",
+    "required": "Bitte gib einen Text ein.",
+    "ready": "Dein Entwurf ist bereit.",
+    "open": "Auf GitHub prüfen und veröffentlichen",
+    "direct": "Issue direkt auf GitHub erstellen"
+  }
+}

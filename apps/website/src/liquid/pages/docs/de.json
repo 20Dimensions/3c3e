@@ -1,0 +1,83 @@
+{
+  "slug": "dokumentation",
+  "meta": {
+    "title": "3c3e Doku — Liquid & Vite Setup, i18n & Guardrails",
+    "description": "Projektaufbau, Konfigurationsreferenz, lokalisiertes Routing, page_url-Verlinkung, SVG-Spritemaps und Build-Guardrails für @20dimensions/3c3e."
+  },
+  "page": {
+    "title": "Core-Dokumentation",
+    "lead": "Richte 3c3e in Vite ein, lege deine erste Liquid-Seite an und verknüpfe die Sprachversionen miteinander."
+  },
+  "table": {
+    "option": "Option",
+    "variable": "Variable",
+    "type": "Typ",
+    "default": "Standard",
+    "description": "Beschreibung"
+  },
+  "sections": {
+    "quickstart": {
+      "title": "Projektaufbau",
+      "body": "Das Beispiel im Repository zeigt eine zweisprachige Website mit Liquid und Vite. Die Pakete sind lokale Workspaces. Auf npm ist noch keine Version verfügbar."
+    },
+    "structure": {
+      "title": "Projektstruktur",
+      "body": "Jede .liquid-Datei unter src/liquid/pages/ wird automatisch für alle unter src/liquid/locales/ gefundenen Sprachen gebaut.",
+      "dev_note": "Während vite serve isoliert das Plugin die Dev-Ausgabe in .liquid-dev/, damit Produktions-Builds nach dist/ und Tests sich nicht blockieren. Halte dist/, .liquid-dev/ und .liquid-build.lock stets in .gitignore."
+    },
+    "config": {
+      "title": "Konfiguration",
+      "body": "Registriere liquidSitePlugin() in der vite.config.js. Nur domain und defaultLanguage sind Pflichtfelder.",
+      "rows": {
+        "domain": "Kanonische Produktions-Domain für sitemap.xml und hreflang",
+        "defaultLanguage": "Fallback-Sprachcode für Root-Redirects und x-default",
+        "pagesDir": "Verzeichnis der Seiten-Templates (.liquid)",
+        "componentsDir": "Verzeichnis für Partials via {% render %}",
+        "layoutsDir": "Verzeichnis der Layout-Rahmen mit {% block content %}",
+        "localesDir": "Verzeichnis für globale {lang}.json-Übersetzungen",
+        "strictLinks": "Bricht den Build bei defekten internen Links oder #Ankern ab",
+        "checkAnchors": "Prüft ob jedes #Fragment im Ziel-HTML als id oder name existiert",
+        "warnDirectLinks": "Warnt bei hart codierten Pfaden wie href=\"/de/...\" statt page_url",
+        "checkHead": "Prüft <title>, canonical, hreflang=\"x-default\" und Duplikate",
+        "checkHeadings": "Prüft auf genau eine <h1>-Überschrift pro Seite",
+        "checkJsonLd": "Validiert die Syntax aller <script type=\"application/ld+json\">-Blöcke",
+        "generator": "Fügt <meta name=\"generator\" content=\"3c3e\"> in <head> ein (false zum Deaktivieren oder eigener Text)"
+      }
+    },
+    "routing": {
+      "title": "Routing, Identifier & lokalisierte Slugs",
+      "body": "Vergib pro Seite einen stabilen identifier im Frontmatter und lege {lang}.json direkt daneben, um URL-Slugs je Sprache sauber zu übersetzen."
+    },
+    "linking": {
+      "title": "Stabile Verlinkung mit page_url",
+      "body": "Nutze intern immer den page_url-Filter oder das Tag, damit lokalisierte Slugs, #Anker und Sprachlinks niemals brechen."
+    },
+    "context": {
+      "title": "Template-Kontext",
+      "body": "Jede Seite und jedes Layout erhält automatisch den vollständigen lokalisierten Render-Kontext.",
+      "rows": {
+        "i18n": "Zusammengeführte globale und seitenspezifische Übersetzungen",
+        "lang": "Aktiver Sprachcode (z. B. 'en' oder 'de')",
+        "allLangs": "Liste aller erkannten Sprachcodes",
+        "canonicalUrl": "Vollständige kanonische URL inkl. lokalisiertem Slug",
+        "alternateUrls": "Absolute URLs je Sprache inklusive x-default",
+        "alternatePaths": "Relative Pfade je Sprache — ideal für den Sprachwechsler im Header",
+        "globals": "Statische Konfigurationswerte aus vite.config.js",
+        "page": "Frontmatter-Metadaten der aktuellen Seite"
+      }
+    },
+    "icons": {
+      "title": "SVG-Spritemaps",
+      "body": "Lege monochrome .svg-Icons in src/icons/ ab und binde sie über {% icon 'name' %} inklusive automatischer Barrierefreiheits-Attribute ein."
+    },
+    "redirects": {
+      "title": "Root-Redirects & Hosting",
+      "body": "Im Build entstehen automatisch _worker.js für serverseitige 302-Redirects nach Accept-Language auf Cloudflare Pages sowie index.html und _redirects."
+    },
+    "guardrails": {
+      "title": "Enterprise-Guardrails",
+      "body": "Zwölf Build- und Post-Render-Prüfungen laufen automatisch bei jedem Vite-Build ohne Zusatz-Setup.",
+      "link_label": "Alle 12 Guardrails auf der Startseite ansehen"
+    }
+  }
+}

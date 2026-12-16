@@ -1,0 +1,55 @@
+---
+priority: 0.9
+title: "features.meta.title"
+description: "features.meta.description"
+---
+<section class="page-section">
+  <div class="container">
+    <h1>{{ i18n.features.title }}</h1>
+    <div class="feature-grid full">
+      <div class="feature-card">
+        <div class="feature-icon">{% icon 'arrow-right' %}</div>
+        <h3>{{ i18n.features.items.routing.title }}</h3>
+        <p>{{ i18n.features.items.routing.description }}</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">{% icon 'globe' %}</div>
+        <h3>{{ i18n.features.items.i18n.title }}</h3>
+        <p>{{ i18n.features.items.i18n.description }}</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">{% icon 'check' %}</div>
+        <h3>{{ i18n.features.items.frontmatter.title }}</h3>
+        <p>{{ i18n.features.items.frontmatter.description }}</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">{% icon 'arrow-right' %}</div>
+        <h3>{{ i18n.features.items.sitemap.title }}</h3>
+        <p>{{ i18n.features.items.sitemap.description }}</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">{% icon 'globe' %}</div>
+        <h3>{{ i18n.features.items.vite.title }}</h3>
+        <p>{{ i18n.features.items.vite.description }}</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">{% icon 'check' %}</div>
+        <h3>{{ i18n.features.items.env.title }}</h3>
+        <p>{{ i18n.features.items.env.description }}</p>
+      </div>
+      <div class="feature-card feature-card-wide">
+        <h3>Next-Gen Image Optimization</h3>
+        <p class="feature-description-spaced">This image was rendered natively via LiquidJS, automatically creating retina WebP and AVIF copies on-the-fly!</p>
+
+        <div class="demo-image-container">
+            {% optimized_image "src/images/demo.png" preset="card" alt="Playground Image Plugin Demo" class="demo-optimized-img" %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% block head %}
+<meta name="test-prop" content="This comes from features.liquid">
+<script>console.log("Head block rendered successfully!");</script>
+{% endblock %}

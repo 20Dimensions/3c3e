@@ -1,0 +1,17 @@
+---
+layout: "default"
+priority: 0.1
+noindex: true
+title: "error404.title"
+description: "error404.message"
+---
+
+<div class="hero">
+    <h1>{{ i18n.error404.title }}</h1>
+    <p class="subtitle" style="margin-bottom: 2rem;">
+        {{ i18n.error404.message }}
+    </p>
+    <a href="/{{ lang }}/" class="pill-badge" style="text-decoration: none; padding: 0.75rem 1.5rem;">
+        &larr; {{ i18n.error404.back }}
+    </a>
+</div>

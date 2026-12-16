@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+  <head>
+    <meta charset="UTF-8">
+    <title>{{ i18n.meta.title }}</title>
+    <meta name="description" content="{{ i18n.meta.description }}">
+    <link rel="canonical" href="{{ canonicalUrl }}">
+    {% for altLang in allLangs %}
+      {% if altLang != lang %}
+        <link rel="alternate" hreflang="{{ altLang }}" href="{{ alternateUrls[altLang] }}">
+      {% endif %}
+    {% endfor %}
+    {% if xDefaultUrl %}
+      <link rel="alternate" hreflang="x-default" href="{{ xDefaultUrl }}">
+    {% endif %}
+  </head>
+  <body>
+    {% block content %}{% endblock %}
+  </body>
+</html>

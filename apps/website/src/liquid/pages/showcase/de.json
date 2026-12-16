@@ -1,0 +1,97 @@
+{
+  "slug": "referenzen",
+  "meta": {
+    "title": "Referenzen — Gebaut mit 3c3e",
+    "description": "Produktive SaaS-Websites, Agenturen, Portfolios und Podcasts auf Basis von @20dimensions/3c3e, @20dimensions/3c3e-image und @20dimensions/3c3e-podcast."
+  },
+  "page": {
+    "title": "Mit 3c3e gebaut",
+    "lead": "Acht Projekte, vom zweisprachigen Portfolio bis zum selbst gehosteten Podcast. Sieh dir an, welche Pakete zum Einsatz kommen."
+  },
+  "cards": [
+    {
+      "url": "https://foxable.app",
+      "domain": "foxable.app",
+      "image": "src/images/showcase-foxable.png",
+      "image_alt": "Desktop-Ansicht von foxable.app auf Basis von 3c3e",
+      "stack": "core + image",
+      "title": "Foxable Agentursoftware",
+      "desc": "Modulare Allround-Software für Selbständige, Startups und Agenturen — mehrsprachige SaaS-Landingpages, E-Rechnung-Guides und Doku auf 3c3e-Basis."
+    },
+    {
+      "url": "https://my-relaunch.com",
+      "domain": "my-relaunch.com",
+      "image": "src/images/showcase-my-relaunch.png",
+      "image_alt": "Desktop-Ansicht von my-relaunch.com auf Basis von 3c3e",
+      "stack": "core + image",
+      "title": "my-relaunch.com Lifecycle Manager",
+      "desc": "Interaktiver Relaunch-Guide und Lifecycle Manager für Webagenturen und Teams mit lokalisierten DE/EN-SEO-Leitfäden, Checklisten und Tool-Seiten."
+    },
+    {
+      "url": "https://peak-pals.com",
+      "domain": "peak-pals.com",
+      "image": "src/images/showcase-peak-pals.png",
+      "image_alt": "Desktop-Ansicht von peak-pals.com auf Basis von 3c3e",
+      "stack": "core + image",
+      "title": "Peak Pals Team-Challenges",
+      "desc": "Laufen im Team und Firmen-Challenges — mehrsprachige Marketingseiten, Vereins-/Enterprise-Hubs und optimierte WebP-Medien."
+    },
+    {
+      "url": "https://wikivents.de/de/",
+      "domain": "wikivents.de",
+      "image": "src/images/showcase-wikivents.png",
+      "image_alt": "Desktop-Ansicht von wikivents.de auf Basis von 3c3e",
+      "stack": "core + image",
+      "title": "wikivents Event- & Marketingagentur",
+      "desc": "Kölner Event-, Marketing- und Interim-Management-Agentur, umgesetzt als schnelle, von Build-Guardrails geprüfte statische Website."
+    },
+    {
+      "url": "https://20dimensions.com",
+      "domain": "20dimensions.com",
+      "image": "src/images/showcase-20dimensions.png",
+      "image_alt": "Desktop-Ansicht von 20dimensions.com auf Basis von 3c3e",
+      "stack": "core + image + spritemap",
+      "title": "20Dimensions Studio-Website",
+      "desc": "Zweisprachige DE/EN-Unternehmensseite auf Cloudflare Pages mit kolokierten Übersetzungen, strenger Link-/Anker-Prüfung und SVG-Spritemap."
+    },
+    {
+      "url": "https://chris-adels.de",
+      "domain": "chris-adels.de",
+      "image": "src/images/showcase-chris-adels.png",
+      "image_alt": "Desktop-Ansicht von chris-adels.de auf Basis von 3c3e",
+      "stack": "core + image",
+      "title": "Portfolio Christopher Adels",
+      "desc": "Zweisprachiges Entwickler-Portfolio mit lokalisierten Slugs, seitenspezifischen JSON-Dateien und CLS-freien Bildvarianten."
+    },
+    {
+      "url": "https://bodybuildertauben.de",
+      "domain": "bodybuildertauben.de",
+      "image": "src/images/showcase-bodybuildertauben.png",
+      "image_alt": "Desktop-Ansicht von bodybuildertauben.de auf Basis von 3c3e",
+      "stack": "core + image + podcast",
+      "title": "Bodybuildertauben Podcast",
+      "desc": "Migration eines bisherigen Contao-Podcasts auf statisches HTML plus Cloudflare R2 mit @20dimensions/3c3e-podcast für durchgängigen Player und RSS-2.0-Feed."
+    },
+    {
+      "isSelf": true,
+      "domain": "3c3e.de",
+      "stack": "core + image",
+      "title": "3c3e.de Produkt- & Doku-Website",
+      "desc": "Diese Website liegt direkt unter apps/website im 3c3e-Monorepo und baut über npm Workspaces direkt gegen die eigenen Pakete — inklusive EN/DE-Slugs und Light/Dark-Modus."
+    }
+  ],
+  "submit": {
+    "heading": "Eigenes 3c3e-Projekt einreichen",
+    "lead": "Du nutzt @20dimensions/3c3e für eine Unternehmensseite, ein Portfolio, eine Doku oder einen Podcast? Reiche URL und genutzte Pakete gerne ein.",
+    "review_note": "Eingereichte Projekte prüfen wir kurz manuell, bevor sie hier aufgenommen werden.",
+    "form": {
+      "title": "Projektdaten",
+      "name_label": "Projekt- oder Seitenname",
+      "name_placeholder": "z. B. Beispiel Studio",
+      "url_label": "Live-URL",
+      "packages_label": "Genutzte Pakete",
+      "desc_label": "Kurze Beschreibung",
+      "desc_placeholder": "Sprachen, Hosting oder Besonderheiten im Setup."
+    }
+  }
+}

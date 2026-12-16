@@ -1,0 +1,54 @@
+<div class="code-panel code-preview" data-tabs-root>
+  <div class="code-panel-header">
+    <div class="code-tabs" role="tablist" aria-label="{{ i18n.hero.preview_aria }}">
+      <button type="button" class="code-tab" role="tab" id="tab-liquid" aria-selected="true" aria-controls="panel-liquid"><span class="tab-long">index.liquid</span><span class="tab-short">Liquid</span></button>
+      <button type="button" class="code-tab" role="tab" id="tab-config" aria-selected="false" aria-controls="panel-config" tabindex="-1"><span class="tab-long">vite.config.js</span><span class="tab-short">Vite</span></button>
+      <button type="button" class="code-tab" role="tab" id="tab-build" aria-selected="false" aria-controls="panel-build" tabindex="-1"><span class="tab-long">{{ i18n.hero.tab_build }}</span><span class="tab-short">Build</span></button>
+    </div>
+    <button type="button" class="copy-btn" data-copy-target="source-liquid" aria-label="{{ i18n.actions.copy_code }}">
+      <span class="copy-icon-default">{% icon 'copy', width: '16', height: '16' %}</span>
+      <span class="copy-icon-done">{% icon 'check', width: '16', height: '16' %}</span>
+    </button>
+  </div>
+  <div class="code-panel-body">
+    <div id="panel-liquid" role="tabpanel" aria-labelledby="tab-liquid" tabindex="0">
+      <pre><code id="source-liquid"><span class="tok-cmt">---</span>
+layout: <span class="tok-str">default</span>
+identifier: <span class="tok-str">about</span>
+slug:
+  en: <span class="tok-str">about</span>
+  de: <span class="tok-str">ueber-uns</span>
+<span class="tok-cmt">---</span>
+
+{% raw %}<span class="tok-tag">&lt;h1&gt;</span>{{ i18n.page.title | escape }}<span class="tok-tag">&lt;/h1&gt;</span>
+<span class="tok-tag">&lt;p&gt;</span>{{ i18n.page.lead | escape }}<span class="tok-tag">&lt;/p&gt;</span>{% endraw %}</code></pre>
+    </div>
+    <div id="panel-config" role="tabpanel" aria-labelledby="tab-config" tabindex="0" hidden>
+      <pre><code id="source-config"><span class="tok-kw">import</span> { defineConfig } <span class="tok-kw">from</span> <span class="tok-str">'vite'</span>;
+<span class="tok-kw">import</span> { liquidSitePlugin } <span class="tok-kw">from</span> <span class="tok-str">'@20dimensions/3c3e/vite'</span>;
+
+<span class="tok-kw">export default</span> <span class="tok-fn">defineConfig</span>({
+  plugins: [
+    <span class="tok-fn">liquidSitePlugin</span>({
+      domain: <span class="tok-str">'https://example.com'</span>,
+      defaultLanguage: <span class="tok-str">'en'</span>,
+      strictLinks: <span class="tok-lit">true</span>,
+    }),
+  ],
+});</code></pre>
+    </div>
+    <div id="panel-build" role="tabpanel" aria-labelledby="tab-build" tabindex="0" hidden>
+      <pre><code id="source-build"><span class="tok-cmt">$ vite build</span>
+
+dist/
+├─ de/
+│  └─ ueber-uns/
+│     └─ <span class="tok-ok">index.html</span>
+├─ en/
+│  └─ about/
+│     └─ <span class="tok-ok">index.html</span>
+└─ <span class="tok-str">sitemap.xml</span></code></pre>
+    </div>
+  </div>
+  <span class="sr-only" aria-live="polite" data-copy-live="{{ i18n.actions.copied }}"></span>
+</div>

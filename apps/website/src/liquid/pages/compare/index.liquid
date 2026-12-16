@@ -1,0 +1,134 @@
+---
+layout: default
+identifier: compare
+slug:
+  en: compare
+  de: vergleich
+priority: 0.85
+---
+{% block head %}
+  {% capture compare_schema %}
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": {{ i18n.meta.title | json }},
+        "description": {{ i18n.meta.description | json }},
+        "url": {{ canonicalUrl | json }},
+        "inLanguage": {{ lang | json }},
+        "author": {
+          "@type": "Organization",
+          "name": "20Dimensions",
+          "url": "https://20dimensions.com"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "3c3e",
+            "item": "{{ 'home' | page_url | prepend: 'https://3c3e.de' }}"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": {{ i18n.page.breadcrumb | json }},
+            "item": {{ canonicalUrl | json }}
+          }
+        ]
+      }
+    ]
+  }
+  {% endcapture %}
+  <script type="application/ld+json">
+    {{ compare_schema }}
+  </script>
+{% endblock %}
+
+<section class="page-hero">
+  <div class="container">
+    <h1>{{ i18n.page.title | escape }}</h1>
+    <p class="page-lead">{{ i18n.page.lead | escape }}</p>
+  </div>
+</section>
+
+<section class="compare-section" aria-labelledby="compare-cms-heading">
+  <div class="container">
+    <div class="compare-header">
+      <h2 id="compare-cms-heading">{{ i18n.cms.heading | escape }}</h2>
+      <p>{{ i18n.cms.lead | escape }}</p>
+    </div>
+
+    <div class="compare-two-col">
+      <article class="compare-card">
+        <h3>{{ i18n.cms.classic_title | escape }}</h3>
+        <ul class="compare-list">
+          {% for item in i18n.cms.classic_points %}
+            <li>{{ item | escape }}</li>
+          {% endfor %}
+        </ul>
+      </article>
+
+      <article class="compare-card compare-card--accent">
+        <h3>{{ i18n.cms.c3e_title | escape }}</h3>
+        <ul class="compare-list">
+          {% for item in i18n.cms.c3e_points %}
+            <li>{{ item | escape }}</li>
+          {% endfor %}
+        </ul>
+      </article>
+    </div>
+
+    <div class="callout">
+      <p><strong>{{ i18n.cms.case_label | escape }}</strong> — {{ i18n.cms.case_body | escape }} <a href="{{ 'showcase' | page_url }}">{{ i18n.cms.case_link | escape }}</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="compare-section" aria-labelledby="compare-ssg-heading">
+  <div class="container">
+    <div class="compare-header">
+      <h2 id="compare-ssg-heading">{{ i18n.ssg.heading | escape }}</h2>
+      <p>{{ i18n.ssg.lead | escape }}</p>
+    </div>
+
+    <div class="compare-ssg-grid">
+      {% for item in i18n.ssg.cards %}
+        <article class="compare-card">
+          <p class="compare-eyebrow">{{ item.pair | escape }}</p>
+          <h3>{{ item.title | escape }}</h3>
+          <p>{{ item.desc | escape }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="compare-section" aria-labelledby="compare-not-for-heading">
+  <div class="container">
+    <div class="not-for-box">
+      <h2 id="compare-not-for-heading">{{ i18n.not_for.heading | escape }}</h2>
+      <p>{{ i18n.not_for.lead | escape }}</p>
+      <ul class="compare-list">
+        {% for item in i18n.not_for.items %}
+          <li>{{ item | escape }}</li>
+        {% endfor %}
+      </ul>
+      <div class="compare-cta-row">
+        <a class="btn btn-primary" href="{{ 'docs-core' | page_url }}">
+          <span>{{ i18n.actions.read_docs }}</span>
+          {% icon 'arrow-right', width: '16', height: '16' %}
+        </a>
+        <a class="btn btn-secondary" href="{{ 'ai-guide' | page_url }}">
+          <span>{{ i18n.footer.ai_guide }}</span>
+        </a>
+        <a class="btn btn-secondary" href="{{ 'faq' | page_url }}">
+          <span>{{ i18n.footer.faq }}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,97 @@
+{
+  "slug": "showcase",
+  "meta": {
+    "title": "Showcase — Built with 3c3e",
+    "description": "Production SaaS marketing sites, agencies, portfolios, and podcasts built with @20dimensions/3c3e, @20dimensions/3c3e-image, and @20dimensions/3c3e-podcast."
+  },
+  "page": {
+    "title": "Built with 3c3e",
+    "lead": "Explore the packages behind eight projects, from bilingual portfolios to self-hosted podcasts."
+  },
+  "cards": [
+    {
+      "url": "https://foxable.app",
+      "domain": "foxable.app",
+      "image": "src/images/showcase-foxable.png",
+      "image_alt": "Desktop view of foxable.app built with 3c3e",
+      "stack": "core + image",
+      "title": "Foxable Agency Software",
+      "desc": "Modular agency and freelancer software — bilingual SaaS landing pages, e-invoicing guides, and documentation built with 3c3e alongside an interactive hub."
+    },
+    {
+      "url": "https://my-relaunch.com",
+      "domain": "my-relaunch.com",
+      "image": "src/images/showcase-my-relaunch.png",
+      "image_alt": "Desktop view of my-relaunch.com built with 3c3e",
+      "stack": "core + image",
+      "title": "my-relaunch.com Lifecycle Manager",
+      "desc": "Interactive relaunch guide and lifecycle manager for agencies and teams across localized DE/EN SEO guides, checklists, and tool landing pages."
+    },
+    {
+      "url": "https://peak-pals.com",
+      "domain": "peak-pals.com",
+      "image": "src/images/showcase-peak-pals.png",
+      "image_alt": "Desktop view of peak-pals.com built with 3c3e",
+      "stack": "core + image",
+      "title": "Peak Pals Team Challenges",
+      "desc": "Team running and corporate fitness challenges — multilingual marketing pages, club/company hubs, and responsive WebP media."
+    },
+    {
+      "url": "https://wikivents.de/de/",
+      "domain": "wikivents.de",
+      "image": "src/images/showcase-wikivents.png",
+      "image_alt": "Desktop view of wikivents.de built with 3c3e",
+      "stack": "core + image",
+      "title": "wikivents Event & Marketing Agency",
+      "desc": "Cologne event management, marketing, and interim management agency built as a fast, guardrail-checked static site."
+    },
+    {
+      "url": "https://20dimensions.com",
+      "domain": "20dimensions.com",
+      "image": "src/images/showcase-20dimensions.png",
+      "image_alt": "Desktop view of 20dimensions.com built with 3c3e",
+      "stack": "core + image + spritemap",
+      "title": "20Dimensions Studio Site",
+      "desc": "Bilingual DE/EN studio site on Cloudflare Pages utilizing colocated translations, strict link/anchor checks, and SVG spritemaps."
+    },
+    {
+      "url": "https://chris-adels.de",
+      "domain": "chris-adels.de",
+      "image": "src/images/showcase-chris-adels.png",
+      "image_alt": "Desktop view of chris-adels.de built with 3c3e",
+      "stack": "core + image",
+      "title": "Christopher Adels Portfolio",
+      "desc": "Personal bilingual engineering site powered by localized slugs, colocated page JSON files, and zero-CLS responsive images."
+    },
+    {
+      "url": "https://bodybuildertauben.de",
+      "domain": "bodybuildertauben.de",
+      "image": "src/images/showcase-bodybuildertauben.png",
+      "image_alt": "Desktop view of bodybuildertauben.de built with 3c3e",
+      "stack": "core + image + podcast",
+      "title": "Bodybuildertauben Podcast",
+      "desc": "Migration off a legacy Contao setup onto static HTML + Cloudflare R2 audio hosting using @20dimensions/3c3e-podcast for persistent playback and RSS 2.0 generation."
+    },
+    {
+      "isSelf": true,
+      "domain": "3c3e.de",
+      "stack": "core + image",
+      "title": "3c3e.de Documentation & Product Site",
+      "desc": "This website lives inside apps/website of the 3c3e monorepo and compiles directly against the local workspace packages with EN/DE localized slugs and light/dark theming."
+    }
+  ],
+  "submit": {
+    "heading": "Submit your 3c3e site",
+    "lead": "Built a marketing site, docs hub, portfolio, or podcast with @20dimensions/3c3e? Share the URL and package setup so others can learn from real-world builds.",
+    "review_note": "Submissions are reviewed manually before appearing on this page.",
+    "form": {
+      "title": "Project details",
+      "name_label": "Project or site name",
+      "name_placeholder": "e.g. Acme Studio",
+      "url_label": "Production URL",
+      "packages_label": "Packages used",
+      "desc_label": "Short summary",
+      "desc_placeholder": "Languages, hosting target, or how you use Liquid + Vite."
+    }
+  }
+}

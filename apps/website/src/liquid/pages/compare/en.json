@@ -1,0 +1,66 @@
+{
+  "slug": "compare",
+  "meta": {
+    "title": "3c3e vs. WordPress, Contao, Astro & 11ty — Honest Comparison",
+    "description": "When 3c3e (Liquid + Vite) is the right static site builder over WordPress, Contao, Astro, Eleventy, Hugo, or Next.js—and when it is not."
+  },
+  "page": {
+    "breadcrumb": "Compare",
+    "title": "3c3e vs. Classic CMS & Modern SSGs",
+    "lead": "Every stack trades flexibility, speed, and operational overhead differently. Here is where Liquid + Vite with build-time guardrails fits—and where other tools are the better call."
+  },
+  "cms": {
+    "heading": "Classic CMS (WordPress, Contao, TYPO3, Kirby)",
+    "lead": "Traditional CMS platforms solve live editorial workflows, while 3c3e removes database maintenance, PHP runtime patches, and plugin security drift.",
+    "classic_title": "Choose a classic CMS when",
+    "classic_points": [
+      "Non-technical editors publish and rearrange pages daily without Git or CI.",
+      "You need granular backend roles, approval queues, or dynamic logged-in user areas.",
+      "Your team already depends on mature WordPress or TYPO3 editorial plugins."
+    ],
+    "c3e_title": "Choose 3c3e when",
+    "c3e_points": [
+      "You want zero database servers, zero CMS security patches, and edge hosting on Cloudflare Pages.",
+      "Multi-language sites need localized slugs, clean hreflang tags, and guaranteed zero broken anchors.",
+      "Developers and AI coding agents update copy, Liquid layouts, and images directly in Git."
+    ],
+    "case_label": "Real migration",
+    "case_body": "Bodybuildertauben moved off a downed Contao + MySQL setup onto @20dimensions/3c3e + Cloudflare R2 audio hosting—zero database overhead, validated RSS 2.0 feed.",
+    "case_link": "See production showcase"
+  },
+  "ssg": {
+    "heading": "Modern SSGs & Frameworks",
+    "lead": "How 3c3e compares with Astro, Eleventy (11ty), Hugo, and Next.js / Nuxt for multi-language sites.",
+    "cards": [
+      {
+        "pair": "3c3e vs. Astro",
+        "title": "Conventions vs. UI islands",
+        "desc": "Astro excels when mixing React, Vue, or Svelte islands. 3c3e skips framework islands and focuses on zero-JS Liquid pages with built-in i18n slugs (page_url), Cloudflare _worker.js redirects, and 12 SEO/anchor guardrails."
+      },
+      {
+        "pair": "3c3e vs. Eleventy (11ty)",
+        "title": "Vite-native assets out of the box",
+        "desc": "Eleventy is ultra-flexible with templates, while asset bundling often requires custom wiring. 3c3e runs directly inside Vite with instant HMR, Sharp AVIF/WebP tags, and SVG spritemaps configured in vite.config.js."
+      },
+      {
+        "pair": "3c3e vs. Hugo",
+        "title": "Familiar JS/TS tooling & Sharp",
+        "desc": "Hugo compiles tens of thousands of Markdown pages in milliseconds. 3c3e targets sites of tens to hundreds of pages where standard npm, LiquidJS, Vite CSS nesting, and Node TypeScript plugins beat Go templates."
+      },
+      {
+        "pair": "3c3e vs. Next.js / Nuxt",
+        "title": "Combine via ignoreRoutes",
+        "desc": "For dynamic apps, keep your SPA or fullstack app. Generate multilingual marketing, legal, and guide pages statically with 3c3e and exempt app routes via ignoreRoutes—as used by foxable.app and my-relaunch.com."
+      }
+    ]
+  },
+  "not_for": {
+    "heading": "When NOT to use 3c3e",
+    "lead": "We avoid shoehorning one tool into every problem. Pick another architecture if:",
+    "items": [
+      "Marketing teams require a visual page builder and live CMS preview without opening Pull Requests.",
+      "You are compiling 50,000+ programmatic pages where Hugo's Go pipeline dominates build throughput.",
+      "Most routes require per-request server rendering, authentication walls, or live database state inside every page."
+    ]
+  }
+}

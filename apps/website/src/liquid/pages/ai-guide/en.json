@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "title": "Building Websites with AI — Practical Guide & Guardrails | 3c3e",
+    "description": "How to build fast, maintainable websites with AI coding agents: where AI excels, what silently breaks, a 5-step workflow, AGENTS.md starter, and why deterministic guardrails help."
+  },
+  "page": {
+    "title": "Building Websites with AI — What Actually Matters",
+    "lead": "AI coding agents can scaffold pages, CSS, and translations in minutes. Shipping a site that stays fast, accessible, and accurate across languages requires structure and verification — not longer prompts."
+  },
+  "sections": {
+    "reality": {
+      "title": "Where AI shines — and where it quietly breaks websites",
+      "body": "Treating an AI assistant like a magic one-shot generator produces generic pages full of subtle cross-file bugs. Knowing what to delegate and what to constrain changes everything.",
+      "good_title": "What AI coding agents handle well",
+      "good_points": [
+        "Scaffolding semantic HTML sections, tables, forms, and layout shells quickly",
+        "Writing clean modern nested CSS when design tokens and surface rules are explicit",
+        "Drafting structured JSON translations and repetitive page boilerplate consistently",
+        "Iterating rapidly on component spacing, responsive grids, and accessibility attributes"
+      ],
+      "break_title": "Where websites silently break",
+      "break_points": [
+        "Hardcoded internal paths that break as soon as a localized URL slug changes",
+        "Missing or stale keys in a second language while the primary language builds fine",
+        "Missing canonical links, duplicate H1 headings, or malformed JSON-LD blocks",
+        "Multi-megabyte raw PNG or JPG files left in img tags without responsive sizes",
+        "Generic AI-slop UI: decorative pill badges, gradients, meaningless eyebrows, and emojis"
+      ]
+    },
+    "principles": {
+      "title": "What actually matters when building with AI",
+      "body": "Reliable AI-assisted web development depends on four engineering habits that hold regardless of which model or editor you use.",
+      "cards": [
+        {
+          "title": "Separate structure, copy, and styles",
+          "desc": "Keep layout templates, locale JSON dictionaries, and nested CSS modules cleanly separated. When copy lives in its own JSON file, an agent can translate or rewrite text without accidentally touching markup or styles."
+        },
+        {
+          "title": "Write explicit constraints (AGENTS.md)",
+          "desc": "Do not repeat conventions in chat. Put your directory map, forbidden UI patterns, Docker or CLI verification commands, and commit checklist into AGENTS.md at the project root."
+        },
+        {
+          "title": "Verify rendered pixels, not just diffs",
+          "desc": "Code diffs hide horizontal overflow, broken contrast, collapsed SVGs, and mobile wrapping bugs. Inspect rendered screenshots at 1440px desktop and 390px mobile in both light and dark modes."
+        },
+        {
+          "title": "Keep the runtime boring and static",
+          "desc": "Most marketing sites, docs, and podcasts do not need a runtime database or heavy SPA bundle. Output static HTML to edge hosting and offload form submissions to Formspree or a tiny stateless endpoint."
+        }
+      ]
+    },
+    "workflow": {
+      "title": "5-step workflow: from brief to production",
+      "body": "Asking an agent to invent positioning, copy, design, and deployment in a single prompt invites generic output. Work in short, verifiable slices instead.",
+      "steps": [
+        {
+          "num": "01",
+          "title": "Lock information architecture and copy first",
+          "desc": "Define routes, audience, target keywords, and honest copy before generating complex styling. A sharp structure beats decorative visuals every time."
+        },
+        {
+          "num": "02",
+          "title": "Define design tokens, layout shell, and anti-slop rules",
+          "desc": "Establish color-scheme variables, typography scale, border radii, header chrome, and footer structure once so every page inherits calm visual consistency."
+        },
+        {
+          "num": "03",
+          "title": "Build page by page with browser checks in the loop",
+          "desc": "Implement one page or component group at a time, then open the live preview at desktop and mobile viewports before moving on."
+        },
+        {
+          "num": "04",
+          "title": "Run deterministic build, link, i18n, and media checks",
+          "desc": "Validate internal hrefs, #anchor fragments, missing locale keys, SEO head tags, single H1 hierarchy, JSON-LD syntax, and AVIF/WebP image output on every build."
+        },
+        {
+          "num": "05",
+          "title": "Ship static output and verify launch hygiene",
+          "desc": "Deploy to static edge hosting (such as Cloudflare Pages), confirm sitemap.xml, robots.txt, llms.txt, canonical redirects, and test live form endpoints."
+        }
+      ]
+    },
+    "agents_md": {
+      "title": "A practical AGENTS.md starter template",
+      "body": "Drop a concise rulebook like this at the root of your repository so every coding session starts with clear guardrails instead of ad-hoc guesswork."
+    },
+    "why_3c3e": {
+      "title": "Why 3c3e fits this workflow",
+      "body": "AGENTS.md instructions are advisory: over long context windows, coding agents still forget rules or miss subtle cross-file regressions. 3c3e turns those fragile checks into deterministic build-time guardrails so the agent sees concrete warnings immediately and fixes them before you review.",
+      "col_failure": "Typical AI failure mode",
+      "col_guardrail": "How 3c3e catches it at build time",
+      "rows": [
+        {
+          "failure": "Hardcoded or broken internal links and dead #anchor fragments",
+          "guardrail": "page_url identifier filter plus direct-link, broken-link, and broken-anchor checks (fail the build via strictLinks: true)"
+        },
+        {
+          "failure": "Missing translation keys or slug collisions across languages",
+          "guardrail": "Colocated {lang}.json files with missing-translation, slug-collision, and missing-slug checks"
+        },
+        {
+          "failure": "Missing canonical/hreflang tags, duplicate H1s, or invalid JSON-LD",
+          "guardrail": "checkHead, checkHeadings, and checkJsonLd validate every rendered HTML page automatically"
+        },
+        {
+          "failure": "Multi-megabyte unoptimized PNGs or missing width/height dimensions",
+          "guardrail": "optimized_image tag generates responsive AVIF/WebP picture markup while warnUnoptimizedImages flags raw img tags"
+        },
+        {
+          "failure": "Vite dev server overwriting production dist/ artifacts in containers",
+          "guardrail": "Dev previews stay isolated in .liquid-dev/ and production writes use an in-process mutex plus filesystem lock"
+        },
+        {
+          "failure": "Slow onboarding when a new human or AI session opens the repo",
+          "guardrail": "Predictable directory conventions, bundled AGENTS.md in node_modules/@20dimensions/3c3e, and machine-readable llms.txt"
+        }
+      ]
+    },
+    "next_steps": {
+      "title": "When to use 3c3e — and when not to",
+      "callout": "Use 3c3e for multilingual marketing sites, SaaS landers, product docs, portfolios, and self-hosted podcasts where speed, clean HTML, and zero CMS maintenance matter. If you need user logins, multi-author editorial dashboards, or database-backed workflows, pair 3c3e for public pages with a web app or pick a runtime CMS — see the honest trade-offs on the Compare page."
+    }
+  }
+}

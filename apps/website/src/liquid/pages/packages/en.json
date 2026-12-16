@@ -1,0 +1,29 @@
+{
+  "slug": "packages",
+  "meta": {
+    "title": "Packages for 3c3e – Image and Podcast",
+    "description": "Explore the responsive image and podcast feed packages, inspect the source or suggest a package."
+  },
+  "catalog": {
+    "heading": "Packages for",
+    "lead": "Image and Podcast extend",
+    "detail": "Explore the docs and source code for each package.",
+    "suggest": "Suggest a package",
+    "image": {
+      "description": "Start with one photo for every screen size. Image generates responsive AVIF and WebP files at build time and adds the dimensions to your HTML.",
+      "docs": "Read the Image docs"
+    },
+    "podcast": {
+      "description": "Add an audio file and show notes for each episode. Podcast reads the duration and builds an RSS feed for Apple Podcasts and Spotify.",
+      "docs": "Read the Podcast docs"
+    }
+  },
+  "request": {
+    "heading": "What package is missing?",
+    "lead": "What do you keep building from scratch? Tell us how a new package could help with your projects.",
+    "title": "Package idea",
+    "title_hint": "e.g. Full-text search",
+    "body": "How would you use it?",
+    "body_hint": "I want people to be able to search my docs in multiple languages without a separate search service."
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "slug": "about",
+  "title": "One page, two URLs.",
+  "description": "The page identifier stays the same in both languages. Each translation sets its own path."
+}

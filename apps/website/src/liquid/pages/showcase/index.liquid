@@ -1,0 +1,126 @@
+---
+layout: default
+identifier: showcase
+slug:
+  en: showcase
+  de: referenzen
+priority: 0.85
+---
+<section class="page-hero">
+  <div class="container">
+    <h1>{{ i18n.page.title | escape }}</h1>
+    <p class="page-lead">{{ i18n.page.lead | escape }}</p>
+  </div>
+</section>
+
+<section class="showcase-list-section">
+  <div class="container">
+    <div class="showcase-grid">
+      {% for card in i18n.cards %}
+        {% if forloop.index <= 2 %}
+          {% assign imgLoading = 'eager' %}
+        {% else %}
+          {% assign imgLoading = 'lazy' %}
+        {% endif %}
+        <article class="showcase-card">
+          <div class="showcase-card-media">
+            {% if card.isSelf %}
+              <div class="showcase-self">
+                {% render 'terminal-art' %}
+              </div>
+            {% else %}
+              {% optimized_image card.image preset="showcase" alt=card.image_alt loading=imgLoading %}
+            {% endif %}
+          </div>
+
+          <div class="showcase-card-body">
+            <div class="showcase-meta-row">
+              {% if card.isSelf %}
+                <a class="showcase-domain" href="{{ 'home' | page_url }}">
+                  {{ card.domain }}
+                </a>
+              {% else %}
+                <a class="showcase-domain" href="{{ card.url }}" target="_blank" rel="noopener noreferrer">
+                  {{ card.domain }}
+                  {% icon 'external-link', width: '14', height: '14' %}
+                </a>
+              {% endif %}
+              <span class="showcase-stack">{{ card.stack }}</span>
+            </div>
+            <h2>{{ card.title | escape }}</h2>
+            <p>{{ card.desc | escape }}</p>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="submit" class="showcase-submit-section" aria-labelledby="showcase-submit-heading">
+  <div class="container showcase-submit-grid">
+    <div class="showcase-submit-intro">
+      <h2 id="showcase-submit-heading">{{ i18n.submit.heading | escape }}</h2>
+      <p>{{ i18n.submit.lead | escape }}</p>
+      <p class="showcase-submit-note">{{ i18n.submit.review_note | escape }}</p>
+    </div>
+
+    <div class="faq-form-card faq-form-card--flush">
+      <h3>{{ i18n.submit.form.title | escape }}</h3>
+      <form class="faq-form" data-issue-form="showcase" data-repo-url="{{ globals.repoUrl }}">
+        <div class="faq-field-row">
+          <div class="faq-field">
+            <label for="showcase-site-name">{{ i18n.submit.form.name_label | escape }}</label>
+            <input
+              id="showcase-site-name"
+              name="site_name" maxlength="90"
+              type="text"
+              required
+              placeholder="{{ i18n.submit.form.name_placeholder | escape }}"
+            >
+          </div>
+
+          <div class="faq-field">
+            <label for="showcase-site-url">{{ i18n.submit.form.url_label | escape }}</label>
+            <input
+              id="showcase-site-url"
+              name="site_url" maxlength="250"
+              type="url"
+              required
+              placeholder="https://example.com"
+            >
+          </div>
+        </div>
+
+        <fieldset class="faq-checkbox-group">
+          <legend>{{ i18n.submit.form.packages_label | escape }}</legend>
+          <div class="faq-checkbox-list">
+            <label class="faq-checkbox">
+              <input type="checkbox" name="packages" value="@20dimensions/3c3e" checked>
+              <span>@20dimensions/3c3e</span>
+            </label>
+            <label class="faq-checkbox">
+              <input type="checkbox" name="packages" value="@20dimensions/3c3e-image">
+              <span>@20dimensions/3c3e-image</span>
+            </label>
+            <label class="faq-checkbox">
+              <input type="checkbox" name="packages" value="@20dimensions/3c3e-podcast">
+              <span>@20dimensions/3c3e-podcast</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="faq-field">
+          <label for="showcase-description">{{ i18n.submit.form.desc_label | escape }}</label>
+          <textarea
+            id="showcase-description"
+            name="description"
+            rows="3" maxlength="600"
+            required
+            placeholder="{{ i18n.submit.form.desc_placeholder | escape }}"
+          ></textarea>
+        </div>
+        {% render 'issue-actions', i18n: i18n, globals: globals %}
+      </form>
+    </div>
+  </div>
+</section>

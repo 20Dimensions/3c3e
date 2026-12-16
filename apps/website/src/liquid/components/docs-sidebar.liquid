@@ -1,0 +1,44 @@
+<aside class="docs-sidebar" id="docs-sidebar-nav" aria-label="{{ i18n.docs.sidebar_label }}">
+  <div class="docs-switcher">
+    <label class="docs-switcher-label" for="docs-package-select">{{ i18n.docs.switcher_label }}</label>
+    <select id="docs-package-select" name="docs-package" class="docs-select" data-docs-switcher>
+      <option value="{{ 'docs-core' | page_url }}"{% if currentIdentifier == 'docs-core' %} selected{% endif %}>@20dimensions/3c3e</option>
+      <option value="{{ 'docs-image' | page_url }}"{% if currentIdentifier == 'docs-image' %} selected{% endif %}>@20dimensions/3c3e-image</option>
+      <option value="{{ 'docs-podcast' | page_url }}"{% if currentIdentifier == 'docs-podcast' %} selected{% endif %}>@20dimensions/3c3e-podcast</option>
+    </select>
+  </div>
+
+  <div class="docs-sidebar-group">
+    <p class="docs-sidebar-section-label">{{ i18n.docs.sections_label }}</p>
+    {% if currentIdentifier == 'docs-core' %}
+      <ul>
+        <li><a href="{{ 'docs-core#quickstart' | page_url }}">{{ i18n.docs.nav.core.quickstart }}</a></li>
+        <li><a href="{{ 'docs-core#structure' | page_url }}">{{ i18n.docs.nav.core.structure }}</a></li>
+        <li><a href="{{ 'docs-core#config' | page_url }}">{{ i18n.docs.nav.core.config }}</a></li>
+        <li><a href="{{ 'docs-core#routing' | page_url }}">{{ i18n.docs.nav.core.routing }}</a></li>
+        <li><a href="{{ 'docs-core#linking' | page_url }}">{{ i18n.docs.nav.core.linking }}</a></li>
+        <li><a href="{{ 'docs-core#context' | page_url }}">{{ i18n.docs.nav.core.context }}</a></li>
+        <li><a href="{{ 'docs-core#icons' | page_url }}">{{ i18n.docs.nav.core.icons }}</a></li>
+        <li><a href="{{ 'docs-core#redirects' | page_url }}">{{ i18n.docs.nav.core.redirects }}</a></li>
+        <li><a href="{{ 'docs-core#guardrails' | page_url }}">{{ i18n.docs.nav.core.guardrails }}</a></li>
+      </ul>
+    {% elsif currentIdentifier == 'docs-image' %}
+      <ul>
+        <li><a href="{{ 'docs-image#install' | page_url }}">{{ i18n.docs.nav.image.install }}</a></li>
+        <li><a href="{{ 'docs-image#config' | page_url }}">{{ i18n.docs.nav.image.config }}</a></li>
+        <li><a href="{{ 'docs-image#tag' | page_url }}">{{ i18n.docs.nav.image.tag }}</a></li>
+        <li><a href="{{ 'docs-image#presets' | page_url }}">{{ i18n.docs.nav.image.presets }}</a></li>
+        <li><a href="{{ 'docs-image#guardrail' | page_url }}">{{ i18n.docs.nav.image.guardrail }}</a></li>
+      </ul>
+    {% elsif currentIdentifier == 'docs-podcast' %}
+      <ul>
+        <li><a href="{{ 'docs-podcast#install' | page_url }}">{{ i18n.docs.nav.podcast.install }}</a></li>
+        <li><a href="{{ 'docs-podcast#config' | page_url }}">{{ i18n.docs.nav.podcast.config }}</a></li>
+        <li><a href="{{ 'docs-podcast#frontmatter' | page_url }}">{{ i18n.docs.nav.podcast.frontmatter }}</a></li>
+        <li><a href="{{ 'docs-podcast#liquid' | page_url }}">{{ i18n.docs.nav.podcast.liquid }}</a></li>
+        <li><a href="{{ 'docs-podcast#cli' | page_url }}">{{ i18n.docs.nav.podcast.cli }}</a></li>
+        <li><a href="{{ 'docs-podcast#hosting' | page_url }}">{{ i18n.docs.nav.podcast.hosting }}</a></li>
+      </ul>
+    {% endif %}
+  </div>
+</aside>

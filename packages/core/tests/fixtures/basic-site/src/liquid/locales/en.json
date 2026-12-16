@@ -1,0 +1,18 @@
+{
+    "meta": {
+        "title": "Example Site",
+        "description": "A test site"
+    },
+    "nav": {
+        "home": "Home",
+        "about": "About"
+    },
+    "hero": {
+        "title": "Welcome",
+        "subtitle": "This is a test site"
+    },
+    "about": {
+        "title": "About Us",
+        "content": "We are a test site."
+    }
+}

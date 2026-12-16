@@ -1,0 +1,15 @@
+services:
+  pkg:
+    image: node:24-alpine
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+
+  website:
+    image: node:24-alpine
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    ports:
+      - "5188:5188"
+    command: npm run dev:website

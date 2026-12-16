@@ -1,0 +1,9 @@
+:root { color-scheme: light dark; font: 1.125rem/1.6 system-ui, sans-serif; }
+body { margin: auto; max-width: 46rem; padding: 2rem 6vw; }
+header { display: flex; justify-content: space-between; border-bottom: 1px solid; padding-bottom: 1rem; }
+nav { display: flex; gap: 1rem; }
+a { color: light-dark(#00774a, #62e89f); text-underline-offset: .25em; }
+a[aria-current] { color: inherit; font-weight: bold; text-decoration: none; }
+main { margin-block: 14vh; }
+h1 { margin: 0; font-size: clamp(2.4rem, 8vw, 4.5rem); letter-spacing: -.055em; line-height: 1.05; }
+p { max-width: 50ch; margin-block: 1.5rem; }

@@ -1,0 +1,66 @@
+{
+    "name": "@20dimensions/3c3e",
+    "version": "0.2.0",
+    "description": "3c3e (<>) — Convention-based multi-language static site builder with Liquid templates and Vite integration",
+    "homepage": "https://3c3e.de",
+    "private": true,
+    "type": "module",
+    "license": "UNLICENSED",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/20Dimensions/3c3e.git",
+        "directory": "packages/core"
+    },
+    "engines": {
+        "node": ">=20.0.0"
+    },
+    "files": [
+        "dist",
+        "README.md",
+        "AGENTS.md"
+    ],
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./vite": {
+            "types": "./dist/vite/index.d.ts",
+            "import": "./dist/vite/index.js"
+        }
+    },
+    "scripts": {
+        "dev": "vite serve playground",
+        "dev:lib": "tsc --watch",
+        "build": "tsc",
+        "test": "vitest run",
+        "test:watch": "vitest"
+    },
+    "dependencies": {
+        "fast-glob": "^3.3.3",
+        "gray-matter": "^4.0.3",
+        "js-yaml": "^4.1.1",
+        "liquidjs": "^10.24.0"
+    },
+    "optionalDependencies": {
+        "vite-plugin-svg-spritemap": "^1.0.13"
+    },
+    "peerDependencies": {
+        "vite": ">=5.0.0"
+    },
+    "peerDependenciesMeta": {
+        "vite": {
+            "optional": true
+        }
+    },
+    "devDependencies": {
+        "@types/js-yaml": "^4.0.9",
+        "@types/node": "^25.3.5",
+        "typescript": "^5.9.3",
+        "vite": "^5.4.11",
+        "vite-plugin-svg-spritemap": "^1.0.13",
+        "vitest": "^4.1.0"
+    }
+}

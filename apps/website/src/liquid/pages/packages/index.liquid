@@ -1,0 +1,68 @@
+---
+layout: default
+identifier: packages
+slug:
+  en: packages
+  de: pakete
+priority: 0.85
+---
+<section class="page-hero packages-hero">
+  <div class="container">
+    <div>
+      <h1>{{ i18n.catalog.heading | escape }} <span>{{ globals.siteName }}</span></h1>
+      <p class="page-lead">{{ i18n.catalog.lead | escape }} <a href="{{ 'docs-core' | page_url }}">3c3e Core</a>. {{ i18n.catalog.detail | escape }}</p>
+      <a class="inline-cta" href="#request">
+        {{ i18n.catalog.suggest | escape }}
+        {% icon 'arrow-right', width: '18', height: '18' %}
+      </a>
+    </div>
+    {% render 'packages-art' %}
+  </div>
+</section>
+
+<div class="container package-catalog">
+  {% assign names = 'image,podcast' | split: ',' %}
+  {% for name in names %}
+    {% assign item = i18n.catalog[name] %}
+    {% assign docId = 'docs-' | append: name %}
+    <article>
+      <div class="package-head">
+        {% render 'package-symbol', name: name %}
+        <h2>{{ i18n.nav[name] | escape }}</h2>
+        <span class="package-version">v{{ globals.versions[name] }}</span>
+      </div>
+      <p>{{ item.description | escape }}</p>
+      <div class="package-actions">
+        <a class="source-link" href="{{ globals.repoUrl }}/tree/main/packages/{{ name }}" target="_blank" rel="noopener noreferrer">
+          {% icon 'github', width: '17', height: '17' %}
+          {{ i18n.actions.source }}
+        </a>
+        <a class="inline-cta" href="{{ docId | page_url }}">
+          {{ item.docs | escape }}
+          {% icon 'arrow-right', width: '18', height: '18' %}
+        </a>
+      </div>
+    </article>
+  {% endfor %}
+</div>
+
+{% assign request = i18n.request %}
+<section class="package-request" id="request" aria-labelledby="request-heading">
+  <div class="container">
+    <div>
+      <h2 id="request-heading">{{ request.heading | escape }}</h2>
+      <p>{{ request.lead | escape }}</p>
+    </div>
+    <form class="faq-form" data-issue-form="packages" data-repo-url="{{ globals.repoUrl }}" aria-labelledby="request-heading">
+      <div class="faq-field">
+        <label for="package-title">{{ request.title | escape }}</label>
+        <input id="package-title" name="title" type="text" required maxlength="90" placeholder="{{ request.title_hint | escape }}">
+      </div>
+      <div class="faq-field">
+        <label for="package-body">{{ request.body | escape }}</label>
+        <textarea id="package-body" name="body" rows="4" required maxlength="800" placeholder="{{ request.body_hint | escape }}"></textarea>
+      </div>
+      {% render 'issue-actions', i18n: i18n, globals: globals %}
+    </form>
+  </div>
+</section>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+  <head>
+    {% render 'head-meta',
+      page: page,
+      i18n: i18n,
+      lang: lang,
+      allLangs: allLangs,
+      globals: globals,
+      canonicalUrl: canonicalUrl,
+      alternateUrls: alternateUrls,
+      xDefaultUrl: xDefaultUrl
+    %}
+    {% block head %}{% endblock %}
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">{{ i18n.a11y.skip_to_content }}</a>
+
+    <div class="site-shell">
+      {% render 'header',
+        i18n: i18n,
+        globals: globals,
+        currentIdentifier: page.identifier
+      %}
+
+      <main id="main-content" class="site-main">
+        {% block content %}{% endblock %}
+      </main>
+
+      {% render 'footer',
+        i18n: i18n,
+        lang: lang,
+        allLangs: allLangs,
+        alternatePaths: alternatePaths,
+        globals: globals
+      %}
+    </div>
+
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>

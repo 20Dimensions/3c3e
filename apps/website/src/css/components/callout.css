@@ -1,0 +1,25 @@
+.showcase-frame {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-surface);
+
+  & img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+.callout {
+  margin-top: 1rem;
+  padding: 0.95rem 1.1rem;
+  background: var(--accent-tint);
+  border: 1px solid var(--accent-border);
+  border-left: 3px solid var(--accent-fill);
+  border-radius: var(--radius-sm);
+
+  & p {
+    font-size: 0.92rem;
+    color: var(--ink-primary);
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "slug": "faq",
+  "meta": {
+    "title": "FAQ — 3c3e",
+    "description": "Answers on forms, vibecoding vs. conventions, Vite + Liquid architecture, SPA coexistence, licensing, and hosting for @20dimensions/3c3e."
+  },
+  "faq": {
+    "heading": "Frequently asked questions",
+    "lead": "Questions about forms, AI, hosting and usage rights. What else would you like to know?",
+    "form": {
+      "title": "Suggest a question",
+      "question_label": "Your question",
+      "question_placeholder": "e.g. How do custom Liquid filters or multi-region slugs work?"
+    },
+    "items": [
+      {
+        "q": "How do I create forms?",
+        "a": "Use standard semantic HTML form elements inside your Liquid templates and connect them to a lightweight static form backend such as Formspree, Basin, or a small Cloudflare Worker. The question form right next to this FAQ follows that exact static-first pattern without adding a database or framework runtime."
+      },
+      {
+        "q": "Why not fully vibecode every site?",
+        "a": "Prompting alone is fast for a first draft, but unguarded templates quickly accumulate broken #anchor hashes, hardcoded /de/ links, duplicate h1 headings, missing hreflang alternates, and unoptimized PNGs. 3c3e pairs clear file conventions (AGENTS.md) with 12 compile-time guardrails so both humans and AI agents get immediate hard feedback before deployment."
+      },
+      {
+        "q": "Why Liquid + Vite instead of Astro, Next.js, or Hugo?",
+        "a": "3c3e gives you standard Liquid templates for copy/SEO pages, instant Vite HMR for modern nested CSS and progressive JS modules, and first-class localized slugs via colocated {lang}.json files—without React hydration overhead or proprietary DSL lock-in."
+      },
+      {
+        "q": "Can I combine 3c3e with an SPA or backend app?",
+        "a": "Yes. You can generate multilingual marketing, legal, and documentation pages statically with 3c3e while serving an interactive SPA or app behind routes listed in ignoreRoutes—the setup used in production by foxable.app and my-relaunch.com."
+      },
+      {
+        "q": "Can I use 3c3e in my project?",
+        "a": "You can inspect the code on GitHub. Christopher Adels reserves all rights. There is currently no general license. To request permission, use the contact details in the legal notice."
+      },
+      {
+        "q": "Where can I host a 3c3e site?",
+        "a": "Anywhere static files are served. Every production build outputs plain HTML/CSS/JS plus _worker.js for Cloudflare Pages server-side language negotiation, Netlify _redirects, and a portable root index.html redirect."
+      }
+    ]
+  }
+}

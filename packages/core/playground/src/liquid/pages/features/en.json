@@ -1,0 +1,35 @@
+{
+    "features": {
+        "title": "Features",
+        "meta": {
+            "title": "Features - Static Site Builder Demo",
+            "description": "Explore the powerful features of the Static Site Builder including file-based routing, multi-language support, and Vite integration."
+        },
+        "items": {
+            "routing": {
+                "title": "File-Based Routing",
+                "description": "Drop a .liquid file into src/pages/ and it becomes a page."
+            },
+            "i18n": {
+                "title": "Multi-Language",
+                "description": "Auto-detects languages from src/locales/*.json and seamlessly deep-merges colocated page-level translation files."
+            },
+            "frontmatter": {
+                "title": "YAML Frontmatter",
+                "description": "Layouts, sitemap priority, noindex, and custom metadata per page."
+            },
+            "sitemap": {
+                "title": "Auto Sitemap",
+                "description": "Generates sitemap.xml with hreflang alternates for all languages."
+            },
+            "vite": {
+                "title": "Vite Integration",
+                "description": "Auto rollup inputs, file watcher with HMR, and root redirect."
+            },
+            "env": {
+                "title": "Environment Variables",
+                "description": ".env files with Vite-compatible precedence."
+            }
+        }
+    }
+}

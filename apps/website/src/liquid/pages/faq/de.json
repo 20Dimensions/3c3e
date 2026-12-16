@@ -1,0 +1,42 @@
+{
+  "slug": "faq",
+  "meta": {
+    "title": "FAQ — 3c3e",
+    "description": "Antworten zu Formularen, Vibecoding vs. Konventionen, Liquid + Vite, SPA-Kombination, Kosten und Hosting für @20dimensions/3c3e."
+  },
+  "faq": {
+    "heading": "Häufige Fragen",
+    "lead": "Fragen zu Formularen, KI, Hosting und Nutzungsrechten. Was möchtest du noch wissen?",
+    "form": {
+      "title": "Frage vorschlagen",
+      "question_label": "Deine Frage",
+      "question_placeholder": "z. B. Wie funktionieren eigene Liquid-Filter oder lokalisierte Slugs?"
+    },
+    "items": [
+      {
+        "q": "Wie erstelle ich Formulare?",
+        "a": "Mit ganz normalen semantischen HTML-Formularen direkt im Liquid-Template, angebunden an einen schlanken Form-Service wie Formspree, Basin oder einen kleinen Cloudflare Worker. Das Frage-Formular nebenan nutzt genau dieses Static-First-Prinzip ohne eigene Datenbank."
+      },
+      {
+        "q": "Warum nicht einfach komplett vibecoden?",
+        "a": "Freies Prompten liefert schnell erste Entwürfe, führt aber ohne Leitplanken oft zu toten #Ankern, fest verdrahteten /de/-Links, mehreren h1-Überschriften, fehlenden hreflang-Alternates und unkomprimierten PNGs. 3c3e kombiniert klare Konventionen (AGENTS.md) mit 12 Build-Guardrails, sodass Fehler von Mensch wie KI sofort beim Bauen auffallen."
+      },
+      {
+        "q": "Warum Liquid + Vite statt Astro, Next.js oder Hugo?",
+        "a": "3c3e verbindet lesbare Liquid-Templates für SEO- und Doku-Seiten mit schnellem Vite-HMR für modernes verschachteltes CSS und JS sowie erstklassigem i18n über kolokierte {lang}.json-Dateien—ohne JS-Hydration-Ballast."
+      },
+      {
+        "q": "Kann ich 3c3e mit einer SPA oder Web-App kombinieren?",
+        "a": "Ja. Statische Marketing-, Doku- und Legal-Seiten lassen sich mit 3c3e generieren, während interaktive App-Routen über ignoreRoutes ausgenommen werden—genauso eingesetzt bei foxable.app und my-relaunch.com."
+      },
+      {
+        "q": "Darf ich 3c3e für mein Projekt verwenden?",
+        "a": "Der Code ist auf GitHub einsehbar. Christopher Adels behält alle Rechte. Eine allgemeine Nutzungslizenz gibt es derzeit nicht. Für eine Freigabe nutze bitte den Kontakt im Impressum."
+      },
+      {
+        "q": "Wo kann ich eine 3c3e-Website hosten?",
+        "a": "Überall dort, wo statische Dateien ausgeliefert werden. Jeder Build erzeugt pures HTML/CSS/JS samt _worker.js für Cloudflare Pages, Netlify _redirects und einem portablen Root-Redirect in index.html."
+      }
+    ]
+  }
+}

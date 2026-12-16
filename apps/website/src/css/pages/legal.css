@@ -1,0 +1,27 @@
+.legal-section {
+  padding-block: clamp(2.5rem, 5vw, 4rem) 4.5rem;
+
+  & .legal-container {
+    width: min(100%, 46rem);
+  }
+
+  & h1 {
+    margin-bottom: 1.5rem;
+  }
+
+  & h2 {
+    margin-top: 2rem;
+    margin-bottom: 0.65rem;
+    font-size: 1.25rem;
+  }
+
+  & h3 {
+    margin-top: 1.25rem;
+    margin-bottom: 0.45rem;
+    font-size: 1.02rem;
+  }
+
+  & p + p {
+    margin-top: 0.75rem;
+  }
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ lang }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ i18n.title | escape }}</title>
+    <meta name="description" content="{{ i18n.description | escape }}">
+    <link rel="canonical" href="{{ canonicalUrl | escape }}">
+    {% for language in allLangs %}
+      <link rel="alternate" hreflang="{{ language }}" href="{{ alternateUrls[language] | escape }}">
+    {% endfor %}
+    <link rel="alternate" hreflang="x-default" href="{{ xDefaultUrl | escape }}">
+    <meta property="og:title" content="{{ i18n.title | escape }}">
+    <meta property="og:description" content="{{ i18n.description | escape }}">
+    <meta property="og:url" content="{{ canonicalUrl | escape }}">
+    <link rel="stylesheet" href="/src/main.css">
+  </head>
+  <body>
+    <header>
+      <a href="{{ 'home' | page_url }}">3c3e</a>
+      <nav aria-label="{{ i18n.languages | escape }}">
+        {% for language in allLangs %}
+          <a lang="{{ language }}" hreflang="{{ language }}" href="{{ alternatePaths[language] }}"{% if language == lang %} aria-current="page"{% endif %}>{{ language | upcase }}</a>
+        {% endfor %}
+      </nav>
+    </header>
+    <main>
+      <h1>{{ i18n.title | escape }}</h1>
+      <p>{{ i18n.description | escape }}</p>
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

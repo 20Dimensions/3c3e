@@ -1,0 +1,251 @@
+.faq-section {
+  padding-block: clamp(2.25rem, 5vw, 3.75rem) 4.5rem;
+  scroll-margin-top: 4.5rem;
+
+  & .faq-grid {
+    display: grid;
+    gap: 2.25rem;
+    align-items: start;
+
+    @media (min-width: 920px) {
+      grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+      gap: 3rem;
+    }
+  }
+
+  & .faq-intro {
+    & h2 {
+      margin-bottom: 0.65rem;
+    }
+
+    & .faq-lead {
+      color: var(--ink-muted);
+      max-width: 44ch;
+    }
+  }
+
+  & .faq-list {
+    display: grid;
+    gap: 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+}
+
+.faq-form-card {
+  margin-top: 1.5rem;
+  padding: 1.35rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+
+  &.faq-form-card--flush {
+    margin-top: 0;
+  }
+
+  & h2,
+  & h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.95rem;
+  }
+}
+
+.faq-form {
+  display: grid;
+  gap: 0.95rem;
+  grid-template-columns: minmax(0, 1fr);
+
+  & .request-note {
+    font-size: .9rem;
+    line-height: 1.45;
+    color: var(--ink-muted);
+  }
+  & button:disabled { display: none; }
+}
+
+.faq-field-row {
+  display: grid;
+  gap: 0.95rem;
+
+  @media (min-width: 560px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.faq-field {
+  display: grid;
+  gap: 0.35rem;
+
+  & label {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  & input,
+  & textarea {
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    color: var(--ink-primary);
+    resize: vertical;
+
+    &::placeholder {
+      color: var(--ink-muted);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent-fill);
+      outline-offset: 1px;
+      border-color: var(--accent-fill);
+    }
+  }
+}
+
+.faq-checkbox-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  & legend {
+    padding: 0;
+    margin-bottom: 0.45rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  & .faq-checkbox-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+
+  & .faq-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ink-secondary);
+    cursor: pointer;
+
+    & input[type="checkbox"] {
+      width: 1rem;
+      height: 1rem;
+      margin: 0;
+      accent-color: var(--accent-fill);
+    }
+  }
+}
+
+.faq-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.faq-issue-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--ink-primary);
+    text-decoration: underline;
+  }
+}
+
+.faq-form-status {
+  font-size: 0.85rem;
+  color: var(--accent-ink);
+  min-height: 1.2em;
+
+  &:empty {
+    display: none;
+  }
+
+  &.is-error {
+    color: var(--danger-ink);
+  }
+
+  & a {
+    font-weight: 600;
+  }
+}
+
+.faq-item {
+  border-top: 1px solid var(--border-subtle);
+
+  & summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 1.25rem 0;
+    font-family: var(--font-display);
+    line-height: 1.35;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover {
+      color: var(--accent-ink);
+    }
+
+    & .faq-chevron {
+      color: var(--ink-muted);
+      rotate: -90deg;
+    }
+  }
+
+  &[open] > summary {
+    color: var(--accent-ink);
+
+    & .faq-chevron {
+      color: var(--accent-ink);
+      rotate: 0deg;
+    }
+  }
+
+  & .faq-answer {
+    padding: 0 0 1.5rem 1.8rem;
+
+    & p {
+      font-size: 0.925rem;
+      color: var(--ink-secondary);
+    }
+  }
+
+  &::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+
+  &:not([open])::details-content {
+    block-size: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    & summary .faq-chevron {
+      transition: rotate 180ms ease;
+    }
+
+    &::details-content {
+      transition: block-size 220ms ease-in-out, content-visibility 220ms ease-in-out, display 220ms ease-in-out;
+      transition-behavior: allow-discrete;
+    }
+  }
+}

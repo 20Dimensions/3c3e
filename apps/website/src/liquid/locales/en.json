@@ -1,0 +1,113 @@
+{
+  "site": {
+    "name": "3c3e"
+  },
+  "meta": {
+    "title": "3c3e (<>) — Liquid & Vite Static Site Builder",
+    "description": "Convention-based multi-language Liquid and Vite static site builder ecosystem."
+  },
+  "a11y": {
+    "skip_to_content": "Skip to main content"
+  },
+  "nav": {
+    "aria_label": "Primary navigation",
+    "mobile_aria_label": "Mobile navigation",
+    "home_label": "Home",
+    "docs": "Docs",
+    "packages": "Packages",
+    "ai_guide": "AI guide",
+    "image": "Image",
+    "podcast": "Podcast",
+    "showcase": "Showcase",
+    "lang_label": "Language selection",
+    "github_label": "3c3e on GitHub",
+    "menu_toggle": "Toggle navigation menu"
+  },
+  "theme": {
+    "toggle": "Toggle color theme",
+    "to_dark": "Switch to dark theme",
+    "to_light": "Switch to light theme"
+  },
+  "actions": {
+    "copy_code": "Copy to clipboard",
+    "copied": "Copied",
+    "starter": "Starter project",
+    "read_docs": "Read docs",
+    "view_github": "GitHub",
+    "explore_package": "Package docs",
+    "view_showcase": "View showcase",
+    "source": "View source",
+    "rights": "Usage rights"
+  },
+  "hero": {
+    "preview_aria": "Configuration and build preview",
+    "tab_build": "Build output"
+  },
+  "docs": {
+    "breadcrumb_label": "Breadcrumb",
+    "sidebar_label": "Documentation navigation",
+    "sidebar_toggle": "Documentation menu",
+    "switcher_label": "Package",
+    "sections_label": "On this page",
+    "nav": {
+      "core": {
+        "quickstart": "Project overview",
+        "structure": "Project Structure",
+        "config": "Configuration",
+        "routing": "Routing & Slugs",
+        "linking": "page_url Linking",
+        "context": "Template Context",
+        "icons": "SVG Spritemaps",
+        "redirects": "Root Redirects",
+        "guardrails": "Guardrails"
+      },
+      "image": {
+        "install": "Package",
+        "config": "Plugin Config",
+        "tag": "Tag Usage",
+        "presets": "Art Direction Presets",
+        "guardrail": "Build Guardrail"
+      },
+      "podcast": {
+        "install": "Package",
+        "config": "Plugin Config",
+        "frontmatter": "Episode Frontmatter",
+        "liquid": "Liquid Tags & Filters",
+        "cli": "Scaffolding & CLI",
+        "hosting": "Streaming & R2"
+      }
+    }
+  },
+  "not_found": {
+    "title": "Page not found",
+    "desc": "The requested path does not match any generated route on 3c3e.de.",
+    "back_home": "Back to home"
+  },
+  "footer": {
+    "nav_aria": "Footer navigation",
+    "legal_aria": "Legal",
+    "tagline": "Multilingual static sites with Liquid and Vite.",
+    "packages_heading": "Packages",
+    "resources_heading": "Resources",
+    "project_heading": "Project",
+    "pkg_core": "3c3e Core",
+    "pkg_image": "3c3e-image",
+    "pkg_podcast": "3c3e-podcast",
+    "request_package": "Suggest a package",
+    "faq": "FAQ",
+    "ai_guide": "AI Website Guide",
+    "compare": "Compare",
+    "about": "About",
+    "imprint": "Imprint",
+    "privacy": "Privacy Policy",
+    "built_with": "Built with 3c3e by"
+  },
+  "forms": {
+    "notice": "This creates a draft. Opening the link sends your entries to GitHub. The issue becomes public when you submit it there. Please leave out private information.",
+    "prepare": "Prepare GitHub issue",
+    "required": "Please enter some text.",
+    "ready": "Your draft is ready.",
+    "open": "Review and publish on GitHub",
+    "direct": "Create an issue on GitHub"
+  }
+}

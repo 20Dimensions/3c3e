@@ -1,0 +1,97 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a class="footer-brand-link" href="{{ 'home' | page_url }}">
+        {% render 'brand-mark', size: 26, monochrome: true %}
+        <span class="footer-wordmark">3c3e</span>
+      </a>
+      <p class="footer-tagline">{{ i18n.footer.tagline }}</p>
+
+      <div class="footer-badges-row">
+        <a href="{{ globals.companyUrl }}" target="_blank" rel="noopener noreferrer" class="footer-20d-link" aria-label="Made in Germany by 20dimensions">
+          <span class="footer-made-by">Made in Germany by</span>
+          <svg class="footer-20d-svg" width="20" height="16" viewBox="0 0 330 262" fill="currentColor" aria-hidden="true">
+            <path d="M175.645,227.8l-10.951-.02H38.146c-23.326,0-27.718,0-38.146,1.1C1.372,214.331,3.018,205,6.586,195.12c7.135-21.406,20.033-40.616,38.146-57.081,10.154-9.33,18.387-15.368,46.928-34.852,25.248-17.015,31.285-24.7,31.285-38.97,0-15.093-13.722-25.522-33.481-25.522-14.27,0-25.247,5.215-31.834,14.819-4.116,6.038-5.763,12.075-7.41,24.425L1.647,72.45C5.763,50.221,10.7,38.695,21.131,26.071,35.95,9.056,59,0,88.641,0c29.291,0,52.4,8.219,66.635,22.621a72.724,72.724,0,0,1,6.353-4.18,73.692,73.692,0,0,1,13.248-6.076,75.6,75.6,0,0,1,24.634-4.08c1.671,0,3.367.054,5.044.162a85.432,85.432,0,0,1,15.207,2.363,77.673,77.673,0,0,0-18.835,12.352,76.259,76.259,0,0,0-10.48,11.417,74.456,74.456,0,0,0-13.03,28.488,76.2,76.2,0,0,0-1.772,16.38V227.8l35.154-1.544a77.475,77.475,0,0,0,14.909-2.116,75.853,75.853,0,0,0,36.573-20.924,74.546,74.546,0,0,0,8.618-10.728,72.926,72.926,0,0,0,6.475-12.155,71.29,71.29,0,0,0,5.477-27.45V89.526a78.019,78.019,0,0,0-5.935-29.846,80.812,80.812,0,0,0-7.02-13.306,83.093,83.093,0,0,0-9.348-11.808A84.621,84.621,0,0,0,219.762,10.81a79.348,79.348,0,0,1,7.929-3.18,80.913,80.913,0,0,1,26.074-4.269c1.915,0,3.862.067,5.785.2a76.136,76.136,0,0,1,50.027,23.6A75.152,75.152,0,0,1,317.96,37.79a72.957,72.957,0,0,1,6.3,11.96,70.813,70.813,0,0,1,3.953,12.984,70.01,70.01,0,0,1,1.376,13.8V177.562a77.117,77.117,0,0,1-5.923,29.663,79.564,79.564,0,0,1-7.006,13.184,81.652,81.652,0,0,1-9.329,11.67A83.35,83.35,0,0,1,282.6,249.772a84,84,0,0,1-14.936,5.331,85.085,85.085,0,0,1-16.2,2.465s-27.947.887-46.9,1.924-28.914,2.223-28.914,2.223ZM105.93,142.429c-11.251,7.959-23.875,18.661-30.187,25.248a58.268,58.268,0,0,0-12.9,20.308c26.7,0,47.57-.012,63.686-.029V128.061C121.47,131.622,114.844,136.235,105.93,142.429Z" fill-rule="evenodd"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <nav class="footer-groups" aria-label="{{ i18n.footer.nav_aria }}">
+      <div class="footer-group">
+        <h2>{{ i18n.footer.packages_heading }}</h2>
+        <ul>
+          <li><a href="{{ 'docs-core' | page_url }}">{{ i18n.footer.pkg_core }}</a></li>
+          <li><a href="{{ 'docs-image' | page_url }}">{{ i18n.footer.pkg_image }}</a></li>
+          <li><a href="{{ 'docs-podcast' | page_url }}">{{ i18n.footer.pkg_podcast }}</a></li>
+          <li><a href="{{ 'packages#request' | page_url }}">{{ i18n.footer.request_package }}</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-group">
+        <h2>{{ i18n.footer.resources_heading }}</h2>
+        <ul>
+          <li><a href="{{ 'ai-guide' | page_url }}">{{ i18n.footer.ai_guide }}</a></li>
+          <li><a href="{{ 'compare' | page_url }}">{{ i18n.footer.compare }}</a></li>
+          <li><a href="{{ 'showcase' | page_url }}">{{ i18n.nav.showcase }}</a></li>
+          <li><a href="{{ 'faq' | page_url }}">{{ i18n.footer.faq }}</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-group">
+        <h2>{{ i18n.footer.project_heading }}</h2>
+        <ul>
+          <li><a href="{{ 'about' | page_url }}">{{ i18n.footer.about }}</a></li>
+          <li>
+            <a href="{{ globals.repoUrl }}" target="_blank" rel="noopener noreferrer">
+              GitHub
+              {% icon 'external-link', width: '13', height: '13' %}
+            </a>
+          </li>
+          <li>
+            <a href="{{ globals.repoUrl }}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">
+              {{ i18n.actions.rights }}
+              {% icon 'external-link', width: '13', height: '13' %}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+
+  <div class="container footer-bottom">
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="{{ i18n.theme.toggle }}">
+      <span class="theme-option theme-option--to-dark">
+        {% icon 'moon', width: '18', height: '18' %}
+        <span>{{ i18n.theme.to_dark }}</span>
+      </span>
+      <span class="theme-option theme-option--to-light">
+        {% icon 'sun', width: '18', height: '18' %}
+        <span>{{ i18n.theme.to_light }}</span>
+      </span>
+    </button>
+
+    <div class="footer-meta">
+      <p class="footer-copy tabular-nums">© 2026</p>
+      <nav class="footer-legal" aria-label="{{ i18n.footer.legal_aria }}">
+        <a href="{{ 'imprint' | page_url }}">{{ i18n.footer.imprint }}</a>
+        <a href="{{ 'privacy' | page_url }}">{{ i18n.footer.privacy }}</a>
+      </nav>
+    </div>
+
+    <div class="footer-lang-switcher" role="group" aria-label="{{ i18n.nav.lang_label }}">
+      {% icon 'globe', width: '14', height: '14', class: 'lang-globe-icon' %}
+      <div class="lang-switch">
+        {% for altLang in allLangs %}
+          {% unless forloop.first %}<span aria-hidden="true">/</span>{% endunless %}
+          <a
+            href="{{ alternatePaths[altLang] }}"
+            lang="{{ altLang }}"
+            hreflang="{{ altLang }}"
+            {% if altLang == lang %}aria-current="page"{% endif %}
+          >{{ altLang | upcase }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</footer>

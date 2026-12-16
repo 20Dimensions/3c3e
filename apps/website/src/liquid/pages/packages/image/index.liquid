@@ -1,0 +1,120 @@
+---
+layout: docs
+identifier: docs-image
+slug:
+  en: packages/image
+  de: pakete/image
+priority: 0.85
+---
+<header class="docs-header">
+  <p class="docs-package-name">
+    {% render 'package-symbol', name: 'image' %}
+    <code>@20dimensions/3c3e-image</code>
+    <span class="tabular-nums">v{{ globals.versions.image }}</span>
+  </p>
+  <h1>{{ i18n.page.title | escape }}</h1>
+  <p class="docs-lead">{% render 'inline-code', text: i18n.page.lead %}</p>
+</header>
+
+<section id="install" class="docs-section">
+  <h2>{{ i18n.sections.install.title }}</h2>
+  <p>{% render 'inline-code', text: i18n.sections.install.body %}</p>
+
+  <a class="source-link" href="{{ globals.repoUrl }}/tree/main/packages/image" target="_blank" rel="noopener noreferrer">
+    {% icon 'github', width: '18', height: '18' %}
+    {{ i18n.actions.source }}
+    {% icon 'arrow-up-right', width: '15', height: '15' %}
+  </a>
+</section>
+
+<section id="config" class="docs-section">
+  <h2>{{ i18n.sections.config.title }}</h2>
+  <p>{% render 'inline-code', text: i18n.sections.config.body %}</p>
+
+  <div class="code-panel">
+    <div class="code-panel-header">
+      <span class="code-panel-title">vite.config.js</span>
+    </div>
+    <div class="code-panel-body">
+      <pre><code>import { liquidSitePlugin } from '@20dimensions/3c3e/vite';
+import { liquidImagePlugin } from '@20dimensions/3c3e-image';
+
+export default {
+  plugins: [
+    liquidSitePlugin({
+      domain: 'https://example.com',
+      defaultLanguage: 'en',
+      plugins: [
+        liquidImagePlugin({
+          formats: ['avif', 'webp', 'original'],
+          widths: [],
+          multipliers: [1, 2],
+          quality: 82,
+          injectDimensions: true,
+          warnUnoptimizedImages: true,
+          baseDir: process.cwd(),
+        }),
+      ],
+    }),
+  ],
+};</code></pre>
+    </div>
+  </div>
+</section>
+
+<section id="tag" class="docs-section">
+  <h2>{{ i18n.sections.tag.title }}</h2>
+  <p>{% render 'inline-code', text: i18n.sections.tag.body %}</p>
+
+  <div class="code-panel">
+    <div class="code-panel-header">
+      <span class="code-panel-title">Liquid Template</span>
+    </div>
+    <div class="code-panel-body">
+      <pre><code>{% raw %}{% optimized_image "src/images/hero.jpg"
+   alt=i18n.hero.alt
+   sizes="(max-width: 768px) 100vw, 1200px"
+   loading="eager" %}
+
+{% optimized_image item.cover
+   preset="card"
+   alt=item.title
+   loading="lazy" %}{% endraw %}</code></pre>
+    </div>
+  </div>
+</section>
+
+<section id="presets" class="docs-section">
+  <h2>{{ i18n.sections.presets.title }}</h2>
+  <p>{% render 'inline-code', text: i18n.sections.presets.body %}</p>
+
+  <div class="code-panel">
+    <div class="code-panel-header">
+      <span class="code-panel-title">Art direction presets</span>
+    </div>
+    <div class="code-panel-body">
+      <pre><code>presets: {
+  card: [
+    {
+      media: '(max-width: 480px)',
+      width: 400,
+      sizes: '100vw',
+      aspectRatio: '1:1',
+      position: 'top',
+    },
+    {
+      media: 'default',
+      width: 380,
+      sizes: '(max-width: 1024px) 50vw, 380px',
+      aspectRatio: '16:10',
+    },
+  ],
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+<section id="guardrail" class="docs-section">
+  <h2>{{ i18n.sections.guardrail.title | escape }}</h2>
+  <p>{% render 'inline-code', text: i18n.sections.guardrail.body %}</p>
+</section>

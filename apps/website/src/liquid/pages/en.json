@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "title": "3c3e — Liquid & Vite Static Site Builder with Guardrails",
+    "description": "Modular multi-language Liquid and Vite static site builder with localized slugs, AVIF/WebP image pipelines, RSS 2.0 podcast feeds, and 12 build guardrails."
+  },
+  "hero": {
+    "title": "One template.",
+    "title_end": "Many languages.",
+    "subtitle": "3c3e builds multilingual static sites with Liquid and Vite. If your AI changes a URL, the build shows you which links broke.",
+    "start": "Read the docs"
+  },
+  "ecosystem": {
+    "heading": "The 3c3e packages",
+    "core": {
+      "title": "Core",
+      "desc": "Render Liquid templates with localized URLs, internal links and a sitemap for every language."
+    },
+    "image": {
+      "title": "Image",
+      "desc": "Turn a single source image into responsive AVIF and WebP files with one Liquid tag."
+    },
+    "podcast": {
+      "title": "Podcast",
+      "desc": "Publish episodes to your own RSS feed with duration and file size taken directly from the audio."
+    }
+  },
+  "guardrails": {
+    "heading": "12 build checks",
+    "lead": "3c3e checks templates and rendered HTML for broken links, missing translations and other issues before you publish.",
+    "filter_label": "Filter guardrails by category",
+    "filters": {
+      "all": "All (12)",
+      "routing": "Routing & Links",
+      "seo": "SEO & HTML",
+      "plugins": "Image & Podcast"
+    },
+    "rules": [
+      {
+        "code": "slug-collision",
+        "level": "fatal",
+        "levelLabel": "Fatal",
+        "category": "routing",
+        "title": "Route collision guard",
+        "desc": "Aborts the build immediately if two pages resolve to the same localized URL path."
+      },
+      {
+        "code": "slug-hygiene",
+        "level": "warn",
+        "levelLabel": "Guard",
+        "category": "routing",
+        "title": "Kebab-case slug hygiene",
+        "desc": "Flags uppercase letters, spaces, or unsafe URL characters in custom slug definitions."
+      },
+      {
+        "code": "case-clash",
+        "level": "warn",
+        "levelLabel": "Guard",
+        "category": "routing",
+        "title": "Cross-platform case check",
+        "desc": "Detects template paths that only differ by letter case before Linux CI containers fail."
+      },
+      {
+        "code": "direct-link",
+        "level": "warn",
+        "levelLabel": "Guard",
+        "category": "routing",
+        "title": "Hardcoded URL detector",
+        "desc": "Warns on raw internal href=\"/de/...\" links that bypass the resilient page_url helper."
+      },
+      {
+        "code": "broken-link",
+        "level": "strict",
+        "levelLabel": "Strict",
+        "category": "routing",
+        "title": "Post-render link crawler",
+        "desc": "Crawls every generated HTML page to verify that internal targets match real output routes."
+      },
+      {
+        "code": "broken-anchor",
+        "level": "strict",
+        "levelLabel": "Strict",
+        "category": "routing",
+        "title": "Fragment #anchor check",
+        "desc": "Verifies that every #hash target matches an existing id or name in the destination HTML."
+      },
+      {
+        "code": "missing-translation",
+        "level": "warn",
+        "levelLabel": "Guard",
+        "category": "seo",
+        "title": "Locale key parity",
+        "desc": "Compares global translation dictionaries across languages and reports missing keys."
+      },
+      {
+        "code": "missing-meta",
+        "level": "warn",
+        "levelLabel": "Guard",
+        "category": "seo",
+        "title": "Head & hreflang completeness",
+        "desc": "Confirms <title>, rel=\"canonical\", hreflang=\"x-default\", and detects accidental duplicates."
+      },
+      {
+        "code": "heading-hierarchy",
+        "level": "warn",
+        "levelLabel": "Guard",
+        "category": "seo",
+        "title": "Single <h1> enforcement",
+        "desc": "Ensures every rendered page exposes exactly one top-level <h1> heading for SEO and a11y."
+      },
+      {
+        "code": "invalid-json-ld",
+        "level": "warn",
+        "levelLabel": "Guard",
+        "category": "seo",
+        "title": "JSON-LD parser check",
+        "desc": "Parses every <script type=\"application/ld+json\"> block to reject malformed structured data."
+      },
+      {
+        "code": "unoptimized-image",
+        "level": "warn",
+        "levelLabel": "Plugin",
+        "category": "plugins",
+        "title": "Raw <img> detector",
+        "desc": "Flags local raster `<img>` tags that bypassed `{% optimized_image %}` or miss intrinsic sizing."
+      },
+      {
+        "code": "podcast-schema",
+        "level": "warn",
+        "levelLabel": "Plugin",
+        "category": "plugins",
+        "title": "RSS & episode validation",
+        "desc": "Validates unique GUIDs, RFC-2822 dates, square artwork, chapter JSON, and positive durations."
+      }
+    ]
+  },
+  "proof": {
+    "heading": "Built with 3c3e",
+    "desc": "The English and German guides on my-relaunch.com share the same templates. This site runs on 3c3e too. Switch languages in the footer to see how its links change.",
+    "image_alt": "Desktop view of my-relaunch.com built with 3c3e"
+  },
+  "ai": {
+    "heading": "Vibe coding with 3c3e",
+    "desc": "“Add a German version of the About page.” Your coding agent can follow the conventions in `AGENTS.md` to put the translation in `de.json`. Both languages share the same Liquid template.",
+    "guide_cta": "Guide to building sites with AI",
+    "faq_cta": "Frequently asked questions",
+    "compare_cta": "Compare 3c3e"
+  },
+  "example": {
+    "heading": "From template to page",
+    "body": "Keep translations next to your Liquid template. 3c3e maps each language to its own URL.",
+    "link": "Read the docs"
+  }
+}

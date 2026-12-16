@@ -1,0 +1,14 @@
+{
+  "slug": "impressum",
+  "meta": {
+    "title": "Impressum — 3c3e",
+    "description": "Impressum und Anbieterkennzeichnung für 3c3e.de."
+  },
+  "page": {
+    "title": "Impressum",
+    "contact_title": "Kontakt",
+    "phone_label": "Telefon",
+    "responsible_title": "Inhaltlich verantwortlich",
+    "intro": "Anbieter gemäß § 5 DDG"
+  }
+}

@@ -1,0 +1,31 @@
+{
+    "hero": {
+        "title": "Static Site Builder",
+        "subtitle": "Convention-based multi-language static sites with Liquid templates and Vite integration.",
+        "cta": "Get Started"
+    },
+    "features": {
+        "items": {
+            "routing": {
+                "title": "File-Based Routing",
+                "description": "Drop a .liquid file into src/pages/ and it becomes a page."
+            },
+            "i18n": {
+                "title": "Multi-Language",
+                "description": "Auto-detects languages from src/locales/*.json and seamlessly deep-merges colocated page-level translation files."
+            },
+            "sitemap": {
+                "title": "Auto Sitemap",
+                "description": "Generates sitemap.xml with hreflang alternates for all languages."
+            }
+        }
+    },
+    "schema": {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Static Site Builder",
+        "description": "Convention-based multi-language static sites with Liquid templates and Vite integration.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All"
+    }
+}

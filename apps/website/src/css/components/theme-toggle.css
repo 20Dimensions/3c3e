@@ -1,0 +1,48 @@
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: .25rem 0;
+  background: none;
+  border: none;
+  color: var(--ink-secondary);
+  font: .9rem var(--font-display);
+  cursor: pointer;
+
+  &:hover { color: var(--accent-ink); }
+
+  & .theme-option {
+    gap: .55rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Default (light rendered): show moon ("Switch to dark") */
+  & .theme-option--to-light {
+    display: none;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle {
+  & .theme-option--to-dark {
+    display: none;
+  }
+
+  & .theme-option--to-light {
+    display: inline-flex;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle {
+    & .theme-option--to-dark {
+      display: none;
+    }
+
+    & .theme-option--to-light {
+      display: inline-flex;
+    }
+  }
+}

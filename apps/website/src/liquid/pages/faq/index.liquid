@@ -1,0 +1,75 @@
+---
+layout: default
+identifier: faq
+slug:
+  en: faq
+  de: faq
+priority: 0.8
+---
+{% block head %}
+  {% capture faq_schema %}
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {% for item in i18n.faq.items %}
+      {
+        "@type": "Question",
+        "name": {{ item.q | json }},
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": {{ item.a | json }}
+        }
+      }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  }
+  {% endcapture %}
+  <script type="application/ld+json">
+    {{ faq_schema }}
+  </script>
+{% endblock %}
+
+<section class="page-hero">
+  <div class="container">
+    <h1>{{ i18n.faq.heading | escape }}</h1>
+    <p class="page-lead">{{ i18n.faq.lead | escape }}</p>
+  </div>
+</section>
+
+<section class="faq-section" aria-label="{{ i18n.faq.heading | escape }}">
+  <div class="container faq-grid">
+    <div class="faq-intro">
+      <div class="faq-form-card faq-form-card--flush">
+        <h2>{{ i18n.faq.form.title | escape }}</h2>
+        <form class="faq-form" data-issue-form="faq" data-repo-url="{{ globals.repoUrl }}">
+          <div class="faq-field">
+            <label for="faq-question">{{ i18n.faq.form.question_label | escape }}</label>
+            <textarea
+              id="faq-question"
+              name="question"
+              rows="3" maxlength="800"
+              required
+              placeholder="{{ i18n.faq.form.question_placeholder | escape }}"
+            ></textarea>
+          </div>
+          {% render 'issue-actions', i18n: i18n, globals: globals %}
+        </form>
+      </div>
+    </div>
+
+    <div class="faq-list">
+      {% for item in i18n.faq.items %}
+        <details class="faq-item"{% if forloop.first %} open{% endif %}>
+          <summary>
+            {% icon 'chevron-down', width: '16', height: '16', class: 'faq-chevron' %}
+            <span>{{ item.q | escape }}</span>
+          </summary>
+          <div class="faq-answer">
+            <p>{{ item.a | escape }}</p>
+          </div>
+        </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>

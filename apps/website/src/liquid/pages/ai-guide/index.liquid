@@ -1,0 +1,213 @@
+---
+layout: default
+identifier: ai-guide
+slug:
+  en: ai-guide
+  de: ki-leitfaden
+priority: 0.9
+---
+{% block head %}
+  {% capture guide_schema %}
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": {{ i18n.meta.title | json }},
+        "description": {{ i18n.meta.description | json }},
+        "url": {{ canonicalUrl | json }},
+        "inLanguage": {{ lang | json }},
+        "author": {
+          "@type": "Organization",
+          "name": "20Dimensions",
+          "url": "https://20dimensions.com"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "3c3e",
+            "item": "{{ 'home' | page_url | prepend: 'https://3c3e.de' }}"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": {{ i18n.footer.ai_guide | json }},
+            "item": {{ canonicalUrl | json }}
+          }
+        ]
+      }
+    ]
+  }
+  {% endcapture %}
+  <script type="application/ld+json">
+    {{ guide_schema }}
+  </script>
+{% endblock %}
+
+<section class="page-hero">
+  <div class="container">
+    <h1>{{ i18n.page.title | escape }}</h1>
+    <p class="page-lead">{{ i18n.page.lead | escape }}</p>
+  </div>
+</section>
+
+<section id="reality" class="compare-section" aria-labelledby="reality-heading">
+  <div class="container">
+    <div class="compare-header">
+      <h2 id="reality-heading">{{ i18n.sections.reality.title | escape }}</h2>
+      <p>{{ i18n.sections.reality.body | escape }}</p>
+    </div>
+
+    <div class="compare-two-col">
+      <article class="compare-card">
+        <h3>{{ i18n.sections.reality.good_title | escape }}</h3>
+        <ul class="compare-list">
+          {% for item in i18n.sections.reality.good_points %}
+            <li>{{ item | escape }}</li>
+          {% endfor %}
+        </ul>
+      </article>
+
+      <article class="compare-card">
+        <h3>{{ i18n.sections.reality.break_title | escape }}</h3>
+        <ul class="compare-list">
+          {% for item in i18n.sections.reality.break_points %}
+            <li>{{ item | escape }}</li>
+          {% endfor %}
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="principles" class="compare-section" aria-labelledby="principles-heading">
+  <div class="container">
+    <div class="compare-header">
+      <h2 id="principles-heading">{{ i18n.sections.principles.title | escape }}</h2>
+      <p>{{ i18n.sections.principles.body | escape }}</p>
+    </div>
+
+    <div class="compare-two-col">
+      {% for card in i18n.sections.principles.cards %}
+        <article class="compare-card">
+          <h3>{{ card.title | escape }}</h3>
+          <p>{{ card.desc | escape }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="workflow" class="compare-section" aria-labelledby="workflow-heading">
+  <div class="container">
+    <div class="compare-header">
+      <h2 id="workflow-heading">{{ i18n.sections.workflow.title | escape }}</h2>
+      <p>{{ i18n.sections.workflow.body | escape }}</p>
+    </div>
+
+    <ol class="guide-steps">
+      {% for step in i18n.sections.workflow.steps %}
+        <li>
+          <span class="guide-step-num">{{ step.num | escape }}</span>
+          <div class="guide-step-body">
+            <h3>{{ step.title | escape }}</h3>
+            <p>{{ step.desc | escape }}</p>
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section id="agents-md" class="compare-section" aria-labelledby="agents-md-heading">
+  <div class="container">
+    <div class="compare-header">
+      <h2 id="agents-md-heading">{{ i18n.sections.agents_md.title | escape }}</h2>
+      <p>{{ i18n.sections.agents_md.body | escape }}</p>
+    </div>
+
+    <div class="code-panel">
+      <div class="code-panel-header">
+        <span class="code-panel-title">AGENTS.md</span>
+        <button type="button" class="copy-btn" data-copy-target="agents-md-template-code" aria-label="{{ i18n.actions.copy_code }}">
+          <span class="copy-icon-default">{% icon 'copy', width: '14', height: '14' %}</span>
+          <span class="copy-icon-done">{% icon 'check', width: '14', height: '14' %}</span>
+        </button>
+      </div>
+      <div class="code-panel-body">
+        <pre><code id="agents-md-template-code">{% raw %}# Website Engineering Rules (AGENTS.md)
+
+## 1. Architecture Boundaries
+- Keep layout templates semantic and free of hardcoded copy strings.
+- Store localized copy in colocated JSON dictionaries ({lang}.json).
+- Organize CSS by tokens, layout, components, and pages using nested rules.
+- Keep static sites free of unnecessary runtime frameworks, ORMs, or databases.
+
+## 2. UI Craft & Anti-Slop Rules
+- No decorative pill badges, meaningless eyebrows, gradients, or UI emojis.
+- Keep header chrome quiet; visual focus belongs on real content and product data.
+- Support both light and dark color-scheme modes with clear focus states.
+- Validate interactive forms via native HTML constraints plus simple POST endpoints.
+
+## 3. Mandatory Verification Loop
+- Run all build, lint, and link/HTML guardrail checks inside the project container.
+- Do not guess layout quality from diffs alone: inspect 1440px desktop and 390px
+  mobile screenshots after changes and fix any horizontal overflow or overlap.
+- Never link internal pages by raw localized path when a route helper exists.{% endraw %}</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why-3c3e" class="compare-section" aria-labelledby="why-3c3e-heading">
+  <div class="container">
+    <div class="compare-header">
+      <h2 id="why-3c3e-heading">{{ i18n.sections.why_3c3e.title | escape }}</h2>
+      <p>{{ i18n.sections.why_3c3e.body | escape }}</p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="docs-table">
+        <thead>
+          <tr>
+            <th>{{ i18n.sections.why_3c3e.col_failure | escape }}</th>
+            <th>{{ i18n.sections.why_3c3e.col_guardrail | escape }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in i18n.sections.why_3c3e.rows %}
+            <tr>
+              <td>{{ row.failure | escape }}</td>
+              <td>{{ row.guardrail | escape }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="next-steps" class="compare-section" aria-labelledby="next-steps-heading">
+  <div class="container">
+    <div class="not-for-box">
+      <h2 id="next-steps-heading">{{ i18n.sections.next_steps.title | escape }}</h2>
+      <p>{{ i18n.sections.next_steps.callout | escape }}</p>
+      <div class="compare-cta-row">
+        <a class="btn btn-primary" href="{{ 'docs-core' | page_url }}">
+          <span>{{ i18n.actions.read_docs | escape }}</span>
+          {% icon 'arrow-right', width: '16', height: '16' %}
+        </a>
+        <a class="btn btn-secondary" href="{{ 'compare' | page_url }}">
+          <span>{{ i18n.footer.compare | escape }}</span>
+        </a>
+        <a class="btn btn-secondary" href="{{ 'showcase' | page_url }}">
+          <span>{{ i18n.nav.showcase | escape }}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

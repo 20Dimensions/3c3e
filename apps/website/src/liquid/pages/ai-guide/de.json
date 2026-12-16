@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "title": "Websites mit KI erstellen — Praxis-Leitfaden & Guardrails | 3c3e",
+    "description": "Wie man mit KI-Coding-Agenten schnelle, wartbare Websites baut: Wo KI glänzt, was still kaputtgeht, ein 5-Schritte-Workflow, eine AGENTS.md-Vorlage und warum feste Build-Guardrails helfen."
+  },
+  "page": {
+    "title": "Websites mit KI erstellen — Worauf es wirklich ankommt",
+    "lead": "KI-Coding-Agenten bauen Seiten, CSS und Übersetzungen in Minuten. Damit daraus eine schnelle, saubere und mehrsprachig konsistente Website entsteht, braucht es klare Struktur und harte Prüfungen statt noch längerer Prompts."
+  },
+  "sections": {
+    "reality": {
+      "title": "Wo KI glänzt — und wo Websites still brechen",
+      "body": "Wer einen KI-Agenten wie einen magischen One-Shot-Generator nutzt, bekommt meist austauschbare Oberflächen mit versteckten Fehlern zwischen Dateien. Entscheidend ist, was man delegiert und was man hart absichert.",
+      "good_title": "Was KI-Coding-Agenten gut beherrschen",
+      "good_points": [
+        "Semantische HTML-Sektionen, Tabellen, Formulare und Grundlayouts zügig aufsetzen",
+        "Sauberes modernes Nested CSS schreiben, sobald Tokens und Flächen klar definiert sind",
+        "Strukturierte JSON-Übersetzungen und wiederkehrende Seitenmuster konsistent anlegen",
+        "Abstände, Responsive-Grids und Barrierefreiheits-Attribute gezielt nachschärfen"
+      ],
+      "break_title": "Wo Websites unbemerkt brechen",
+      "break_points": [
+        "Hart codierte interne Pfade, die bei umbenannten oder übersetzten Slugs sofort 404 liefern",
+        "Fehlende Keys in der Zweitsprache, während die Hauptsprache scheinbar sauber baut",
+        "Fehlende Canonical-Tags, doppelte H1-Überschriften oder syntaktisch defektes JSON-LD",
+        "Mehrere Megabyte große PNG- oder JPG-Dateien als rohe img-Tags ohne responsive Größen",
+        "Typischer AI-Slop im UI: Deko-Pillen, Farbverläufe, nichtssagende Eyebrows und Emojis"
+      ]
+    },
+    "principles": {
+      "title": "Worauf es bei KI-Webprojekten wirklich ankommt",
+      "body": "Vier einfache Engineering-Prinzipien entscheiden darüber, ob ein KI-gestütztes Webprojekt langfristig wartbar bleibt — unabhängig vom eingesetzten Modell.",
+      "cards": [
+        {
+          "title": "Struktur, Texte und Styles trennen",
+          "desc": "Trenne Layout-Templates, JSON-Sprachdateien und modulares Nested CSS sauber voneinander. Wenn Copy in einer eigenen JSON-Datei liegt, kann ein Agent Texte anpassen, ohne HTML oder Styling anzufassen."
+        },
+        {
+          "title": "Verbindliche Regeln in AGENTS.md festhalten",
+          "desc": "Erkläre Konventionen nicht in jedem Chat neu. Lege Verzeichnisstruktur, UI-Tabus (Anti-Slop), Docker-Build-Befehle und Verifikationsschritte zentral in einer AGENTS.md ab."
+        },
+        {
+          "title": "Gerenderte Pixel prüfen statt nur Code-Diffs",
+          "desc": "Im Diff sieht man keinen horizontalen Überlauf, keinen kaputten Dark-Mode-Kontrast und keine kollabierten SVGs. Prüfe nach Änderungen echte Screenshots bei 1440px Desktop und 390px Mobil."
+        },
+        {
+          "title": "Laufzeit bewusst simpel und statisch halten",
+          "desc": "Für Marketing-Seiten, Dokumentationen oder Podcasts braucht es weder Datenbank noch schweres SPA-Framework. Statisches HTML auf Edge-Hosting plus Formspree oder kleine Worker genügt."
+        }
+      ]
+    },
+    "workflow": {
+      "title": "5-Schritte-Workflow: Vom Briefing bis zum Livegang",
+      "body": "Wenn ein Prompt gleichzeitig Positionierung, Text, Design und Deployment erfinden soll, entsteht fast immer Mittelmaß. Besser funktioniert ein Ablauf in kleinen, prüfbaren Schritten.",
+      "steps": [
+        {
+          "num": "01",
+          "title": "Informationsarchitektur und echte Texte zuerst klären",
+          "desc": "Lege Seitenstruktur, Zielgruppe, Suchintention und ehrliche Texte fest, bevor aufwendig gestylt wird. Klarer Inhalt schlägt dekorative Effekte."
+        },
+        {
+          "num": "02",
+          "title": "Design-Tokens, Layout-Rahmen und Anti-Slop-Regeln definieren",
+          "desc": "Setze Farbschema (Light/Dark), Typografie, Radien, ruhigen Header und Footer einmal sauber auf, damit jede Folgeseite konsistent bleibt."
+        },
+        {
+          "num": "03",
+          "title": "Seite für Seite bauen und sofort im Browser prüfen",
+          "desc": "Setze jeweils eine Seite oder Sektion um und kontrolliere direkt danach Desktop- und Mobilansicht, bevor die nächste Seite folgt."
+        },
+        {
+          "num": "04",
+          "title": "Deterministische Build-, Link-, i18n- und Medien-Checks fahren",
+          "desc": "Lass Links, #Anker, Übersetzungs-Keys, SEO-Meta-Tags, H1-Hierarchie, JSON-LD-Syntax und AVIF/WebP-Bildausgaben bei jedem Build automatisch prüfen."
+        },
+        {
+          "num": "05",
+          "title": "Statisch ausliefern und Launch-Hygiene checken",
+          "desc": "Auf Edge-Hosting (z. B. Cloudflare Pages) deployen und sitemap.xml, robots.txt, llms.txt, Canonical-Redirects sowie Formular-Endpunkte direkt prüfen."
+        }
+      ]
+    },
+    "agents_md": {
+      "title": "Eine praxisnahe AGENTS.md-Vorlage",
+      "body": "Mit so einer kompakten Regeldatei im Projekt-Root startet jede neue Agenten-Session mit klaren Leitplanken statt Bauchgefühl."
+    },
+    "why_3c3e": {
+      "title": "Warum 3c3e genau in diesen Workflow passt",
+      "body": "Eine AGENTS.md ist nur beratend: In langen Sessions driften KI-Agenten trotzdem ab oder übersehen Seiteneffekte in anderen Sprachen. 3c3e verlagert genau diese fehleranfälligen Prüfungen direkt in den Build — der Agent bekommt sofort präzise Meldungen und korrigiert Fehler vor deinem Review.",
+      "col_failure": "Typischer KI-Fehler",
+      "col_guardrail": "So fängt 3c3e ihn beim Build ab",
+      "rows": [
+        {
+          "failure": "Hart codierte oder kaputte interne Links und tote #Anker",
+          "guardrail": "page_url-Filter plus direct-link-, broken-link- und broken-anchor-Checks (mit strictLinks: true als Build-Abbruch)"
+        },
+        {
+          "failure": "Fehlende Übersetzungs-Keys oder doppelte Slugs zwischen Sprachen",
+          "guardrail": "Seitenspezifische {lang}.json-Dateien mit missing-translation-, slug-collision- und missing-slug-Prüfung"
+        },
+        {
+          "failure": "Fehlende Canonical-/hreflang-Tags, doppelte H1s oder kaputtes JSON-LD",
+          "guardrail": "checkHead, checkHeadings und checkJsonLd prüfen jede fertig gerenderte HTML-Seite automatisch"
+        },
+        {
+          "failure": "Riesige unkomprimierte PNGs oder fehlende Bildmaße (CLS)",
+          "guardrail": "Der Tag optimized_image erzeugt AVIF/WebP-Picture-Elemente, warnUnoptimizedImages meldet rohe img-Tags"
+        },
+        {
+          "failure": "Dev-Server überschreibt Produktions-dist/ in Containern oder CI",
+          "guardrail": "Dev-Vorschauen laufen isoliert in .liquid-dev/, Produktions-Builds nutzen In-Process-Mutex und File-Lock"
+        },
+        {
+          "failure": "Langes Einarbeiten neuer Entwickler oder KI-Sessions im Repo",
+          "guardrail": "Klare Verzeichnis-Konventionen, mitgelieferte AGENTS.md im Paket und maschinenlesbare llms.txt"
+        }
+      ]
+    },
+    "next_steps": {
+      "title": "Wann sich 3c3e lohnt — und wann nicht",
+      "callout": "Ideal ist 3c3e für mehrsprachige Marketing-Sites, SaaS-Landingpages, Dokumentationen, Portfolios und selbst gehostete Podcasts mit Fokus auf Tempo, sauberes HTML und wartungsfreien Betrieb. Sobald Logins, Redaktions-Dashboards für viele Autoren oder Datenbank-Workflows nötig sind, gehört die App in ein Backend und 3c3e nur vor die öffentlichen Seiten — alle Abwägungen stehen offen auf der Vergleichsseite."
+    }
+  }
+}

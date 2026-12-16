@@ -1,0 +1,29 @@
+{
+  "slug": "pakete",
+  "meta": {
+    "title": "Pakete für 3c3e – Image und Podcast",
+    "description": "Sieh dir die Pakete für responsive Bilder und Podcast-Feeds an, lies den Quellcode oder schlage ein neues Paket vor."
+  },
+  "catalog": {
+    "heading": "Pakete für",
+    "lead": "Image und Podcast erweitern",
+    "detail": "Hier findest du die Dokumentation und den Quellcode beider Pakete.",
+    "suggest": "Paket vorschlagen",
+    "image": {
+      "description": "Ein Foto für alle Bildschirmgrößen. Image erzeugt beim Build passende AVIF- und WebP-Dateien und setzt die Bildmaße direkt ins HTML.",
+      "docs": "Zur Image-Doku"
+    },
+    "podcast": {
+      "description": "Leg für jede Folge eine Audiodatei und deine Shownotes ab. Podcast liest die Laufzeit aus und erstellt den RSS-Feed für Apple Podcasts und Spotify.",
+      "docs": "Zur Podcast-Doku"
+    }
+  },
+  "request": {
+    "heading": "Welches Paket fehlt dir?",
+    "lead": "Was musst du bei deinen Projekten immer wieder selbst bauen? Beschreib kurz, was ein neues Paket dir abnehmen könnte.",
+    "title": "Dein Paketwunsch",
+    "title_hint": "z. B. Volltextsuche",
+    "body": "Wofür würdest du es nutzen?",
+    "body_hint": "Ich möchte meine Doku in mehreren Sprachen durchsuchbar machen, ohne einen Suchdienst einzubinden."
+  }
+}

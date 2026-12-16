@@ -1,0 +1,46 @@
+{% assign metaTitle = page.title | default: i18n.meta.title %}
+{% assign metaDesc = page.description | default: i18n.meta.description %}
+{% if lang == 'de' %}
+  {% assign ogLocale = 'de_DE' %}
+  {% assign ogLocaleAlt = 'en_US' %}
+{% else %}
+  {% assign ogLocale = 'en_US' %}
+  {% assign ogLocaleAlt = 'de_DE' %}
+{% endif %}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<script>try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark"){document.querySelector('meta[name="color-scheme"]').content=s;}}catch(e){}</script>
+
+<title>{{ metaTitle | escape }}</title>
+<meta name="description" content="{{ metaDesc | escape }}">
+<meta name="robots" content="{% if page.noindex %}noindex, follow{% else %}index, follow{% endif %}">
+
+<link rel="canonical" href="{{ canonicalUrl }}">
+{% for altLang in allLangs %}
+  <link rel="alternate" hreflang="{{ altLang }}" href="{{ alternateUrls[altLang] }}">
+{% endfor %}
+{% if xDefaultUrl %}
+  <link rel="alternate" hreflang="x-default" href="{{ xDefaultUrl }}">
+{% endif %}
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ globals.siteName | escape }}">
+<meta property="og:url" content="{{ canonicalUrl }}">
+<meta property="og:title" content="{{ metaTitle | escape }}">
+<meta property="og:description" content="{{ metaDesc | escape }}">
+<meta property="og:locale" content="{{ ogLocale }}">
+<meta property="og:locale:alternate" content="{{ ogLocaleAlt }}">
+<meta property="og:image" content="https://3c3e.de/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="3c3e — Liquid and Vite static site builder">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ metaTitle | escape }}">
+<meta name="twitter:description" content="{{ metaDesc | escape }}">
+<meta name="twitter:image" content="https://3c3e.de/og-image.png">
+
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/css/main.css">

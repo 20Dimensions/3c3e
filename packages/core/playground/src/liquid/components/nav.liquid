@@ -1,0 +1,20 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/{{ lang }}/" class="logo">⚡ SSB</a>
+    <nav class="main-nav">
+      <a href="/{{ lang }}/" {% if slug == "" %}class="active"{% endif %}>{{ i18n.nav.home }}</a>
+      <a href="/{{ lang }}/features" {% if slug == "features" %}class="active"{% endif %}>{{ i18n.nav.features }}</a>
+      <a href="/{{ lang }}/about" {% if slug == "about" %}class="active"{% endif %}>{{ i18n.nav.about }}</a>
+    </nav>
+    <div class="lang-switcher">
+      <span class="lang-label">{{ i18n.languageSwitcher.label }}:</span>
+      {%- for altLang in allLangs -%}
+        {%- if altLang == lang -%}
+          <span class="lang-link active">{{ altLang | upcase }}</span>
+        {%- else -%}
+          <a href="{{ alternatePaths[altLang] }}" class="lang-link">{{ altLang | upcase }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</header>

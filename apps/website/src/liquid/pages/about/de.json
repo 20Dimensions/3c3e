@@ -1,0 +1,26 @@
+{
+  "slug": "ueber-uns",
+  "meta": {
+    "title": "Über 3c3e – Entstehung, Nutzungsrechte und KI",
+    "description": "Wie 3c3e in Köln entstanden ist, welche Rechte am Quellcode gelten und wie 20Dimensions KI einsetzt."
+  },
+  "page": {
+    "title": "Über 3c3e",
+    "lead": "Entstanden in Köln aus realen Produkt- und Kundenprojekten bei 20Dimensions — gebaut für schnelle, streng geprüfte und wartbare Websites."
+  },
+  "origin": {
+    "title": "Herkunft & der Name 0x3C 0x3E",
+    "body_1": "3c3e leitet sich von den ASCII-Hexcodes 0x3C (<) und 0x3E (>) ab — den spitzen Klammern von HTML und Liquid. Entwickelt wurde das System aus dem konkreten Einsatz bei foxable.app, my-relaunch.com, peak-pals.com, wikivents.de und bodybuildertauben.de.",
+    "body_2": "In drei Paketen bündeln wir die Funktionen, die wir in unseren Projekten immer wieder brauchen. Core erzeugt die Seiten, Image verarbeitet Fotos und Podcast erstellt RSS-Feeds."
+  },
+  "funding": {
+    "title": "Nutzungsrechte",
+    "body_1": "Der Quellcode ist öffentlich einsehbar. Alle Rechte an 3c3e bleiben bei Christopher Adels. Eine allgemeine Lizenz zur Nutzung, Änderung oder Weitergabe erteilen wir derzeit nicht.",
+    "body_2": "Für Anfragen zur Nutzung erreichst du uns über den Kontakt im Impressum. Für Inhalte Dritter gelten deren jeweilige Lizenzen."
+  },
+  "ai_policy": {
+    "title": "Ehrlicher Einsatz von KI-Coding-Agenten",
+    "body_1": "Wir nutzen KI-Coding-Agenten aktiv im Alltag — genau deshalb verzichtet 3c3e auf intransparente Magie und liefert mit AGENTS.md klare Verzeichniskonventionen sowie 12 harte Build-Guardrails mit.",
+    "body_2": "Automatisierung beschleunigt Templates und Doku spürbar, doch Architektur, Code-Reviews und die finale Verantwortung bleiben immer menschlich — abgesichert durch den automatischen Build-Gate-Check."
+  }
+}
