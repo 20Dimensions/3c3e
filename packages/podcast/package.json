@@ -37,7 +37,7 @@
     },
     "dependencies": {
         "gray-matter": "^4.0.3",
-        "music-metadata": "^10.6.0"
+        "music-metadata": "^13.6.1"
     },
     "peerDependencies": {
         "liquidjs": ">=10.0.0",
