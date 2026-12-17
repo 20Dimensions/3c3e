@@ -37,7 +37,9 @@ docker compose run --rm pkg sh -ec "npm ci && npm run build && npm run lint && n
 
 The website workflow verifies the workspace, builds both apps and prepares Cloudflare Workers static assets. The generated root page chooses a supported browser language and falls back to English. The forms prepare public GitHub issues locally and never submit them automatically.
 
-To enable deployment from main, configure repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then set the repository variable `CLOUDFLARE_DEPLOY` to `true`. Limit the token to deploying the website Worker. Keep domain configuration in Cloudflare.
+The [Cloudflare configuration](cloudflare.config.ts) connects the Worker to `3c3e.de` and `www.3c3e.de`. Other subdomains and mail records are managed separately in Cloudflare DNS.
+
+To enable deployment from main, configure repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then set the repository variable `CLOUDFLARE_DEPLOY` to `true`. Limit the token to the permissions required to deploy the Worker and its custom domains.
 
 To check the upload locally after building the site, run
 
