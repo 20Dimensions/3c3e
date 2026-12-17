@@ -1,0 +1,67 @@
+---
+layout: default
+identifier: license
+slug:
+  en: license
+  de: lizenz
+priority: 0.8
+---
+<section class="page-hero license-hero">
+  <div class="container">
+    <p class="hero-kicker"><span class="status-light"></span>3c3e <span class="slash">/</span> Public Beta</p>
+    <h1>{{ i18n.page.title | escape }}</h1>
+    <p class="page-lead">{{ i18n.page.lead | escape }}</p>
+  </div>
+</section>
+
+<div class="container license-guide">
+  <div class="license-grid">
+    {% for group in i18n.page.groups %}
+      <section>
+        <h2>{{ group.title | escape }}</h2>
+        <ul>
+          {% for item in group.items %}
+            <li>{% icon group.icon, width: '18', height: '18' %}<span>{{ item | escape }}</span></li>
+          {% endfor %}
+        </ul>
+        <a class="inline-cta" href="{{ group.target | page_url }}">
+          {{ group.link | escape }} {% icon 'arrow-right', width: '18', height: '18' %}
+        </a>
+      </section>
+    {% endfor %}
+  </div>
+  <details class="license-full" id="terms">
+    <summary>{{ i18n.page.terms | escape }}</summary>
+    <div>{{ globals.licenseText | escape }}</div>
+  </details>
+
+  <section class="license-grid license-request" id="request" aria-labelledby="request-heading">
+    <div>
+      <h2 id="request-heading">{{ i18n.request.title | escape }}</h2>
+      <p>{{ i18n.request.intro | escape }}</p>
+      <p>{{ i18n.request.approval | escape }}</p>
+      <p><a href="mailto:{{ globals.contactEmail }}">{{ globals.contactEmail }}</a></p>
+    </div>
+    <form class="faq-form" data-license-request data-email="{{ globals.contactEmail }}"
+      data-subject="{{ i18n.request.subject | escape }}" aria-labelledby="request-heading" hidden>
+      <div class="faq-field">
+        <label for="project">{{ i18n.request.label | escape }}</label>
+        <textarea id="project" rows="5" required maxlength="600" placeholder="{{ i18n.request.placeholder | escape }}"></textarea>
+      </div>
+      <p class="request-note">{{ i18n.request.notice | escape }} <a href="{{ 'privacy' | page_url }}">{{ i18n.footer.privacy | escape }}</a></p>
+      <div class="faq-form-actions">
+        <button type="submit" class="btn btn-primary">{{ i18n.request.prepare | escape }}</button>
+        <button type="button" class="btn btn-secondary" data-copy-target="project">{{ i18n.request.copy | escape }}</button>
+        <span aria-live="polite" data-copy-live="{{ i18n.actions.copied | escape }}"></span>
+      </div>
+      <p class="faq-form-status" role="status" data-required="{{ i18n.forms.required | escape }}"
+        data-ready="{{ i18n.forms.ready | escape }}" data-open="{{ i18n.request.open | escape }}"></p>
+    </form>
+  </section>
+
+  <section class="license-feedback">
+    <h2>{{ i18n.feedback.title | escape }}</h2>
+    <p>{{ i18n.feedback.intro | escape }}</p>
+    <a class="inline-cta" href="{{ globals.repoUrl }}/issues/new">{{ i18n.feedback.link | escape }} {% icon 'external-link', width: '16', height: '16' %}</a>
+  </section>
+</div>

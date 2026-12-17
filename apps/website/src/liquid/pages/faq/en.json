@@ -6,7 +6,7 @@
   },
   "faq": {
     "heading": "Frequently asked questions",
-    "lead": "Questions about forms, AI, hosting and usage rights. What else would you like to know?",
+    "lead": "Get help with your first site, working with AI and the beta license.",
     "form": {
       "title": "Suggest a question",
       "question_label": "Your question",
@@ -14,28 +14,29 @@
     },
     "items": [
       {
-        "q": "How do I create forms?",
-        "a": "Use standard semantic HTML form elements inside your Liquid templates and connect them to a lightweight static form backend such as Formspree, Basin, or a small Cloudflare Worker. The question form right next to this FAQ follows that exact static-first pattern without adding a database or framework runtime."
+        "q": "How do I receive form submissions?",
+        "a": "Write the form in Liquid and send submissions to a form provider or your own server. Our FAQ form prepares a draft in your browser. You decide whether to post it publicly on GitHub."
       },
       {
-        "q": "Why not fully vibecode every site?",
-        "a": "Prompting alone is fast for a first draft, but unguarded templates quickly accumulate broken #anchor hashes, hardcoded /de/ links, duplicate h1 headings, missing hreflang alternates, and unoptimized PNGs. 3c3e pairs clear file conventions (AGENTS.md) with 12 compile-time guardrails so both humans and AI agents get immediate hard feedback before deployment."
+        "q": "How does 3c3e help with vibe coding?",
+        "a": "Your AI assistant might rename a section and leave a broken menu link behind. The build reports the missing target. You still need to check that the link text fits the new section."
       },
       {
-        "q": "Why Liquid + Vite instead of Astro, Next.js, or Hugo?",
-        "a": "3c3e gives you standard Liquid templates for copy/SEO pages, instant Vite HMR for modern nested CSS and progressive JS modules, and first-class localized slugs via colocated {lang}.json files—without React hydration overhead or proprietary DSL lock-in."
+        "q": "Why Liquid and Vite?",
+        "a": "Write HTML with placeholders for your copy in Liquid. Vite previews changes locally and bundles CSS and JavaScript for your site."
       },
       {
-        "q": "Can I combine 3c3e with an SPA or backend app?",
-        "a": "Yes. You can generate multilingual marketing, legal, and documentation pages statically with 3c3e while serving an interactive SPA or app behind routes listed in ignoreRoutes—the setup used in production by foxable.app and my-relaunch.com."
+        "q": "Can I use 3c3e alongside my app?",
+        "a": "Yes. For instance, build the homepage and docs with 3c3e and list your app paths in ignoreRoutes. Configure your host to forward those requests to the app."
       },
       {
-        "q": "Can I use 3c3e in my project?",
-        "a": "You can inspect the code on GitHub. Christopher Adels reserves all rights. There is currently no general license. To request permission, use the contact details in the legal notice."
+        "q": "Which projects are free during the beta?",
+        "a": "You can run a personal blog, showcase your work and test 3c3e internally. Ask Christopher Adels first for client work, production use by organisations or commercial use beyond a personal portfolio.",
+        "license": true
       },
       {
-        "q": "Where can I host a 3c3e site?",
-        "a": "Anywhere static files are served. Every production build outputs plain HTML/CSS/JS plus _worker.js for Cloudflare Pages server-side language negotiation, Netlify _redirects, and a portable root index.html redirect."
+        "q": "Where can I host my site?",
+        "a": "Any server that serves static files will work. Upload the contents of dist and test the homepage, language switcher and error page on your domain."
       }
     ]
   }

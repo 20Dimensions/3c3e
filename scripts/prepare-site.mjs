@@ -5,16 +5,34 @@ import { join } from 'node:path';
 const source = 'apps/website/dist';
 const read = (file) => readFile(join(source, file), 'utf8');
 const sitemap = await read('sitemap.xml');
-for (const [language, packages, showcase, docs] of [
-  ['de', 'pakete', 'referenzen', 'dokumentation'],
-  ['en', 'packages', 'showcase', 'docs'],
+const terms = await readFile('LICENSE', 'utf8');
+for (const [language, packages, showcase, docs, license, about] of [
+  ['de', 'pakete', 'referenzen', 'dokumentation', 'lizenz', 'ueber-uns'],
+  ['en', 'packages', 'showcase', 'docs', 'license', 'about'],
 ]) {
-  for (const route of ['', docs, packages, packages + '/image', packages + '/podcast', showcase, 'faq']) {
+  const licenseUrl = '/' + language + '/' + license + '/';
+  const installs = new Map([
+    ['', '3c3e'], [docs, '3c3e'],
+    [packages + '/image', '3c3e-image'], [packages + '/podcast', '3c3e-podcast'],
+  ]);
+  for (const route of [...installs.keys(), packages, showcase, 'faq', license, about]) {
     const url = '/' + language + '/' + (route ? route + '/' : '');
     const html = await read(url.slice(1) + 'index.html');
     assert.ok(sitemap.includes('<loc>https://3c3e.de' + url + '</loc>'), url);
     assert.ok(html.includes('href="/' + language + '/' + packages + '/"'), url);
-    assert.doesNotMatch(html, /npm install @20dimensions|Open Source|opensource\.org\/licenses\/MIT/);
+    assert.ok(html.includes('href="' + licenseUrl + '"'), url);
+    assert.ok(html.includes('href="' + licenseUrl + '#request"'), url);
+    assert.doesNotMatch(html, /Open Source|opensource\.org\/licenses\/MIT|not yet published on npm|Auf npm ist noch keine/);
+    if (installs.has(route)) {
+      assert.ok(html.includes('id="install-command">npm i -D @20dimensions/' + installs.get(route) + '@beta '), url);
+      assert.match(html, /data-copy-target="install-command"/);
+    }
+    if (route === license) {
+      assert.ok(html.includes(terms.trim()), url + ' must display the packaged terms');
+      assert.match(html, /data-license-request/);
+      assert.match(html, /mailto:info@chris-adels\.de/);
+      assert.doesNotMatch(html, /data-issue-form=|name="project"/);
+    }
     if ([packages, showcase, 'faq'].includes(route)) {
       assert.match(html, /data-issue-form=/);
       assert.doesNotMatch(html, /name="contact"/);

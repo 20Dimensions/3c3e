@@ -1,7 +1,7 @@
 {
   "slug": "dokumentation",
   "meta": {
-    "title": "3c3e Doku — Liquid & Vite Setup, i18n & Guardrails",
+    "title": "3c3e einrichten – Liquid, Vite und mehrsprachige URLs",
     "description": "Projektaufbau, Konfigurationsreferenz, lokalisiertes Routing, page_url-Verlinkung, SVG-Spritemaps und Build-Guardrails für @20dimensions/3c3e."
   },
   "page": {
@@ -17,8 +17,9 @@
   },
   "sections": {
     "quickstart": {
-      "title": "Projektaufbau",
-      "body": "Das Beispiel im Repository zeigt eine zweisprachige Website mit Liquid und Vite. Die Pakete sind lokale Workspaces. Auf npm ist noch keine Version verfügbar."
+      "title": "Beta installieren",
+      "body": "Installiere Core und Vite im Projektordner. Wir empfehlen Node.js 24. Für einen ersten Test kannst du aus dem Beispielprojekt den Ordner src und die Datei vite.config.js übernehmen.",
+      "run": "Starte die Vorschau mit `npx vite`. Mit `npx vite build` erzeugst du die Website in `dist/`. Ersetze vor dem ersten Livegang die Beispieldomain in `vite.config.js`."
     },
     "structure": {
       "title": "Projektstruktur",
@@ -50,7 +51,7 @@
     },
     "linking": {
       "title": "Stabile Verlinkung mit page_url",
-      "body": "Nutze intern immer den page_url-Filter oder das Tag, damit lokalisierte Slugs, #Anker und Sprachlinks niemals brechen."
+      "body": "Mit page_url verweist du über den Namen einer Seite auf die passende Sprachversion. Änderst du später den Pfad, bleibt der Verweis im Template gleich."
     },
     "context": {
       "title": "Template-Kontext",
@@ -75,9 +76,9 @@
       "body": "Im Build entstehen automatisch _worker.js für serverseitige 302-Redirects nach Accept-Language auf Cloudflare Pages sowie index.html und _redirects."
     },
     "guardrails": {
-      "title": "Enterprise-Guardrails",
-      "body": "Zwölf Build- und Post-Render-Prüfungen laufen automatisch bei jedem Vite-Build ohne Zusatz-Setup.",
-      "link_label": "Alle 12 Guardrails auf der Startseite ansehen"
+      "title": "Prüfungen beim Build",
+      "body": "Core prüft unter anderem interne Links, Sprungziele und Metadaten. Mit strictLinks bricht der Build bei defekten Links und fehlenden Sprungzielen ab. Bild- und Podcast-Prüfungen kommen mit den jeweiligen Paketen.",
+      "link_label": "Alle Prüfungen ansehen"
     }
   }
 }

@@ -1,0 +1,53 @@
+{
+  "slug": "lizenz",
+  "meta": {
+    "title": "Public-Beta-Lizenz für 3c3e – Nutzung und Projektanfrage",
+    "description": "Nutze 3c3e für private Websites, dein Portfolio und interne Tests kostenlos. Hier findest du die Lizenz und kannst Kundenprojekte direkt anfragen."
+  },
+  "page": {
+    "title": "Was darf ich mit 3c3e bauen?",
+    "lead": "Ein privater Blog mit 1.000 Artikeln ist kostenlos. Für eine einzige Landingpage im Kundenauftrag brauchst du vorab eine Freigabe. Das gilt für alle drei Pakete.",
+    "groups": [
+      {
+        "title": "Kostenlos loslegen",
+        "icon": "check",
+        "items": [
+          "Deine eigene Website, dein Blog oder Podcast ohne kommerzielle Nutzung",
+          "Dein persönliches Portfolio mit Arbeitsproben und Kontaktmöglichkeit, auch zur Akquise",
+          "Lernprojekte, Experimente und interne Tests mit unveröffentlichten Prototypen"
+        ],
+        "link": "Beta installieren",
+        "target": "docs-core#quickstart"
+      },
+      {
+        "title": "Vorher anfragen",
+        "icon": "arrow-right",
+        "items": [
+          "Kundenaufträge jeder Größe, auch als Freelancer oder Agentur",
+          "Websites und andere produktive Anwendungen für Unternehmen, Vereine oder Organisationen",
+          "Shops, bezahlte Buchungen, Werbung, Affiliate-Links, Sponsoring oder andere kommerzielle Nutzung"
+        ],
+        "link": "Projekt anfragen",
+        "target": "license#request"
+      }
+    ],
+    "terms": "Vollständige Lizenz lesen · Version 1.0 · DE / EN"
+  },
+  "request": {
+    "title": "Was hast du vor?",
+    "intro": "Für wen baust du die Website? Wie finanziert sich das Projekt? Schreib uns auch, wo du beim Einstieg Hilfe brauchst.",
+    "approval": "Christopher Adels bestätigt die Freigabe per E-Mail. Warte bitte auf diese Zusage, bevor du loslegst. Für einzelne Pilotprojekte ist die Nutzung kostenlos. Integration und Support vereinbaren wir separat.",
+    "subject": "3c3e Public Beta – Projektanfrage",
+    "label": "Dein Projekt",
+    "placeholder": "Wir planen eine zweisprachige Vereinsseite mit einem Podcast. Könnt ihr uns beim Umzug des Feeds helfen?",
+    "notice": "Der Entwurf bleibt hier, bis du ihn im Mailprogramm öffnest. Dort prüfst und sendest du die Nachricht selbst.",
+    "prepare": "E-Mail vorbereiten",
+    "copy": "Text kopieren",
+    "open": "Im Mailprogramm öffnen"
+  },
+  "feedback": {
+    "title": "Wie läuft die Beta bei dir?",
+    "intro": "Was hat dich beim ersten Build aufgehalten? Ein kurzes Beispiel hilft uns, die Doku und die Pakete zu verbessern. Feedback ist freiwillig und auf GitHub öffentlich.",
+    "link": "Feedback auf GitHub geben"
+  }
+}

@@ -10,8 +10,8 @@
   },
   "sections": {
     "install": {
-      "title": "Paket",
-      "body": "Das Paket liegt unter `packages/image` im Repository. Die Funktion `liquidImagePlugin()` bindet es in Vite ein."
+      "title": "Beta installieren",
+      "body": "Ergänze dein 3c3e-Projekt um Image und LiquidJS. Binde das Paket anschließend über `liquidImagePlugin()` in Vite ein."
     },
     "config": {
       "title": "Plugin-Konfiguration",
@@ -26,7 +26,7 @@
       "body": "Definiere benannte Presets mit Breakpoint-Media-Queries, Zielbreiten, festem `aspectRatio`-Zuschnitt und Sharp-Fokuspunkt."
     },
     "guardrail": {
-      "title": "Build-Guardrail für unoptimierte Bilder",
+      "title": "Bilder ohne Optimierung finden",
       "body": "Mit `warnUnoptimizedImages: true` meldet der Build lokale `<img>`-Tags, die du ohne `{% optimized_image %}` eingebunden hast."
     }
   }

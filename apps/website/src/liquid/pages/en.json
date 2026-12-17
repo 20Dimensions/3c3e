@@ -1,33 +1,33 @@
 {
   "meta": {
-    "title": "3c3e — Liquid & Vite Static Site Builder with Guardrails",
-    "description": "Modular multi-language Liquid and Vite static site builder with localized slugs, AVIF/WebP image pipelines, RSS 2.0 podcast feeds, and 12 build guardrails."
+    "title": "3c3e – Multilingual static sites with Liquid and Vite",
+    "description": "Build multilingual sites with Liquid and Vite. Try the 3c3e Public Beta with localised URLs, responsive images and podcast feeds for free on personal projects."
   },
   "hero": {
     "title": "One template.",
     "title_end": "Many languages.",
-    "subtitle": "3c3e builds multilingual static sites with Liquid and Vite. If your AI changes a URL, the build shows you which links broke.",
-    "start": "Read the docs"
+    "subtitle": "Write the copy for each language. 3c3e uses Liquid and Vite to build static pages, link translations and catch broken links before you publish.",
+    "start": "Get started"
   },
   "ecosystem": {
     "heading": "The 3c3e packages",
     "core": {
       "title": "Core",
-      "desc": "Render Liquid templates with localized URLs, internal links and a sitemap for every language."
+      "desc": "Link to a page by name. Core picks the right URL for each language and builds your sitemap."
     },
     "image": {
       "title": "Image",
-      "desc": "Turn a single source image into responsive AVIF and WebP files with one Liquid tag."
+      "desc": "Start with one photo. Image generates AVIF and WebP files in the sizes your layout needs."
     },
     "podcast": {
       "title": "Podcast",
-      "desc": "Publish episodes to your own RSS feed with duration and file size taken directly from the audio."
+      "desc": "Add an audio file and show notes. Podcast reads the duration and adds the episode to your RSS feed."
     }
   },
   "guardrails": {
-    "heading": "12 build checks",
-    "lead": "3c3e checks templates and rendered HTML for broken links, missing translations and other issues before you publish.",
-    "filter_label": "Filter guardrails by category",
+    "heading": "What the build checks",
+    "lead": "Your AI assistant moved a section. Does the menu still point to it? 3c3e checks the finished HTML. Explore the checks in Core, Image and Podcast.",
+    "filter_label": "Filter checks",
     "filters": {
       "all": "All (12)",
       "routing": "Routing & Links",
@@ -38,116 +38,116 @@
       {
         "code": "slug-collision",
         "level": "fatal",
-        "levelLabel": "Fatal",
+        "levelLabel": "Error",
         "category": "routing",
-        "title": "Route collision guard",
-        "desc": "Aborts the build immediately if two pages resolve to the same localized URL path."
+        "title": "Duplicate URLs",
+        "desc": "Stops the build if two pages claim the same URL."
       },
       {
         "code": "slug-hygiene",
         "level": "warn",
-        "levelLabel": "Guard",
+        "levelLabel": "Warning",
         "category": "routing",
-        "title": "Kebab-case slug hygiene",
-        "desc": "Flags uppercase letters, spaces, or unsafe URL characters in custom slug definitions."
+        "title": "Invalid slugs",
+        "desc": "Flags spaces, uppercase letters and other invalid characters in a slug."
       },
       {
         "code": "case-clash",
         "level": "warn",
-        "levelLabel": "Guard",
+        "levelLabel": "Warning",
         "category": "routing",
-        "title": "Cross-platform case check",
-        "desc": "Detects template paths that only differ by letter case before Linux CI containers fail."
+        "title": "Case conflicts",
+        "desc": "Finds paths that differ only in capitalisation."
       },
       {
         "code": "direct-link",
         "level": "warn",
-        "levelLabel": "Guard",
+        "levelLabel": "Warning",
         "category": "routing",
-        "title": "Hardcoded URL detector",
-        "desc": "Warns on raw internal href=\"/de/...\" links that bypass the resilient page_url helper."
+        "title": "Hardcoded links",
+        "desc": "Flags literal language paths like `/en/about/`. Use `page_url` to resolve the link."
       },
       {
         "code": "broken-link",
         "level": "strict",
-        "levelLabel": "Strict",
+        "levelLabel": "Optional strict mode",
         "category": "routing",
-        "title": "Post-render link crawler",
-        "desc": "Crawls every generated HTML page to verify that internal targets match real output routes."
+        "title": "Broken internal links",
+        "desc": "Checks that the target exists. Turn on `strictLinks` to stop the build on a broken link."
       },
       {
         "code": "broken-anchor",
         "level": "strict",
-        "levelLabel": "Strict",
+        "levelLabel": "Optional strict mode",
         "category": "routing",
-        "title": "Fragment #anchor check",
-        "desc": "Verifies that every #hash target matches an existing id or name in the destination HTML."
+        "title": "Missing anchors",
+        "desc": "Checks that a link such as `#contact` lands on an existing section of the target page."
       },
       {
         "code": "missing-translation",
         "level": "warn",
-        "levelLabel": "Guard",
+        "levelLabel": "Warning",
         "category": "seo",
-        "title": "Locale key parity",
-        "desc": "Compares global translation dictionaries across languages and reports missing keys."
+        "title": "Missing translations",
+        "desc": "Compares keys in the global language files. You still need to review the translations."
       },
       {
         "code": "missing-meta",
         "level": "warn",
-        "levelLabel": "Guard",
+        "levelLabel": "Warning",
         "category": "seo",
-        "title": "Head & hreflang completeness",
-        "desc": "Confirms <title>, rel=\"canonical\", hreflang=\"x-default\", and detects accidental duplicates."
+        "title": "Page titles and metadata",
+        "desc": "Checks the page title, canonical URL and default language alternative."
       },
       {
         "code": "heading-hierarchy",
         "level": "warn",
-        "levelLabel": "Guard",
+        "levelLabel": "Warning",
         "category": "seo",
-        "title": "Single <h1> enforcement",
-        "desc": "Ensures every rendered page exposes exactly one top-level <h1> heading for SEO and a11y."
+        "title": "Main heading",
+        "desc": "Reports pages with a missing or repeated `<h1>`."
       },
       {
         "code": "invalid-json-ld",
         "level": "warn",
-        "levelLabel": "Guard",
+        "levelLabel": "Warning",
         "category": "seo",
-        "title": "JSON-LD parser check",
-        "desc": "Parses every <script type=\"application/ld+json\"> block to reject malformed structured data."
+        "title": "Structured data",
+        "desc": "Checks that each JSON-LD block parses as JSON."
       },
       {
         "code": "unoptimized-image",
         "level": "warn",
         "levelLabel": "Plugin",
         "category": "plugins",
-        "title": "Raw <img> detector",
-        "desc": "Flags local raster `<img>` tags that bypassed `{% optimized_image %}` or miss intrinsic sizing."
+        "title": "Unoptimised images",
+        "desc": "With `warnUnoptimizedImages` enabled, Image flags local images linked directly with `<img>`."
       },
       {
         "code": "podcast-schema",
         "level": "warn",
         "levelLabel": "Plugin",
         "category": "plugins",
-        "title": "RSS & episode validation",
-        "desc": "Validates unique GUIDs, RFC-2822 dates, square artwork, chapter JSON, and positive durations."
+        "title": "Podcast episode errors",
+        "desc": "Checks for unique episode IDs, valid dates and durations, among other feed requirements."
       }
     ]
   },
   "proof": {
     "heading": "Built with 3c3e",
-    "desc": "The English and German guides on my-relaunch.com share the same templates. This site runs on 3c3e too. Switch languages in the footer to see how its links change.",
+    "desc": "The German and English guides on my-relaunch.com share a template. This site runs on 3c3e too. Switch languages in the footer and watch the menu links change.",
     "image_alt": "Desktop view of my-relaunch.com built with 3c3e"
   },
   "ai": {
-    "heading": "Vibe coding with 3c3e",
-    "desc": "“Add a German version of the About page.” Your coding agent can follow the conventions in `AGENTS.md` to put the translation in `de.json`. Both languages share the same Liquid template.",
-    "guide_cta": "Guide to building sites with AI",
+    "heading": "Vibe coding in two languages",
+    "desc": "“Add an English version of the About page and link to it from the menu.” The `AGENTS.md` file shows your coding agent where to put the copy and how to link to the page with `page_url`.",
+    "guide_cta": "Build with an AI assistant",
     "faq_cta": "Frequently asked questions",
     "compare_cta": "Compare 3c3e"
   },
   "example": {
-    "heading": "From template to page",
-    "body": "Keep translations next to your Liquid template. 3c3e maps each language to its own URL.",
-    "link": "Read the docs"
+    "heading": "Two URLs, one template",
+    "body": "The About page has one name in the code, “about”. Its German and English copy lives in de.json and en.json beside the template. Try both links.",
+    "link": "Learn how page links work"
   }
 }

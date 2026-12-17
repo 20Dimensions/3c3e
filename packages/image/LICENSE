@@ -1,10 +1,62 @@
-Copyright © 2026 Christopher Adels. All rights reserved.
+3c3e Public Beta License 1.0
+Copyright © 2026 Christopher Adels · info@chris-adels.de
 
-The source code, documentation and original artwork of 3c3e are published
-for inspection. No general license to use, modify, distribute, sublicense
-or sell them is granted. For permission, contact info@chris-adels.de.
+Deutsch
 
-Rights granted by applicable law or the terms of the hosting platform
-remain unaffected. Third-party materials, including fonts, dependencies
-and content in screenshots, remain subject to their respective licenses
-and rights.
+1. Geltungsbereich
+
+Christopher Adels räumt dir für die mit dieser Lizenz bereitgestellte Version von 3c3e ein einfaches, weltweites, unentgeltliches und zeitlich unbefristetes Nutzungsrecht im folgenden Umfang ein. Es umfasst Core, Image und Podcast, den Starter in apps/starter und die Codebeispiele der Dokumentation. Das Ende der Beta oder neue Bedingungen für spätere Versionen ändern die Rechte an dieser Version nicht. Alle übrigen Rechte bleiben vorbehalten.
+
+2. Erlaubte Projekte
+
+Du darfst 3c3e für eigene private, nicht kommerzielle Projekte wie Blogs, Websites und Podcasts sowie zum Lernen und Experimentieren verwenden. Dazu gehört dein persönliches Portfolio als Einzelperson mit Arbeitsproben, beruflichem Profil und Kontaktmöglichkeit, auch zur Akquise. Diese Ausnahme umfasst keinen direkten Verkauf, keine kostenpflichtige Buchungsfunktion und keine Werbe-, Affiliate- oder Sponsoringeinnahmen.
+
+Auch Unternehmen, Agenturen und andere Organisationen dürfen 3c3e intern evaluieren und dafür nicht öffentliche Prototypen bauen. Das umfasst weder den produktiven Einsatz noch Leistungen für Kunden.
+
+3. Einsatz und Ergebnisse
+
+Für diese Zwecke darfst du die Software installieren, kopieren, ausführen und intern anpassen. Du darfst dafür eigene Build-Systeme und externe Build-Dienste nutzen. Dienstleister dürfen die dafür erforderlichen Kopien ausschließlich in deinem Auftrag für das erlaubte Projekt verarbeiten. Bewahre die Urheber- und Lizenzhinweise in Kopien der Software auf.
+
+Die Rechte an deinen eigenen Inhalten und deinem Code bleiben bei dir. Für erlaubte Projekte darfst du den Starter und die Codebeispiele anpassen und als Teil deines Projekts weitergeben. Du darfst die erzeugten Websites, Feeds und Dateien einschließlich des zur Anzeige eingebetteten Codes öffentlich bereitstellen und dauerhaft weiter betreiben. Ein sichtbarer Verweis auf 3c3e ist freiwillig. Interne Evaluationen bleiben intern. Vor einem Wechsel zu einer Nutzung nach Abschnitt 4 brauchst du die dort genannte Freigabe.
+
+4. Vorherige Freigabe
+
+Für alle weitergehenden Nutzungen brauchst du vorab eine gesonderte Zustimmung von Christopher Adels in Textform, etwa per E-Mail. Das gilt unabhängig von der Projektgröße insbesondere für Kundenaufträge, produktive Projekte von Organisationen und kommerzielle Nutzung außerhalb der Portfolio-Ausnahme. Beispiele sind Unternehmenswebsites, Shops, bezahlte Inhalte und durch Werbung, Affiliate-Links oder Sponsoring finanzierte Angebote.
+
+Die in Abschnitt 3 ausdrücklich erlaubte Weitergabe bleibt frei. Darüber hinaus brauchst du die Zustimmung auch, um die Software selbst im Original oder in bearbeiteter Form weiterzugeben, unterzulizenzieren, weiterzuverkaufen oder als gehosteten Website-Generator anzubieten. Eine Anfrage allein erteilt keine Freigabe.
+
+5. Weitere Rechte und Beta-Status
+
+Die Lizenz umfasst weder die Produktwebsite in apps/website noch Logos, Marken oder eigenständige Illustrationen. Für Bestandteile Dritter gelten deren jeweilige Bedingungen. Rechte aus geltendem Recht, insbesondere zwingende gesetzliche Befugnisse, und Rechte aus den Bedingungen der jeweiligen Plattform bleiben unberührt.
+
+Die Beta kann Fehler enthalten und sich ändern. Feedback ist freiwillig. Es gibt keine Zusage für Support, Updates oder Kompatibilität künftiger Versionen. Für Gewährleistung und Haftung gelten die gesetzlichen Bestimmungen. Maßgeblich ist die deutsche Fassung.
+
+English translation
+
+1. Scope
+
+Christopher Adels grants you a non-exclusive, worldwide, royalty-free, perpetual licence to the version of 3c3e provided with these terms, within the scope set out below. It covers Core, Image and Podcast, the starter in apps/starter and the code examples in the documentation. The end of the beta or changes to the terms for later versions do not change your rights to this version. All other rights are reserved.
+
+2. Permitted projects
+
+You may use 3c3e for your own personal, non-commercial projects such as blogs, websites and podcasts, and for learning and experimentation. This includes your personal portfolio as an individual with work samples, a professional profile and contact details, even to attract clients. This exception excludes direct sales, paid booking features and advertising, affiliate or sponsorship revenue.
+
+Companies, agencies and other organisations may also evaluate 3c3e internally and build private prototypes for that purpose. This covers neither production use nor work for clients.
+
+3. Use and output
+
+For these purposes, you may install, copy, run and internally modify the software. You may use your own build systems and external build services. Service providers may process the copies needed for this purpose solely on your behalf for the permitted project. Preserve copyright and licence notices in copies of the software.
+
+Your content and your own code remain yours. For permitted projects you may adapt and distribute the starter and code examples as part of your project. You may publish and keep running the generated sites, feeds and files, including embedded code needed to display them. Visible credit to 3c3e is optional. Internal evaluations must remain internal. Before switching to a use under section 4, obtain the permission described there.
+
+4. Prior permission
+
+All other uses require separate prior approval from Christopher Adels in text form, for example by email. This applies regardless of project size, particularly to client work, production use by organisations and commercial use outside the portfolio exception. Examples include business websites, shops, paid content and projects funded by ads, affiliate links or sponsorships.
+
+Distribution expressly permitted under section 3 remains free. Beyond that permission, you also need approval to distribute the software itself in original or modified form, sublicense it, resell it or offer it as a hosted website builder. A request alone does not grant permission.
+
+5. Other rights and beta status
+
+This licence excludes the product website in apps/website, logos, trademarks and standalone illustrations. Third-party components remain subject to their own terms. Rights under applicable law, particularly mandatory statutory rights, and rights under the relevant platform terms remain unaffected.
+
+The beta may contain errors and may change. Feedback is optional. No support, updates or future compatibility are promised. Statutory provisions on warranty and liability apply. The German text governs.

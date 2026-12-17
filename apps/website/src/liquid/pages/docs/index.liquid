@@ -20,12 +20,15 @@ priority: 0.9
   <h2>{{ i18n.sections.quickstart.title }}</h2>
   <p>{{ i18n.sections.quickstart.body }}</p>
 
+  {% render 'beta-install', command: globals.install.core, i18n: i18n %}
+  {% render 'beta-terms', i18n: i18n %}
   <a class="source-link" href="{{ globals.repoUrl }}/tree/main/packages/core" target="_blank" rel="noopener noreferrer">
     {% icon 'github', width: '18', height: '18' %}
     {{ i18n.actions.source }}
     {% icon 'arrow-up-right', width: '15', height: '15' %}
   </a>
   <a class="source-link" href="{{ globals.repoUrl }}/tree/main/apps/starter">{{ i18n.actions.starter }}</a>
+  <p>{% render 'inline-code', text: i18n.sections.quickstart.run %}</p>
 </section>
 
 <section id="structure" class="docs-section">

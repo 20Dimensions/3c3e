@@ -1,33 +1,33 @@
 {
   "meta": {
-    "title": "3c3e — Liquid- & Vite-Static-Site-Builder mit Guardrails",
-    "description": "Modulares Liquid- und Vite-Ökosystem für mehrsprachige statische Websites: lokalisierte Slugs, AVIF/WebP-Bildpipelines, Podcast-RSS-Feeds und 12 Build-Guardrails."
+    "title": "3c3e – Mehrsprachige Websites mit Liquid und Vite",
+    "description": "Baue mehrsprachige Websites mit Liquid und Vite. Probiere die 3c3e Public Beta mit lokalisierten URLs, Bildoptimierung und Podcast-Feeds privat kostenlos aus."
   },
   "hero": {
     "title": "Ein Template.",
     "title_end": "Viele Sprachen.",
-    "subtitle": "3c3e baut mit Liquid und Vite mehrsprachige statische Websites. Ändert deine KI eine URL, zeigt dir der Build, welche Links ins Leere führen.",
-    "start": "Zur Doku"
+    "subtitle": "Du pflegst die Texte für jede Sprache. 3c3e baut daraus mit Liquid und Vite statische Seiten, verknüpft die Sprachversionen und meldet defekte Links vor dem Livegang.",
+    "start": "Loslegen"
   },
   "ecosystem": {
     "heading": "Die 3c3e-Pakete",
     "core": {
       "title": "Core",
-      "desc": "Erstelle statische Seiten mit Liquid und Vite. 3c3e verknüpft die Sprachversionen und erzeugt die Sitemap."
+      "desc": "Verlinke eine Seite über ihren Namen. Core setzt für jede Sprache den passenden Pfad ein und erstellt die Sitemap."
     },
     "image": {
       "title": "Image",
-      "desc": "Ein Liquid-Tag erzeugt aus deinem Original responsive Bilder in AVIF und WebP mit passenden Bildmaßen."
+      "desc": "Ein Foto genügt. Image erstellt daraus AVIF- und WebP-Dateien in den Größen, die dein Layout braucht."
     },
     "podcast": {
       "title": "Podcast",
-      "desc": "Veröffentliche Episoden über deinen eigenen RSS-Feed. 3c3e liest Dauer und Dateigröße direkt aus der Audiodatei."
+      "desc": "Lege Audiodatei und Shownotes ab. Podcast liest die Laufzeit aus und trägt die Folge in deinen RSS-Feed ein."
     }
   },
   "guardrails": {
-    "heading": "12 Prüfungen beim Build",
-    "lead": "3c3e prüft deine Templates und das fertige HTML auf defekte Links, fehlende Übersetzungen und weitere Fehler.",
-    "filter_label": "Guardrails nach Kategorie filtern",
+    "heading": "Was der Build prüft",
+    "lead": "Deine KI hat einen Abschnitt verschoben. Führt der Link im Menü noch dorthin? 3c3e prüft das fertige HTML. Hier findest du die Prüfungen von Core, Image und Podcast.",
+    "filter_label": "Prüfungen filtern",
     "filters": {
       "all": "Alle (12)",
       "routing": "Routing & Links",
@@ -38,116 +38,116 @@
       {
         "code": "slug-collision",
         "level": "fatal",
-        "levelLabel": "Fatal",
+        "levelLabel": "Fehler",
         "category": "routing",
-        "title": "Kollisionsschutz",
-        "desc": "Bricht den Build sofort ab, sobald zwei Seiten denselben lokalisierten URL-Pfad beanspruchen."
+        "title": "Doppelte URLs",
+        "desc": "Der Build stoppt, wenn zwei Seiten dieselbe URL belegen."
       },
       {
         "code": "slug-hygiene",
         "level": "warn",
-        "levelLabel": "Guard",
+        "levelLabel": "Hinweis",
         "category": "routing",
-        "title": "Slug-Hygiene",
-        "desc": "Warnt bei Großbuchstaben, Leerzeichen oder ungültigen Zeichen in benutzerdefinierten Slugs."
+        "title": "Ungültige Pfade",
+        "desc": "Meldet unter anderem Leerzeichen und Großbuchstaben in einem Slug."
       },
       {
         "code": "case-clash",
         "level": "warn",
-        "levelLabel": "Guard",
+        "levelLabel": "Hinweis",
         "category": "routing",
-        "title": "Case-Sensitivity-Check",
-        "desc": "Erkennt Dateipfade mit identischem Namen in anderer Schreibweise vor Linux-CI-Fehlern."
+        "title": "Groß- und Kleinschreibung",
+        "desc": "Erkennt Pfade, die sich nur durch Groß- und Kleinschreibung unterscheiden."
       },
       {
         "code": "direct-link",
         "level": "warn",
-        "levelLabel": "Guard",
+        "levelLabel": "Hinweis",
         "category": "routing",
-        "title": "Direktlink-Prüfung",
-        "desc": "Warnt bei fest kodierten href=\"/de/...\"-Pfaden, die den stabilen page_url-Filter umgehen."
+        "title": "Fest eingetragene Links",
+        "desc": "Warnt bei direkt eingetragenen Sprachpfaden wie `/de/ueber-uns/`. Verwende dafür `page_url`."
       },
       {
         "code": "broken-link",
         "level": "strict",
-        "levelLabel": "Strict",
+        "levelLabel": "Optional streng",
         "category": "routing",
-        "title": "Post-Render Link-Crawler",
-        "desc": "Prüft alle erzeugten HTML-Seiten, ob interne Links auf existierende Zielrouten zeigen."
+        "title": "Defekte interne Links",
+        "desc": "Prüft, ob die Zielseite existiert. Mit `strictLinks` stoppt der Build bei einem Fehler."
       },
       {
         "code": "broken-anchor",
         "level": "strict",
-        "levelLabel": "Strict",
+        "levelLabel": "Optional streng",
         "category": "routing",
-        "title": "#Anchor-Fragment-Check",
-        "desc": "Stellt sicher, dass jeder #Anker eine passende id oder ein name-Attribut im Zieldokument hat."
+        "title": "Fehlende Sprungziele",
+        "desc": "Prüft zum Beispiel, ob ein Link auf `#kontakt` auf der Zielseite einen passenden Abschnitt findet."
       },
       {
         "code": "missing-translation",
         "level": "warn",
-        "levelLabel": "Guard",
+        "levelLabel": "Hinweis",
         "category": "seo",
-        "title": "Sprachschlüssel-Abgleich",
-        "desc": "Vergleicht globale Sprachdateien über alle Sprachen hinweg und meldet fehlende Keys."
+        "title": "Fehlende Übersetzungen",
+        "desc": "Vergleicht die Schlüssel der globalen Sprachdateien. Ob der Text richtig übersetzt ist, prüfst du selbst."
       },
       {
         "code": "missing-meta",
         "level": "warn",
-        "levelLabel": "Guard",
+        "levelLabel": "Hinweis",
         "category": "seo",
-        "title": "Head- & hreflang-Prüfung",
-        "desc": "Kontrolliert <title>, rel=\"canonical\", hreflang=\"x-default\" und verhindert doppelte Meta-Tags."
+        "title": "Seitentitel und Metadaten",
+        "desc": "Prüft unter anderem den Seitentitel, die kanonische URL und das Standardziel für andere Sprachen."
       },
       {
         "code": "heading-hierarchy",
         "level": "warn",
-        "levelLabel": "Guard",
+        "levelLabel": "Hinweis",
         "category": "seo",
-        "title": "Genau eine <h1>",
-        "desc": "Prüft je Seite eine eindeutige Hauptüberschrift für saubere SEO-Struktur und Barrierefreiheit."
+        "title": "Hauptüberschrift",
+        "desc": "Meldet Seiten, auf denen die `<h1>` fehlt oder mehrfach vorkommt."
       },
       {
         "code": "invalid-json-ld",
         "level": "warn",
-        "levelLabel": "Guard",
+        "levelLabel": "Hinweis",
         "category": "seo",
-        "title": "JSON-LD-Validierung",
-        "desc": "Parst jeden <script type=\"application/ld+json\">-Block auf syntaktisch gültiges JSON."
+        "title": "Strukturierte Daten",
+        "desc": "Prüft, ob sich jeder JSON-LD-Block als JSON lesen lässt."
       },
       {
         "code": "unoptimized-image",
         "level": "warn",
         "levelLabel": "Plugin",
         "category": "plugins",
-        "title": "Rohe <img>-Erkennung",
-        "desc": "Meldet lokale `<img>`-Tags ohne `{% optimized_image %}` oder ohne explizite Bildmaße."
+        "title": "Bilder ohne Optimierung",
+        "desc": "Mit `warnUnoptimizedImages` meldet Image lokale Bilder, die du direkt über `<img>` einbindest."
       },
       {
         "code": "podcast-schema",
         "level": "warn",
         "levelLabel": "Plugin",
         "category": "plugins",
-        "title": "RSS- & Episoden-Schema",
-        "desc": "Prüft eindeutige GUIDs, RFC-2822-Daten, Cover-Format, Chapter-JSON und gültige Längen."
+        "title": "Fehler in Podcast-Folgen",
+        "desc": "Prüft unter anderem, ob jede Folge eine eigene ID hat und ob Datum und Laufzeit gültig sind."
       }
     ]
   },
   "proof": {
     "heading": "Mit 3c3e gebaut",
-    "desc": "Bei my-relaunch.com nutzen die deutschen und englischen Ratgeber dieselben Templates. Auch diese Website entsteht mit 3c3e. Wechsle im Footer die Sprache und schau dir an, wie sich die Links ändern.",
+    "desc": "Die Ratgeber auf my-relaunch.com nutzen für Deutsch und Englisch dasselbe Template. Auch diese Seite läuft mit 3c3e. Wechsle unten die Sprache und achte auf die URLs im Menü.",
     "image_alt": "Desktop-Ansicht von my-relaunch.com auf Basis von 3c3e"
   },
   "ai": {
-    "heading": "Vibecoding mit 3c3e",
-    "desc": "„Leg die Über-uns-Seite auch auf Englisch an.“ In `AGENTS.md` findet dein Coding-Agent die Regeln dafür. Die Übersetzung kommt in `en.json`, das Liquid-Template bleibt für beide Sprachen gleich.",
-    "guide_cta": "Leitfaden für KI und Websites",
+    "heading": "Vibecoding in zwei Sprachen",
+    "desc": "„Ergänze die englische Version der Über-uns-Seite und verlinke sie im Menü.“ In `AGENTS.md` steht, wo dein Coding-Agent den Text ablegt und wie er mit `page_url` auf die Seite verweist.",
+    "guide_cta": "Mit KI an der Website arbeiten",
     "faq_cta": "Häufige Fragen",
     "compare_cta": "3c3e im Vergleich"
   },
   "example": {
-    "heading": "Vom Template zur Seite",
-    "body": "Lege die Übersetzungen direkt neben dein Liquid-Template. 3c3e verbindet jede Sprache mit der passenden URL.",
-    "link": "Zur Dokumentation"
+    "heading": "Zwei URLs, eine Vorlage",
+    "body": "Die Über-uns-Seite heißt im Code „about“. Die Texte liegen in de.json und en.json neben dem Template. Probier beide Links aus.",
+    "link": "So verlinkst du Seiten"
   }
 }

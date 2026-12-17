@@ -15,7 +15,9 @@ priority: 1.0
     "url": "https://3c3e.de",
     "codeRepository": "https://github.com/20Dimensions/3c3e",
     "softwareVersion": "{{ globals.versions.core }}",
-    "author": {
+    "license": "https://3c3e.de{{ 'license' | page_url }}",
+    "author": { "@type": "Person", "name": "Christopher Adels" },
+    "publisher": {
       "@type": "Organization",
       "name": "20Dimensions",
       "url": "https://20dimensions.com"
@@ -31,20 +33,17 @@ priority: 1.0
 <section class="hero-section">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="hero-kicker"><span class="status-light"></span>Liquid <span class="slash">/</span> Vite</p>
+      <p class="hero-kicker"><span class="status-light"></span>Public Beta</p>
       <h1>{{ i18n.hero.title | escape }} <span>{{ i18n.hero.title_end | escape }}</span></h1>
       <p class="hero-subtitle">{{ i18n.hero.subtitle | escape }}</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="{{ 'docs-core' | page_url }}">
+        <a class="btn btn-primary" href="{{ 'docs-core#quickstart' | page_url }}">
           {{ i18n.hero.start }}
           {% icon 'arrow-right', width: '19', height: '19' %}
         </a>
-        <a class="source-link" href="{{ globals.repoUrl }}" target="_blank" rel="noopener noreferrer">
-          {% icon 'github', width: '18', height: '18' %}
-          {{ i18n.actions.source }}
-          {% icon 'arrow-up-right', width: '15', height: '15' %}
-        </a>
+        {% render 'beta-install', command: globals.install.core, i18n: i18n %}
       </div>
+      {% render 'beta-terms', i18n: i18n %}
     </div>
     <div class="hero-visual">
       {% render 'terminal-art' %}
@@ -62,7 +61,6 @@ priority: 1.0
         <div class="package-head">
           {% render 'package-symbol', name: name %}
           <h2>{{ package.title }}</h2>
-          <span class="package-version">v{{ globals.versions[name] }}</span>
           {% icon 'arrow-up-right', width: '21', height: '21' %}
         </div>
         <p>{{ package.desc | escape }}</p>
@@ -85,7 +83,7 @@ priority: 1.0
           </li>
         {% endfor %}
       </ul>
-      <a class="inline-cta" href="{{ 'docs-core' | page_url }}">
+      <a class="inline-cta" href="{{ 'docs-core#linking' | page_url }}">
         {{ i18n.example.link }}
         {% icon 'arrow-right', width: '18', height: '18' %}
       </a>

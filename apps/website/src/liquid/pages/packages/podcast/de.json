@@ -1,17 +1,17 @@
 {
   "slug": "pakete/podcast",
   "meta": {
-    "title": "Self-Hosted Podcast RSS 2.0 auf Cloudflare R2 — @20dimensions/3c3e-podcast",
-    "description": "Erzeuge einen validierten RSS-2.0-Feed für Spotify & Apple Podcasts aus Liquid-Templates und hoste Audio-Dateien ohne Egress-Kosten auf Cloudflare R2."
+    "title": "Podcast mit eigenem RSS-Feed veröffentlichen – 3c3e",
+    "description": "Erzeuge mit Liquid und Vite einen RSS-Feed aus deinen Episoden und Audiodateien. Teste die Folgen lokal und wähle selbst, wo du sie hostest."
   },
   "page": {
-    "title": "Podcast-Publishing & RSS 2.0",
-    "lead": "Macht aus Episoden-.liquid-Dateien und statischen Audio-Dateien auf Cloudflare R2 einen validierten RSS-Feed für Spotify & Apple Podcasts — inklusive lokalem HTTP-206-Streaming."
+    "title": "Dein eigener Podcast-Feed",
+    "lead": "Zu jeder Folge gehören eine Audiodatei und ein Liquid-Template mit den Shownotes. Das Paket liest Dauer und Dateigröße aus und erzeugt beim Build den RSS-Feed."
   },
   "sections": {
     "install": {
-      "title": "Paket",
-      "body": "Das Paket liegt unter `packages/podcast` im Repository. Die Funktion `liquidPodcastPlugin()` bindet es in Vite ein."
+      "title": "Beta installieren",
+      "body": "Ergänze dein 3c3e-Projekt um Podcast und LiquidJS. Binde das Paket anschließend über `liquidPodcastPlugin()` in Vite ein."
     },
     "config": {
       "title": "Plugin-Konfiguration",
@@ -30,8 +30,8 @@
       "body": "Mit 3c3e-podcast new legst du neue Folgen samt automatischer Dauer- und Byte-Messung per music-metadata an und prüfst dist/feed.xml vor dem Deploy."
     },
     "hosting": {
-      "title": "Audio-Hosting auf Cloudflare R2 & OP3-Statistiken",
-      "body": "In vite dev liefert der Server lokale Audio-Dateien mit Byte-Range-Support (HTTP 206) aus. Für den Live-Betrieb lädst du M4A/MP3-Dateien in Cloudflare R2 (ohne Egress-Gebühren), setzt audioBaseUrl auf deine R2-Domain und ergänzt optional analyticsPrefix: https://op3.dev/e/ für freie Abrufstatistiken."
+      "title": "Audiodateien hosten",
+      "body": "In der lokalen Vorschau kannst du in der Aufnahme vor- und zurückspringen. Für die Veröffentlichung lädst du die Audiodateien auf deinen Server oder zu einem Dienst wie Cloudflare R2 hoch. Setze audioBaseUrl auf die öffentliche Basisadresse der Dateien."
     }
   }
 }

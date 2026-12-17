@@ -1,6 +1,16 @@
 # @20dimensions/3c3e
 
-Copyright © 2026 Christopher Adels. All rights reserved. See the [package terms](./LICENSE).
+## Public Beta
+
+```sh
+npm install -D @20dimensions/3c3e@beta vite
+```
+
+We recommend Node.js 24 and an ES module project. [Read the setup guide](https://3c3e.de/en/docs/).
+
+Copyright © 2026 Christopher Adels. The [3c3e Public Beta License 1.0](https://github.com/20Dimensions/3c3e/blob/main/LICENSE) covers personal non-commercial sites, individual portfolios, learning and internal evaluation at no charge. Client projects, production use by organisations and other commercial use require prior approval by email. See the included LICENSE for the exact terms.
+
+[Check your project or ask for permission](https://3c3e.de/en/license/) · [Report a bug publicly](https://github.com/20Dimensions/3c3e/issues)
 
 Convention-based multi-language static site builder with Liquid templates and Vite integration.
 
@@ -24,14 +34,9 @@ Convention-based multi-language static site builder with Liquid templates and Vi
 - **Environment variables** — `.env` files with Vite-compatible precedence
 - **SVG Spritemaps** — Built-in generation of SVG symbols from local icons
 
-## TODO
-- **Documentation**: Use the playground as the actual documentation for this project.
-- **Validation (Unused Translations)**: Warn when `en.json` contains translation keys that are never used in any `.liquid` templates (e.g. by scanning for `{{ 'key' | t }}` or `{{ i18n.key }}`).
-- **Validation (Unused Components)**: Warn when a file in `src/components/` is never included via `{% render '...' %}` anywhere in the codebase.
-- **Validation (Empty Frontmatter)**: Warn when pages have formatting errors in their frontmatter or supply unknown liquid parameters.
-- **`singleLanguageMode`**: Allow sites to operate without language prefixes (e.g. direct `/` and `/about/` instead of `/en/` and `/en/about/` with root redirects) when only a single language is configured (`languages.length === 1`). Disable `hreflang` and `x-default` alternate output automatically when running in this mode.
+See the [project TODO list](https://github.com/20Dimensions/3c3e#todo) for planned Core improvements.
 
-### Peer Dependencies
+## Peer Dependencies
 
 | Package | Version |
 |---|---|
@@ -39,8 +44,8 @@ Convention-based multi-language static site builder with Liquid templates and Vi
 
 ## Official Plugins
 
-- **[@20dimensions/3c3e-image](../image)**: A drop-in framework-agnostic LiquidJS `{% optimized_image %}` tag + Vite pipeline for responsive WebP/AVIF generation. Automatically prevents Layout Shift and generates retina HTML components.
-- **[@20dimensions/3c3e-podcast](../podcast)**: Spec-compliant RSS 2.0, Apple Podcasts, and Podcasting 2.0 feed generator with HTTP 206 local streaming, Liquid tags/filters, and scaffolding CLI.
+- **[@20dimensions/3c3e-image](https://3c3e.de/en/packages/image/)**: A drop-in framework-agnostic LiquidJS `{% optimized_image %}` tag + Vite pipeline for responsive WebP/AVIF generation. Automatically prevents Layout Shift and generates retina HTML components.
+- **[@20dimensions/3c3e-podcast](https://3c3e.de/en/packages/podcast/)**: Spec-compliant RSS 2.0, Apple Podcasts, and Podcasting 2.0 feed generator with HTTP 206 local streaming, Liquid tags/filters, and scaffolding CLI.
 
 ## Quick Start
 
@@ -361,4 +366,4 @@ The builder automatically handles redirects from the root path (`/`) to the appr
 
 ## Development
 
-See the [workspace setup](../../README.md#development) and [bilingual example](../../apps/starter).
+See the [workspace setup](https://github.com/20Dimensions/3c3e#development) and [bilingual example](https://github.com/20Dimensions/3c3e/tree/main/apps/starter).

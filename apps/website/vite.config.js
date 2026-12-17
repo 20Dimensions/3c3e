@@ -1,6 +1,12 @@
+import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import { liquidSitePlugin } from '@20dimensions/3c3e/vite';
 import { liquidImagePlugin } from '@20dimensions/3c3e-image';
+
+const versions = Object.fromEntries(['core', 'image', 'podcast'].map((name) => {
+  const manifest = new URL(`../../packages/${name}/package.json`, import.meta.url);
+  return [name, JSON.parse(readFileSync(manifest, 'utf8')).version];
+}));
 
 export default defineConfig({
   server: {
@@ -22,10 +28,13 @@ export default defineConfig({
         siteName: '3c3e',
         repoUrl: 'https://github.com/20Dimensions/3c3e',
         companyUrl: 'https://20dimensions.com',
-        versions: {
-          core: '0.2.0',
-          image: '0.2.0',
-          podcast: '0.1.0',
+        versions,
+        licenseText: readFileSync(new URL('../../LICENSE', import.meta.url), 'utf8'),
+        contactEmail: 'info@chris-adels.de',
+        install: {
+          core: 'npm i -D @20dimensions/3c3e@beta vite',
+          image: 'npm i -D @20dimensions/3c3e-image@beta liquidjs',
+          podcast: 'npm i -D @20dimensions/3c3e-podcast@beta liquidjs',
         },
       },
       plugins: [

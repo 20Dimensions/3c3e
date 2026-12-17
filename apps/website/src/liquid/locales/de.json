@@ -37,7 +37,9 @@
     "explore_package": "Paket-Doku",
     "view_showcase": "Alle Referenzen",
     "source": "Quellcode ansehen",
-    "rights": "Nutzungsrechte"
+    "rights": "Beta-Lizenz",
+    "request": "Projekt anfragen",
+    "personal": "Privat kostenlos"
   },
   "hero": {
     "preview_aria": "Konfigurations- und Build-Vorschau",
@@ -51,7 +53,7 @@
     "sections_label": "Auf dieser Seite",
     "nav": {
       "core": {
-        "quickstart": "Projektaufbau",
+        "quickstart": "Beta installieren",
         "structure": "Projektstruktur",
         "config": "Konfiguration",
         "routing": "Routing & Slugs",
@@ -59,17 +61,17 @@
         "context": "Template-Kontext",
         "icons": "SVG-Spritemaps",
         "redirects": "Root-Redirects",
-        "guardrails": "Guardrails"
+        "guardrails": "Prüfungen beim Build"
       },
       "image": {
-        "install": "Paket",
+        "install": "Beta installieren",
         "config": "Plugin-Konfiguration",
         "tag": "Tag-Verwendung",
         "presets": "Art-Direction-Presets",
-        "guardrail": "Build-Guardrail"
+        "guardrail": "Bildprüfung"
       },
       "podcast": {
-        "install": "Paket",
+        "install": "Beta installieren",
         "config": "Plugin-Konfiguration",
         "frontmatter": "Episoden-Frontmatter",
         "liquid": "Liquid-Tags & Filter",

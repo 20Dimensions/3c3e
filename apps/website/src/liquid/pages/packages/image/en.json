@@ -10,8 +10,8 @@
   },
   "sections": {
     "install": {
-      "title": "Package",
-      "body": "The source lives in `packages/image` in the repository. The `liquidImagePlugin()` function registers the plugin with Vite."
+      "title": "Install the beta",
+      "body": "Add Image and LiquidJS to your 3c3e project. Register the plugin with Vite using `liquidImagePlugin()`."
     },
     "config": {
       "title": "Plugin Configuration",
@@ -26,7 +26,7 @@
       "body": "Define named presets with per-breakpoint media queries, target widths, crop `aspectRatio` values, and Sharp focal position hints."
     },
     "guardrail": {
-      "title": "Unoptimized Image Guardrail",
+      "title": "Find unoptimised images",
       "body": "When `warnUnoptimizedImages` is enabled, the builder flags raw local raster `<img>` tags that skip `{% optimized_image %}` so no oversized PNG slips into production."
     }
   }

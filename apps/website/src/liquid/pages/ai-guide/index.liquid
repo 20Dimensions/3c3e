@@ -139,25 +139,16 @@ priority: 0.9
         </button>
       </div>
       <div class="code-panel-body">
-        <pre><code id="agents-md-template-code">{% raw %}# Website Engineering Rules (AGENTS.md)
+        <pre><code id="agents-md-template-code">{% raw %}# Editing this site
 
-## 1. Architecture Boundaries
-- Keep layout templates semantic and free of hardcoded copy strings.
-- Store localized copy in colocated JSON dictionaries ({lang}.json).
-- Organize CSS by tokens, layout, components, and pages using nested rules.
-- Keep static sites free of unnecessary runtime frameworks, ORMs, or databases.
-
-## 2. UI Craft & Anti-Slop Rules
-- No decorative pill badges, meaningless eyebrows, gradients, or UI emojis.
-- Keep header chrome quiet; visual focus belongs on real content and product data.
-- Support both light and dark color-scheme modes with clear focus states.
-- Validate interactive forms via native HTML constraints plus simple POST endpoints.
-
-## 3. Mandatory Verification Loop
-- Run all build, lint, and link/HTML guardrail checks inside the project container.
-- Do not guess layout quality from diffs alone: inspect 1440px desktop and 390px
-  mobile screenshots after changes and fix any horizontal overflow or overlap.
-- Never link internal pages by raw localized path when a route helper exists.{% endraw %}</code></pre>
+- Read the existing Liquid template and the language files next to it.
+- Reuse the page identifier and keep translations in {lang}.json.
+- Use {{ 'about' | page_url }} for links in the current language.
+- Check the page title and description in both languages.
+- Run npx vite build and review warnings before publishing.
+- Open /de/ueber-uns/ and /en/about/ on mobile and desktop.
+- Use the language switcher in both directions and test the menu links.
+- Report which pages you checked and what still needs human review.{% endraw %}</code></pre>
       </div>
     </div>
   </div>

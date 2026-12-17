@@ -6,7 +6,7 @@
   },
   "faq": {
     "heading": "Häufige Fragen",
-    "lead": "Fragen zu Formularen, KI, Hosting und Nutzungsrechten. Was möchtest du noch wissen?",
+    "lead": "Hier findest du Antworten zur ersten Website, zum Einsatz von KI und zur Beta-Lizenz.",
     "form": {
       "title": "Frage vorschlagen",
       "question_label": "Deine Frage",
@@ -14,28 +14,29 @@
     },
     "items": [
       {
-        "q": "Wie erstelle ich Formulare?",
-        "a": "Mit ganz normalen semantischen HTML-Formularen direkt im Liquid-Template, angebunden an einen schlanken Form-Service wie Formspree, Basin oder einen kleinen Cloudflare Worker. Das Frage-Formular nebenan nutzt genau dieses Static-First-Prinzip ohne eigene Datenbank."
+        "q": "Wie empfange ich Nachrichten über ein Formular?",
+        "a": "Baue das Formular in Liquid und sende die Eingaben an einen Formularanbieter oder einen eigenen Server. Für unser FAQ reicht ein Entwurf im Browser. Du entscheidest auf GitHub, ob du die Frage öffentlich stellst."
       },
       {
-        "q": "Warum nicht einfach komplett vibecoden?",
-        "a": "Freies Prompten liefert schnell erste Entwürfe, führt aber ohne Leitplanken oft zu toten #Ankern, fest verdrahteten /de/-Links, mehreren h1-Überschriften, fehlenden hreflang-Alternates und unkomprimierten PNGs. 3c3e kombiniert klare Konventionen (AGENTS.md) mit 12 Build-Guardrails, sodass Fehler von Mensch wie KI sofort beim Bauen auffallen."
+        "q": "Wie hilft 3c3e beim Vibecoding?",
+        "a": "Wenn deine KI einen Abschnitt umbenennt, kann ein Link im Menü ins Leere führen. 3c3e meldet beim Build, auf welcher Seite das Sprungziel fehlt. Ob der Text zum neuen Abschnitt passt, prüfst du selbst."
       },
       {
-        "q": "Warum Liquid + Vite statt Astro, Next.js oder Hugo?",
-        "a": "3c3e verbindet lesbare Liquid-Templates für SEO- und Doku-Seiten mit schnellem Vite-HMR für modernes verschachteltes CSS und JS sowie erstklassigem i18n über kolokierte {lang}.json-Dateien—ohne JS-Hydration-Ballast."
+        "q": "Warum Liquid und Vite?",
+        "a": "In Liquid schreibst du HTML und setzt Platzhalter für die Texte ein. Vite zeigt dir Änderungen lokal an und bündelt CSS und JavaScript für die fertige Website."
       },
       {
-        "q": "Kann ich 3c3e mit einer SPA oder Web-App kombinieren?",
-        "a": "Ja. Statische Marketing-, Doku- und Legal-Seiten lassen sich mit 3c3e generieren, während interaktive App-Routen über ignoreRoutes ausgenommen werden—genauso eingesetzt bei foxable.app und my-relaunch.com."
+        "q": "Kann ich 3c3e neben meiner App nutzen?",
+        "a": "Ja. Du kannst zum Beispiel die Startseite und die Doku mit 3c3e bauen. Die Pfade deiner App trägst du in ignoreRoutes ein. Dein Hosting muss Anfragen an diese Pfade an die App weiterleiten."
       },
       {
-        "q": "Darf ich 3c3e für mein Projekt verwenden?",
-        "a": "Der Code ist auf GitHub einsehbar. Christopher Adels behält alle Rechte. Eine allgemeine Nutzungslizenz gibt es derzeit nicht. Für eine Freigabe nutze bitte den Kontakt im Impressum."
+        "q": "Für welche Projekte ist die Beta kostenlos?",
+        "a": "Du kannst privat bloggen, dein Portfolio zeigen und 3c3e intern testen. Für Kundenprojekte, den produktiven Einsatz in Organisationen oder kommerzielle Nutzung über das persönliche Portfolio hinaus brauchst du vorab die Zustimmung von Christopher Adels.",
+        "license": true
       },
       {
-        "q": "Wo kann ich eine 3c3e-Website hosten?",
-        "a": "Überall dort, wo statische Dateien ausgeliefert werden. Jeder Build erzeugt pures HTML/CSS/JS samt _worker.js für Cloudflare Pages, Netlify _redirects und einem portablen Root-Redirect in index.html."
+        "q": "Wo kann ich die Website hosten?",
+        "a": "Jeder Webserver, der statische Dateien ausliefert, kommt infrage. Lade den Inhalt von dist hoch und prüfe auf der Domain die Startseite, den Sprachwechsel und die Fehlerseite."
       }
     ]
   }

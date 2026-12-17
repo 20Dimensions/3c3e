@@ -1,7 +1,7 @@
 {
   "slug": "docs",
   "meta": {
-    "title": "3c3e Docs — Liquid & Vite Setup, i18n & Guardrails",
+    "title": "Set up 3c3e – Liquid, Vite and multilingual URLs",
     "description": "Project overview, configuration reference, localized routing, page_url linking, SVG spritemaps, and enterprise build guardrails for @20dimensions/3c3e."
   },
   "page": {
@@ -17,8 +17,9 @@
   },
   "sections": {
     "quickstart": {
-      "title": "Project overview",
-      "body": "The example in the repository shows a bilingual Liquid and Vite site. The packages are local workspaces. They are not yet published on npm."
+      "title": "Install the beta",
+      "body": "Install Core and Vite in your project folder. We recommend Node.js 24. For a first test, copy the src folder and vite.config.js from the starter.",
+      "run": "Run `npx vite` for a local preview. Run `npx vite build` to generate your site in `dist/`. Replace the example domain in `vite.config.js` before publishing."
     },
     "structure": {
       "title": "Project Structure",
@@ -50,7 +51,7 @@
     },
     "linking": {
       "title": "Resilient Linking with page_url",
-      "body": "Always link internally via page_url so localized slugs, anchor fragments, and cross-language links resolve dynamically."
+      "body": "Use page_url to link to a page by name in the current language. If you change its path later, the template link stays the same."
     },
     "context": {
       "title": "Template Context",
@@ -75,9 +76,9 @@
       "body": "Production builds emit _worker.js for Cloudflare Pages server-side 302 Accept-Language negotiation, plus an instant client fallback in index.html and Netlify _redirects."
     },
     "guardrails": {
-      "title": "Enterprise Guardrails",
-      "body": "Twelve compile-time and post-render checks run automatically on every build without extra test setup.",
-      "link_label": "Inspect all 12 guardrails on the home page"
+      "title": "Build checks",
+      "body": "Core checks internal links, anchors and metadata. Turn on strictLinks to stop the build on broken links and missing anchors. Image and Podcast provide their own checks.",
+      "link_label": "Browse all checks"
     }
   }
 }

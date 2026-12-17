@@ -37,7 +37,9 @@
     "explore_package": "Package docs",
     "view_showcase": "View showcase",
     "source": "View source",
-    "rights": "Usage rights"
+    "rights": "Beta license",
+    "request": "Request permission",
+    "personal": "Free for personal use"
   },
   "hero": {
     "preview_aria": "Configuration and build preview",
@@ -51,7 +53,7 @@
     "sections_label": "On this page",
     "nav": {
       "core": {
-        "quickstart": "Project overview",
+        "quickstart": "Install the beta",
         "structure": "Project Structure",
         "config": "Configuration",
         "routing": "Routing & Slugs",
@@ -59,17 +61,17 @@
         "context": "Template Context",
         "icons": "SVG Spritemaps",
         "redirects": "Root Redirects",
-        "guardrails": "Guardrails"
+        "guardrails": "Build checks"
       },
       "image": {
-        "install": "Package",
+        "install": "Install the beta",
         "config": "Plugin Config",
         "tag": "Tag Usage",
         "presets": "Art Direction Presets",
-        "guardrail": "Build Guardrail"
+        "guardrail": "Image checks"
       },
       "podcast": {
-        "install": "Package",
+        "install": "Install the beta",
         "config": "Plugin Config",
         "frontmatter": "Episode Frontmatter",
         "liquid": "Liquid Tags & Filters",

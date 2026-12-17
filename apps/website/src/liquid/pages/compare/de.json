@@ -1,66 +1,66 @@
 {
   "slug": "vergleich",
   "meta": {
-    "title": "3c3e vs. WordPress, Contao, Astro & 11ty — Ehrlicher Vergleich",
+    "title": "3c3e im Vergleich mit WordPress, Astro, Eleventy und Hugo",
     "description": "Wann 3c3e (Liquid + Vite) besser passt als WordPress, Contao, Astro, Eleventy, Hugo oder Next.js — und wann ein anderes System sinnvoller ist."
   },
   "page": {
     "breadcrumb": "Vergleich",
-    "title": "3c3e vs. klassische CMS & moderne SSGs",
-    "lead": "Jeder Stack macht Kompromisse bei Redaktion, Geschwindigkeit und Betrieb. Hier siehst du klar, wann Liquid + Vite mit Build-Guardrails passt — und wann ein anderes System besser ist."
+    "title": "Passt 3c3e zu deiner Website?",
+    "lead": "Wer ändert den Text, wenn sich die Öffnungszeiten verschieben? Die Antwort hilft dir bei der Wahl zwischen einem CMS und einer statischen Website."
   },
   "cms": {
-    "heading": "Klassische CMS (WordPress, Contao, TYPO3, Kirby)",
-    "lead": "Klassische CMS lösen Live-Redaktionen im Backend, während 3c3e Datenbank-Wartung, PHP-Updates und Plugin-Sicherheitslücken komplett eliminiert.",
-    "classic_title": "Wähle ein klassisches CMS, wenn",
+    "heading": "Im Browser oder im Repository bearbeiten?",
+    "lead": "In einem CMS wie WordPress oder Contao kann die Redaktion Inhalte im Browser veröffentlichen. Bei 3c3e änderst du Dateien und baust die Website neu.",
+    "classic_title": "Ein CMS passt zu diesem Ablauf",
     "classic_points": [
-      "Mehrere nicht-technische Redakteure täglich ohne Git oder CI Seiten neu zusammenstellen.",
-      "Du feingranulare Backend-Rollen, Freigabeketten oder dynamische Login-Bereiche im CMS brauchst.",
-      "Dein Team fest auf bestehende WordPress- oder TYPO3-Erweiterungen angewiesen ist."
+      "Die Redaktion legt selbst Seiten an.",
+      "Verschiedene Personen schreiben, prüfen und veröffentlichen.",
+      "Ihr nutzt bereits Erweiterungen für eure redaktionellen Abläufe."
     ],
-    "c3e_title": "Wähle 3c3e, wenn",
+    "c3e_title": "So arbeitet ihr mit 3c3e",
     "c3e_points": [
-      "Du ohne Datenbank-Server, Sicherheits-Patches und Wartungskosten direkt statisch auf Cloudflare Pages hosten willst.",
-      "Mehrsprachige Seiten saubere lokalisierte Slugs, hreflang-Alternates und fehlerfreie #Anker benötigen.",
-      "Entwickler und KI-Coding-Agenten Templates, Übersetzungen und Bilder versioniert im Repo pflegen."
+      "Texte und Templates liegen gemeinsam in Git.",
+      "Beim Build prüft ihr Links und Sprungziele in jeder Sprachversion.",
+      "Ihr ladet die fertigen Dateien auf einen Webserver hoch. Updates der Build-Werkzeuge plant ihr im Projekt ein."
     ],
     "case_label": "Praxisbeispiel",
-    "case_body": "Bodybuildertauben ist von einem ausgefallenen Contao-/MySQL-Setup auf @20dimensions/3c3e plus Cloudflare R2 gewechselt — null Server-Wartung, validierter RSS-2.0-Feed.",
+    "case_body": "Beim Podcast Bodybuildertauben hat der Wechsel von Contao zu 3c3e auch die Arbeit an einer neuen Folge verändert. Aus den Episodendaten entstehen jetzt die Website und der RSS-Feed.",
     "case_link": "Zu den Referenzen"
   },
   "ssg": {
-    "heading": "Moderne SSGs & Frameworks",
-    "lead": "Wie sich 3c3e im Vergleich zu Astro, Eleventy (11ty), Hugo und Next.js / Nuxt bei mehrsprachigen Websites einordnet.",
+    "heading": "Andere Generatoren und Frameworks",
+    "lead": "Diese Fragen helfen bei der Auswahl für ein neues Projekt.",
     "cards": [
       {
         "pair": "3c3e vs. Astro",
-        "title": "Konventionen statt UI-Islands",
-        "desc": "Astro glänzt beim Mix aus React-, Vue- oder Svelte-Islands. 3c3e verzichtet auf Framework-Islands und liefert direkt ab Werk i18n-Slugs (page_url), _worker.js-Redirects und 12 SEO-/Anker-Guardrails."
+        "title": "Welche Komponenten braucht ihr?",
+        "desc": "Wenn ihr interaktive Komponenten aus React oder Vue weiterverwenden wollt, schaut euch Astro an. Mit 3c3e schreibt ihr die Seiten in Liquid und fügt JavaScript gezielt hinzu."
       },
       {
         "pair": "3c3e vs. Eleventy (11ty)",
-        "title": "Vite-Pipeline direkt integriert",
-        "desc": "Eleventy bietet extreme Template-Freiheit, braucht für Assets aber oft eigene Verdrahtung. 3c3e läuft nativ in Vite mit HMR, Sharp-AVIF/WebP-Tags und SVG-Spritemap in einer vite.config.js."
+        "title": "Welche Templates nutzt ihr?",
+        "desc": "Eleventy bietet mehrere Template-Sprachen. 3c3e kombiniert Liquid mit Vite. Das Image-Paket ergänzt die Bildverarbeitung mit Sharp."
       },
       {
         "pair": "3c3e vs. Hugo",
-        "title": "JS/TS-Ökosystem & Sharp",
-        "desc": "Hugo baut zehntausende Markdown-Seiten in Millisekunden. 3c3e ist ideal für Websites mit Dutzenden bis Hunderten Seiten, wenn npm, LiquidJS, modernes CSS und Node-Tools gewünscht sind."
+        "title": "Welche Werkzeuge kennt ihr?",
+        "desc": "Hugo nutzt Go-Templates. 3c3e passt zu einem Team, das schon mit npm, Liquid und Vite arbeitet. Für große Archive lohnt sich ein Test mit euren eigenen Inhalten."
       },
       {
         "pair": "3c3e vs. Next.js / Nuxt",
-        "title": "Kombination per ignoreRoutes",
-        "desc": "Für komplexe Web-Apps bleibt deine SPA genau richtig. Erzeuge mehrsprachige Marketing-, Doku- und Legal-Seiten statisch mit 3c3e und spare App-Routen über ignoreRoutes aus — wie bei foxable.app."
+        "title": "Welche Seiten brauchen aktuelle Daten?",
+        "desc": "Öffentliche Hilfeseiten lassen sich vorab bauen. Für ein persönliches Dashboard braucht ihr zusätzlich die Anwendung. Über ignoreRoutes könnt ihr diese Pfade bei 3c3e ausnehmen."
       }
     ]
   },
   "not_for": {
-    "heading": "Wann du 3c3e NICHT nutzen solltest",
-    "lead": "Kein Werkzeug passt auf jeden Fall. Greife lieber zu einer anderen Architektur, wenn:",
+    "heading": "Wo 3c3e an Grenzen stößt",
+    "lead": "Für diese Anforderungen brauchst du weitere Werkzeuge oder ein anderes System.",
     "items": [
-      "Redaktionsteams einen visuellen Page-Builder samt Live-CMS ohne Pull Requests benötigen.",
-      "Mehr als 50.000 programmatische Einzel-Seiten gebaut werden sollen, bei denen Go-Tools wie Hugo dominieren.",
-      "Nahezu jede URL serverseitige Echtzeitdaten, Logins oder dynamische Datenbank-Abfragen erzwingt."
+      "Die Redaktion möchte Seiten visuell im Browser zusammenstellen.",
+      "Änderungen an einem großen Datenbestand müssen sofort online erscheinen.",
+      "Besucher sehen nach dem Login persönliche Daten."
     ]
   }
 }

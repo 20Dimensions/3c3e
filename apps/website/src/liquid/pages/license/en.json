@@ -1,0 +1,53 @@
+{
+  "slug": "license",
+  "meta": {
+    "title": "3c3e Public Beta License – Usage and project requests",
+    "description": "Use 3c3e for personal sites, portfolios and internal testing for free. Read the license or request permission for client and commercial projects."
+  },
+  "page": {
+    "title": "What can I build with 3c3e?",
+    "lead": "A personal blog with 1,000 posts is free. A single landing page for a client needs prior approval. The same terms cover all three packages.",
+    "groups": [
+      {
+        "title": "Start for free",
+        "icon": "check",
+        "items": [
+          "Your own non-commercial website, blog or podcast",
+          "Your individual portfolio with work samples and contact details, even to attract clients",
+          "Learning, experiments and internal tests with private prototypes"
+        ],
+        "link": "Install the beta",
+        "target": "docs-core#quickstart"
+      },
+      {
+        "title": "Ask first",
+        "icon": "arrow-right",
+        "items": [
+          "Client work of any size, including freelance and agency projects",
+          "Production use by businesses, clubs and other organisations",
+          "Shops, paid bookings, ads, affiliate links, sponsorships or other commercial use"
+        ],
+        "link": "Request permission",
+        "target": "license#request"
+      }
+    ],
+    "terms": "Read the full license · Version 1.0 · DE / EN"
+  },
+  "request": {
+    "title": "What are you building?",
+    "intro": "Who is the site for? How is it funded? Let us know where you could use a hand.",
+    "approval": "Wait for email approval from Christopher Adels before you start. We can approve selected pilots for free. Integration and support are arranged separately.",
+    "subject": "3c3e Public Beta – Project request",
+    "label": "Your project",
+    "placeholder": "We’re planning a bilingual site with a podcast for our club. Can you help us migrate the feed?",
+    "notice": "Your draft stays here until you open it in your email app. Review and send it there.",
+    "prepare": "Prepare email",
+    "copy": "Copy text",
+    "open": "Open in email app"
+  },
+  "feedback": {
+    "title": "How’s the beta going?",
+    "intro": "Where did you get stuck on your first build? A short example helps us improve the docs and packages. Feedback is optional and public on GitHub.",
+    "link": "Give feedback on GitHub"
+  }
+}

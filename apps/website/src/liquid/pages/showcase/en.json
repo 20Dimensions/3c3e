@@ -16,7 +16,7 @@
       "image_alt": "Desktop view of foxable.app built with 3c3e",
       "stack": "core + image",
       "title": "Foxable Agency Software",
-      "desc": "Modular agency and freelancer software — bilingual SaaS landing pages, e-invoicing guides, and documentation built with 3c3e alongside an interactive hub."
+      "desc": "Product pages, e-invoicing guides and documentation in several languages."
     },
     {
       "url": "https://my-relaunch.com",
@@ -25,7 +25,7 @@
       "image_alt": "Desktop view of my-relaunch.com built with 3c3e",
       "stack": "core + image",
       "title": "my-relaunch.com Lifecycle Manager",
-      "desc": "Interactive relaunch guide and lifecycle manager for agencies and teams across localized DE/EN SEO guides, checklists, and tool landing pages."
+      "desc": "German and English guides and checklists help teams plan a website relaunch."
     },
     {
       "url": "https://peak-pals.com",
@@ -34,7 +34,7 @@
       "image_alt": "Desktop view of peak-pals.com built with 3c3e",
       "stack": "core + image",
       "title": "Peak Pals Team Challenges",
-      "desc": "Team running and corporate fitness challenges — multilingual marketing pages, club/company hubs, and responsive WebP media."
+      "desc": "Multilingual pages for running groups, clubs and company races with WebP images."
     },
     {
       "url": "https://wikivents.de/de/",
@@ -43,7 +43,7 @@
       "image_alt": "Desktop view of wikivents.de built with 3c3e",
       "stack": "core + image",
       "title": "wikivents Event & Marketing Agency",
-      "desc": "Cologne event management, marketing, and interim management agency built as a fast, guardrail-checked static site."
+      "desc": "A Cologne agency presents its work in events and marketing."
     },
     {
       "url": "https://20dimensions.com",
@@ -52,7 +52,7 @@
       "image_alt": "Desktop view of 20dimensions.com built with 3c3e",
       "stack": "core + image + spritemap",
       "title": "20Dimensions Studio Site",
-      "desc": "Bilingual DE/EN studio site on Cloudflare Pages utilizing colocated translations, strict link/anchor checks, and SVG spritemaps."
+      "desc": "The studio site shares templates across German and English and bundles icons in a single SVG file."
     },
     {
       "url": "https://chris-adels.de",
@@ -61,7 +61,7 @@
       "image_alt": "Desktop view of chris-adels.de built with 3c3e",
       "stack": "core + image",
       "title": "Christopher Adels Portfolio",
-      "desc": "Personal bilingual engineering site powered by localized slugs, colocated page JSON files, and zero-CLS responsive images."
+      "desc": "This portfolio shows the same projects at localised German and English URLs."
     },
     {
       "url": "https://bodybuildertauben.de",
@@ -70,14 +70,14 @@
       "image_alt": "Desktop view of bodybuildertauben.de built with 3c3e",
       "stack": "core + image + podcast",
       "title": "Bodybuildertauben Podcast",
-      "desc": "Migration off a legacy Contao setup onto static HTML + Cloudflare R2 audio hosting using @20dimensions/3c3e-podcast for persistent playback and RSS 2.0 generation."
+      "desc": "Since the move from Contao, 3c3e builds the podcast feed. Cloudflare R2 hosts the audio files."
     },
     {
       "isSelf": true,
       "domain": "3c3e.de",
       "stack": "core + image",
       "title": "3c3e.de Documentation & Product Site",
-      "desc": "This website lives inside apps/website of the 3c3e monorepo and compiles directly against the local workspace packages with EN/DE localized slugs and light/dark theming."
+      "desc": "This documentation uses Core and Image. Find the templates and language files under apps/website in the repository."
     }
   ],
   "submit": {

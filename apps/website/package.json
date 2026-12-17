@@ -10,8 +10,8 @@
     "preview": "vite preview --host 0.0.0.0 --port 5188"
   },
   "dependencies": {
-    "@20dimensions/3c3e": "^0.2.0",
-    "@20dimensions/3c3e-image": "^0.2.0",
+    "@20dimensions/3c3e": "0.2.0-beta.0",
+    "@20dimensions/3c3e-image": "0.2.0-beta.0",
     "vite": "^8.4.4"
   },
   "license": "UNLICENSED"

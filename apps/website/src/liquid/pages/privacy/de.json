@@ -20,9 +20,13 @@
     "s4_body": "Sie haben jederzeit das Recht auf unentgeltliche Auskunft über Herkunft, Empfänger und Zweck Ihrer gespeicherten personenbezogenen Daten sowie das Recht auf Berichtigung, Einschränkung der Verarbeitung, Löschung, Datenübertragbarkeit, Widerspruch nach Art. 21 DSGVO sowie ein Beschwerderecht bei der zuständigen Aufsichtsbehörde.",
     "hosting_title": "Hosting über Cloudflare",
     "hosting_body": "Cloudflare liefert die Seiten aus und verarbeitet dazu insbesondere IP-Adresse, Zeitpunkt, angeforderte URL und Browserinformationen. Dabei können Daten auch außerhalb des Europäischen Wirtschaftsraums verarbeitet werden.",
-    "forms_title": "Formulare und GitHub",
+    "forms_title": "Formulare, GitHub und E-Mail",
     "forms_body": "Die Formulare für Fragen, Referenzen und Paketwünsche erstellen den Entwurf im Browser. Diese Website speichert die Eingaben nicht auf dem Server. Erst beim Öffnen des Entwurfs auf GitHub werden die Angaben in der URL an GitHub übertragen. Sie können im Browserverlauf stehen. Wer das Issue dort einreicht, veröffentlicht den Text mit seinem GitHub-Profil. Bitte keine vertraulichen Angaben eintragen.",
     "cloudflare": "Datenschutz bei Cloudflare",
-    "github": "Datenschutz bei GitHub"
+    "github": "Datenschutz bei GitHub",
+    "mail_body": "Bei Projektanfragen erstellt Ihr Browser einen E-Mail-Entwurf. Erst beim Öffnen im Mailprogramm übergibt der Browser den Text an den eingestellten E-Mail-Dienst. Wenn Sie die Nachricht versenden, verwenden wir Ihre Angaben zur Bearbeitung Ihrer Anfrage.",
+    "mail_details": "Wenn Sie selbst eine Lizenz oder ein Angebot anfragen, verarbeiten wir Ihre E-Mail-Adresse und den Inhalt Ihrer Nachricht für vorvertragliche Maßnahmen (Art. 6 Abs. 1 lit. b DSGVO). Sonstige Anfragen bearbeiten wir aufgrund unseres berechtigten Interesses, Ihre Fragen zu beantworten (Art. 6 Abs. 1 lit. f DSGVO). Die Angaben sind freiwillig. Ohne Rückadresse können wir Ihnen nicht antworten.",
+    "retention": "Für die Speicherung sind die Bearbeitung Ihrer Anfrage, die Dokumentation erteilter Nutzungsrechte, gesetzliche Aufbewahrungsfristen und die Durchsetzung oder Abwehr von Ansprüchen maßgeblich. Bei der Zustellung verarbeiten auch die beteiligten E-Mail-Dienste Ihre Nachricht.",
+    "transfers": "Cloudflare erläutert die Garantien für internationale Datenübermittlungen, darunter das EU-US Data Privacy Framework und Standardvertragsklauseln, im Vertrag zur Auftragsverarbeitung."
   }
 }

@@ -20,6 +20,8 @@ priority: 0.85
   <h2>{{ i18n.sections.install.title }}</h2>
   <p>{% render 'inline-code', text: i18n.sections.install.body %}</p>
 
+  {% render 'beta-install', command: globals.install.image, i18n: i18n %}
+  {% render 'beta-terms', i18n: i18n %}
   <a class="source-link" href="{{ globals.repoUrl }}/tree/main/packages/image" target="_blank" rel="noopener noreferrer">
     {% icon 'github', width: '18', height: '18' %}
     {{ i18n.actions.source }}

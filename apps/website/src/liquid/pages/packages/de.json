@@ -7,7 +7,7 @@
   "catalog": {
     "heading": "Pakete für",
     "lead": "Image und Podcast erweitern",
-    "detail": "Hier findest du die Dokumentation und den Quellcode beider Pakete.",
+    "detail": "Beide Erweiterungen kannst du in der Public Beta einzeln installieren.",
     "suggest": "Paket vorschlagen",
     "image": {
       "description": "Ein Foto für alle Bildschirmgrößen. Image erzeugt beim Build passende AVIF- und WebP-Dateien und setzt die Bildmaße direkt ins HTML.",

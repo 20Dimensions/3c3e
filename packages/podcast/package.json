@@ -1,11 +1,19 @@
 {
     "name": "@20dimensions/3c3e-podcast",
-    "version": "0.1.0",
+    "version": "0.1.0-beta.0",
     "description": "3c3e (<>) podcast plugin — RSS 2.0 + Apple Podcasts + Podcasting 2.0 feed generator, Liquid tags/filters, HTTP 206 local audio streaming, guardrails & CLI",
     "homepage": "https://3c3e.de",
-    "private": true,
+    "author": "Christopher Adels",
+    "bugs": {
+        "url": "https://github.com/20Dimensions/3c3e/issues"
+    },
+    "publishConfig": {
+        "access": "public",
+        "tag": "beta",
+        "registry": "https://registry.npmjs.org/"
+    },
     "type": "module",
-    "license": "UNLICENSED",
+    "license": "SEE LICENSE IN LICENSE",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/20Dimensions/3c3e.git",
@@ -16,7 +24,8 @@
     },
     "files": [
         "dist",
-        "README.md"
+        "README.md",
+        "LICENSE"
     ],
     "main": "./dist/index.js",
     "types": "./dist/index.d.ts",

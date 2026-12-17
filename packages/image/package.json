@@ -1,22 +1,31 @@
 {
     "name": "@20dimensions/3c3e-image",
-    "version": "0.2.0",
+    "version": "0.2.0-beta.0",
     "description": "3c3e (<>) image plugin — LiquidJS {% optimized_image %} tag + Vite pipeline for responsive AVIF/WebP images using Sharp",
     "homepage": "https://3c3e.de",
-    "private": true,
+    "author": "Christopher Adels",
+    "bugs": {
+        "url": "https://github.com/20Dimensions/3c3e/issues"
+    },
+    "publishConfig": {
+        "access": "public",
+        "tag": "beta",
+        "registry": "https://registry.npmjs.org/"
+    },
     "type": "module",
-    "license": "UNLICENSED",
+    "license": "SEE LICENSE IN LICENSE",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/20Dimensions/3c3e.git",
         "directory": "packages/image"
     },
     "engines": {
-        "node": ">=20.0.0"
+        "node": ">=20.9.0"
     },
     "files": [
         "dist",
-        "README.md"
+        "README.md",
+        "LICENSE"
     ],
     "main": "./dist/index.js",
     "types": "./dist/index.d.ts",

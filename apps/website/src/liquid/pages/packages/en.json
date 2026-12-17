@@ -7,7 +7,7 @@
   "catalog": {
     "heading": "Packages for",
     "lead": "Image and Podcast extend",
-    "detail": "Explore the docs and source code for each package.",
+    "detail": "Install either extension separately during the Public Beta.",
     "suggest": "Suggest a package",
     "image": {
       "description": "Start with one photo for every screen size. Image generates responsive AVIF and WebP files at build time and adds the dimensions to your HTML.",

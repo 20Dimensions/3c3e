@@ -16,7 +16,7 @@
       "image_alt": "Desktop-Ansicht von foxable.app auf Basis von 3c3e",
       "stack": "core + image",
       "title": "Foxable Agentursoftware",
-      "desc": "Modulare Allround-Software für Selbständige, Startups und Agenturen — mehrsprachige SaaS-Landingpages, E-Rechnung-Guides und Doku auf 3c3e-Basis."
+      "desc": "Die Produktseiten, Ratgeber zur E-Rechnung und die Dokumentation gibt es in mehreren Sprachen."
     },
     {
       "url": "https://my-relaunch.com",
@@ -25,7 +25,7 @@
       "image_alt": "Desktop-Ansicht von my-relaunch.com auf Basis von 3c3e",
       "stack": "core + image",
       "title": "my-relaunch.com Lifecycle Manager",
-      "desc": "Interaktiver Relaunch-Guide und Lifecycle Manager für Webagenturen und Teams mit lokalisierten DE/EN-SEO-Leitfäden, Checklisten und Tool-Seiten."
+      "desc": "Die deutschen und englischen Ratgeber und Checklisten begleiten Teams beim Website-Relaunch."
     },
     {
       "url": "https://peak-pals.com",
@@ -34,7 +34,7 @@
       "image_alt": "Desktop-Ansicht von peak-pals.com auf Basis von 3c3e",
       "stack": "core + image",
       "title": "Peak Pals Team-Challenges",
-      "desc": "Laufen im Team und Firmen-Challenges — mehrsprachige Marketingseiten, Vereins-/Enterprise-Hubs und optimierte WebP-Medien."
+      "desc": "Mehrsprachige Seiten für Laufgruppen, Vereine und Firmenläufe mit Bildern in WebP."
     },
     {
       "url": "https://wikivents.de/de/",
@@ -43,7 +43,7 @@
       "image_alt": "Desktop-Ansicht von wikivents.de auf Basis von 3c3e",
       "stack": "core + image",
       "title": "wikivents Event- & Marketingagentur",
-      "desc": "Kölner Event-, Marketing- und Interim-Management-Agentur, umgesetzt als schnelle, von Build-Guardrails geprüfte statische Website."
+      "desc": "Die Kölner Agentur stellt ihre Arbeit im Eventmanagement und Marketing vor."
     },
     {
       "url": "https://20dimensions.com",
@@ -52,7 +52,7 @@
       "image_alt": "Desktop-Ansicht von 20dimensions.com auf Basis von 3c3e",
       "stack": "core + image + spritemap",
       "title": "20Dimensions Studio-Website",
-      "desc": "Zweisprachige DE/EN-Unternehmensseite auf Cloudflare Pages mit kolokierten Übersetzungen, strenger Link-/Anker-Prüfung und SVG-Spritemap."
+      "desc": "Die Studiowebsite nutzt gemeinsame Templates für Deutsch und Englisch und bündelt ihre Icons in einer SVG-Datei."
     },
     {
       "url": "https://chris-adels.de",
@@ -61,7 +61,7 @@
       "image_alt": "Desktop-Ansicht von chris-adels.de auf Basis von 3c3e",
       "stack": "core + image",
       "title": "Portfolio Christopher Adels",
-      "desc": "Zweisprachiges Entwickler-Portfolio mit lokalisierten Slugs, seitenspezifischen JSON-Dateien und CLS-freien Bildvarianten."
+      "desc": "Das Portfolio zeigt dieselben Projekte unter deutschen und englischen URLs."
     },
     {
       "url": "https://bodybuildertauben.de",
@@ -70,14 +70,14 @@
       "image_alt": "Desktop-Ansicht von bodybuildertauben.de auf Basis von 3c3e",
       "stack": "core + image + podcast",
       "title": "Bodybuildertauben Podcast",
-      "desc": "Migration eines bisherigen Contao-Podcasts auf statisches HTML plus Cloudflare R2 mit @20dimensions/3c3e-podcast für durchgängigen Player und RSS-2.0-Feed."
+      "desc": "Seit dem Wechsel von Contao erstellt 3c3e den Feed. Die Audiodateien liegen auf Cloudflare R2."
     },
     {
       "isSelf": true,
       "domain": "3c3e.de",
       "stack": "core + image",
       "title": "3c3e.de Produkt- & Doku-Website",
-      "desc": "Diese Website liegt direkt unter apps/website im 3c3e-Monorepo und baut über npm Workspaces direkt gegen die eigenen Pakete — inklusive EN/DE-Slugs und Light/Dark-Modus."
+      "desc": "Diese Dokumentation nutzt Core und Image. Die Templates und Sprachdateien findest du im Repository unter apps/website."
     }
   ],
   "submit": {

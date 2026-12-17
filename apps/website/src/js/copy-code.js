@@ -9,13 +9,13 @@ export function initCopyButtons() {
       const targetEl = targetId ? document.getElementById(targetId) : null;
       if (!targetEl) return;
 
-      const text = targetEl.textContent?.trim() ?? '';
+      const text = (targetEl.value ?? targetEl.textContent).trim();
       if (!text) return;
 
       try {
         await navigator.clipboard.writeText(text);
         btn.classList.add('is-copied');
-        const live = btn.closest('.code-panel')?.querySelector('[data-copy-live]');
+        const live = btn.closest('.code-panel, .beta-install, .faq-form-actions')?.querySelector('[data-copy-live]');
         if (live) live.textContent = live.dataset.copyLive;
 
         window.setTimeout(() => {
@@ -23,7 +23,8 @@ export function initCopyButtons() {
           if (live) live.textContent = '';
         }, 1600);
       } catch {
-        // Ignore clipboard denial in restricted contexts
+        if (targetEl.select) targetEl.select();
+        else window.getSelection()?.selectAllChildren(targetEl);
       }
     });
   }

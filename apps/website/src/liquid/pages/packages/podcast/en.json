@@ -1,17 +1,17 @@
 {
   "slug": "packages/podcast",
   "meta": {
-    "title": "Self-Hosted Podcast RSS 2.0 on Cloudflare R2 — @20dimensions/3c3e-podcast",
-    "description": "Generate a validated Apple Podcasts and Spotify RSS 2.0 feed from Liquid templates and host M4A/MP3 audio files on zero-egress Cloudflare R2."
+    "title": "Publish a podcast with your own RSS feed – 3c3e",
+    "description": "Build an RSS feed with Liquid and Vite from your episodes and audio files. Preview episodes locally and choose your own audio host."
   },
   "page": {
-    "title": "Podcast Publishing & RSS 2.0",
-    "lead": "Turn episode .liquid frontmatter and static MP3/M4A files on Cloudflare R2 into a validated Apple Podcasts and Spotify RSS feed — with HTTP 206 seeking during development."
+    "title": "Your own podcast feed",
+    "lead": "Each episode pairs an audio file with show notes in a Liquid template. The plugin reads the duration and file size and builds your RSS feed."
   },
   "sections": {
     "install": {
-      "title": "Package",
-      "body": "The source lives in `packages/podcast` in the repository. The `liquidPodcastPlugin()` function registers the plugin with Vite."
+      "title": "Install the beta",
+      "body": "Add Podcast and LiquidJS to your 3c3e project. Register the plugin with Vite using `liquidPodcastPlugin()`."
     },
     "config": {
       "title": "Plugin Configuration",
@@ -30,8 +30,8 @@
       "body": "Use 3c3e-podcast new to scaffold a new episode with automatic audio duration and byte-size detection via music-metadata, probe folders, or validate dist/feed.xml before release."
     },
     "hosting": {
-      "title": "Self-Hosting Audio on Cloudflare R2 & OP3 Stats",
-      "body": "During vite dev, local audio files stream with byte-range (HTTP 206 Partial Content) support for scrubbing. In production, upload M4A/MP3 files to Cloudflare R2 (zero egress fees), point audioBaseUrl to your R2 custom domain, and optionally prefix analyticsPrefix with https://op3.dev/e/ for free open download stats."
+      "title": "Hosting audio files",
+      "body": "You can seek through an episode in the local preview. Upload the audio to your server or a service such as Cloudflare R2 and set audioBaseUrl to the public base URL of the files."
     }
   }
 }

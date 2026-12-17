@@ -67,6 +67,7 @@ priority: 0.8
           </summary>
           <div class="faq-answer">
             <p>{{ item.a | escape }}</p>
+            {% if item.license %}<a class="inline-cta" href="{{ 'license' | page_url }}">{{ i18n.actions.rights }}</a>{% endif %}
           </div>
         </details>
       {% endfor %}

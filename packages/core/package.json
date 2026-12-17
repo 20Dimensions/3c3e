@@ -1,11 +1,19 @@
 {
     "name": "@20dimensions/3c3e",
-    "version": "0.2.0",
+    "version": "0.2.0-beta.0",
     "description": "3c3e (<>) — Convention-based multi-language static site builder with Liquid templates and Vite integration",
     "homepage": "https://3c3e.de",
-    "private": true,
+    "author": "Christopher Adels",
+    "bugs": {
+        "url": "https://github.com/20Dimensions/3c3e/issues"
+    },
+    "publishConfig": {
+        "access": "public",
+        "tag": "beta",
+        "registry": "https://registry.npmjs.org/"
+    },
     "type": "module",
-    "license": "UNLICENSED",
+    "license": "SEE LICENSE IN LICENSE",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/20Dimensions/3c3e.git",
@@ -17,7 +25,8 @@
     "files": [
         "dist",
         "README.md",
-        "AGENTS.md"
+        "AGENTS.md",
+        "LICENSE"
     ],
     "main": "./dist/index.js",
     "types": "./dist/index.d.ts",

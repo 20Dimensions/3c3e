@@ -1,0 +1,9 @@
+<div class="beta-install">
+  <button type="button" class="install-copy" data-copy-target="install-command" aria-label="{{ i18n.actions.copy_code | escape }}" aria-describedby="install-command">
+    <span aria-hidden="true">$</span>
+    <code id="install-command">{{ command | escape }}</code>
+    <span class="copy-icon-default">{% icon 'copy', width: '16', height: '16' %}</span>
+    <span class="copy-icon-done">{% icon 'check', width: '16', height: '16' %}</span>
+  </button>
+  <span class="sr-only" aria-live="polite" data-copy-live="{{ i18n.actions.copied | escape }}"></span>
+</div>

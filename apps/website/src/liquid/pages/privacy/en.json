@@ -20,9 +20,13 @@
     "s4_body": "You have the right at any time to receive free information about the origin, recipient, and purpose of your stored personal data, as well as the right to rectification, restriction of processing, erasure, data portability, objection pursuant to Art. 21 GDPR, and the right to lodge a complaint with a competent supervisory authority.",
     "hosting_title": "Hosting by Cloudflare",
     "hosting_body": "Cloudflare serves the site and processes the IP address, time of access, requested URL and browser information. Data may be processed outside the European Economic Area.",
-    "forms_title": "Forms and GitHub",
+    "forms_title": "Forms, GitHub and email",
     "forms_body": "Questions, site submissions and package suggestions are drafted in your browser. This site does not store entries on its server. Opening a draft on GitHub sends the entries to GitHub in the URL, which may remain in your browsing history. Submitting the issue publishes the text under your GitHub profile. Please leave out confidential information.",
     "cloudflare": "Cloudflare privacy policy",
-    "github": "GitHub privacy statement"
+    "github": "GitHub privacy statement",
+    "mail_body": "For project requests, your browser prepares a local draft. Opening the draft in your email app passes the text to your configured email service. If you send the message, we use the information to respond to your enquiry.",
+    "mail_details": "When you request a license or quote for yourself, we process your email address and message to take steps before entering a contract (Art. 6(1)(b) GDPR). For other enquiries, our legitimate interest is to respond to your questions (Art. 6(1)(f) GDPR). Providing information is voluntary. We need a return address to reply.",
+    "retention": "How long we keep correspondence depends on resolving your enquiry, documenting permissions granted, legal retention periods and the need to establish or defend legal claims. Email providers also process messages for delivery.",
+    "transfers": "Cloudflare explains its international transfer safeguards, including the EU-US Data Privacy Framework and standard contractual clauses, in its data processing addendum."
   }
 }

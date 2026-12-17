@@ -3,6 +3,15 @@ import { execFileSync } from 'node:child_process';
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { parseArgs } from 'node:util';
+
+const { values } = parseArgs({ options: { 'out-dir': { type: 'string' } } });
+const license = await readFile('LICENSE', 'utf8');
+assert.match(license, /^3c3e Public Beta License 1\.0/);
+assert.equal(await readFile('apps/starter/LICENSE', 'utf8'), license);
+for (const root of ['.', 'apps/website', 'apps/starter']) {
+  assert.equal(JSON.parse(await readFile(join(root, 'package.json'), 'utf8')).private, true);
+}
 
 // Test the archives in a separate project so workspace links cannot mask missing files.
 const dir = await mkdtemp(join(tmpdir(), '3c3e-consumer-'));
@@ -18,6 +27,7 @@ try {
   ]));
   assert.equal(archives.length, packages.length);
   for (const archive of archives) {
+    assert.match(archive.version, /^\d+\.\d+\.\d+-beta\.\d+$/);
     const files = archive.files.map((file) => file.path);
     for (const expected of ['package.json', 'README.md', 'LICENSE', 'dist/index.js', 'dist/index.d.ts']) {
       assert.ok(files.includes(expected), archive.name + ' is missing ' + expected);
@@ -40,6 +50,18 @@ try {
     ...archives.map(({ filename }) => './' + filename),
     'vite@' + devDependencies.vite, 'liquidjs@' + devDependencies.liquidjs,
   ], dir);
+  for (const { name, version } of archives) {
+    const root = join('node_modules', name);
+    const pkg = JSON.parse(await read(join(root, 'package.json')));
+    assert.equal(pkg.version, version);
+    assert.ok(!pkg.private);
+    assert.equal(pkg.license, 'SEE LICENSE IN LICENSE');
+    assert.equal(await read(join(root, 'LICENSE')), license, name + ' has a different licence');
+    assert.deepEqual(pkg.publishConfig, {
+      access: 'public', tag: 'beta', registry: 'https://registry.npmjs.org/',
+    });
+    assert.ok((await read(join(root, 'README.md'))).includes(name + '@beta'));
+  }
   // Workspace overrides do not carry over to consumers of the published archives.
   const { packages: installed } = JSON.parse(await read('package-lock.json'));
   for (const [path, pkg] of Object.entries(installed)) {
@@ -61,6 +83,12 @@ try {
   assert.match(await read('dist/en/index.html'), /href="\/en\/about\/"/);
   assert.match(await read('dist/__spritemap.svg'), /id="sprite-check"/);
   console.log('Installed all three archives, verified the podcast CLI and built the bilingual starter.');
+  if (values['out-dir']) {
+    await mkdir(values['out-dir'], { recursive: true });
+    for (const { filename } of archives) {
+      await cp(join(dir, filename), join(values['out-dir'], filename), { errorOnExist: true, force: false });
+    }
+  }
 } finally {
   await rm(dir, { recursive: true, force: true });
 }

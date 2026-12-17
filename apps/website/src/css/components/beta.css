@@ -1,0 +1,61 @@
+.beta-install {
+  max-width: 100%;
+}
+
+.install-copy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 3.125rem;
+  max-width: 100%;
+  padding: .6rem .8rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--ink-muted);
+  font: .81rem/1.5 var(--font-mono);
+  cursor: pointer;
+
+  & code {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink-primary);
+    font-size: inherit;
+    overflow-wrap: anywhere;
+    text-align: left;
+    user-select: text;
+  }
+
+  & span { display: flex; }
+  & span:first-child, & .copy-icon-done { color: var(--accent-ink); }
+  &:hover { color: var(--accent-ink); border-color: currentColor; }
+  &:not(.is-copied) .copy-icon-done, &.is-copied .copy-icon-default { display: none; }
+}
+
+.beta-terms {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .55rem;
+  margin-top: .9rem;
+  font-size: .9rem;
+  color: var(--ink-muted);
+
+  & a { display: inline-flex; gap: .3rem; align-items: center; text-decoration: none; }
+  & a:first-child { color: inherit; }
+  & a:hover { text-decoration: underline; }
+}
+
+@media (max-width: 899px) {
+  .hero-copy .beta-terms { justify-content: center; }
+}
+
+@media (max-width: 580px), (min-width: 900px) and (max-width: 1130px) {
+  .install-copy { font-size: .75rem; min-height: 2.8rem; gap: .4rem; padding-inline: .55rem; }
+}
+
+@media (max-width: 365px) {
+  .hero-copy .beta-terms > span { display: none; }
+}

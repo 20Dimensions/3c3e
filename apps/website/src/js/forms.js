@@ -20,6 +20,9 @@ function issueDraft(kind, data) {
 }
 
 export function initForms() {
+  const request = document.querySelector('[data-license-request]');
+  if (request) initProjectRequest(request);
+
   for (const form of document.querySelectorAll('[data-issue-form]')) {
     const status = form.querySelector('[role="status"]');
     const button = form.querySelector('button[type="submit"]');
@@ -47,4 +50,31 @@ export function initForms() {
     });
     button.disabled = false;
   }
+}
+
+// Keep project details out of GitHub drafts and form submissions.
+function initProjectRequest(form) {
+  const project = form.querySelector('textarea');
+  const status = form.querySelector('[role="status"]');
+  project.addEventListener('input', () => {
+    project.setCustomValidity('');
+    status.replaceChildren();
+  });
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const body = project.value.trim();
+    if (!body) {
+      project.setCustomValidity(status.dataset.required);
+      project.reportValidity();
+      return;
+    }
+
+    const link = document.createElement('a');
+    const subject = encodeURIComponent(form.dataset.subject);
+    link.href = `mailto:${form.dataset.email}?subject=${subject}&body=${encodeURIComponent(body)}`;
+    link.textContent = status.dataset.open;
+    status.replaceChildren(status.dataset.ready + ' ', link);
+    link.focus();
+  });
+  form.hidden = false;
 }
