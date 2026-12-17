@@ -237,18 +237,8 @@ export async function validateRenderedLinks(
             for (const match of matches) {
                 const href = match[1];
 
-                // Skip external, mailto, tel, javascript, or pure hash links
-                if (
-                    href.startsWith("http://") ||
-                    href.startsWith("https://") ||
-                    href.startsWith("//") ||
-                    href.startsWith("mailto:") ||
-                    href.startsWith("tel:") ||
-                    href.startsWith("javascript:") ||
-                    href.startsWith("#")
-                ) {
-                    continue;
-                }
+                // Only root-relative links can point at a route in this registry.
+                if (!href.startsWith("/") || href.startsWith("//")) continue;
 
                 // Skip assets
                 if (ASSET_EXTENSIONS.test(href)) {

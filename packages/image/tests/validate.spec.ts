@@ -2,6 +2,15 @@ import { describe, it, expect } from "vitest";
 import { findUnoptimizedImagesInContent, validateUnoptimizedImages } from "../src/validate.js";
 
 describe("Image Optimization Guardrail (Unoptimized <img> detector)", () => {
+    it("checks the path rather than query values and handles multiline tags", () => {
+        const warnings = findUnoptimizedImagesInContent(
+            '<img\n   src="/hero.jpg?fallback=logo.svg"> <img src="/logo.SVG#icon">',
+            "index.liquid"
+        );
+        expect(warnings).toHaveLength(1);
+        expect(warnings[0].message).toContain("/hero.jpg");
+    });
+
     it("should warn on raw <img> tags with raster images (.jpg, .png, etc.)", () => {
         const content = `
             <div class="hero">

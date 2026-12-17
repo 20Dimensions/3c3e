@@ -2,10 +2,20 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { resolve } from "path";
 import { existsSync, readFileSync, rmSync } from "fs";
 import { build } from "../src/build/index.js";
-import { injectGeneratorMeta } from "../src/build/render.js";
+import { injectGeneratorMeta, mergeTranslations } from "../src/build/render.js";
 
 const FIXTURE_ROOT = resolve(__dirname, "fixtures/basic-site");
 const TEST_CONFIG = { domain: "https://example.com", defaultLanguage: "en" };
+
+describe("mergeTranslations", () => {
+    it("keeps global labels, replaces arrays and ignores prototype keys at every level", () => {
+        const page = JSON.parse('{"nav":{"title":"New","items":[1]},"more":{"__proto__":{},"constructor":{},"prototype":{}}}');
+        const global = { nav: { title: "Old", back: "Back", items: [2, 3] } };
+        const merged = mergeTranslations(global, page);
+        expect(merged).toStrictEqual({ nav: { title: "New", back: "Back", items: [1] }, more: {} });
+        expect(Object.getPrototypeOf(merged.more)).toBe(Object.prototype);
+    });
+});
 
 describe("render", () => {
     // Build once, then run all read-only assertions

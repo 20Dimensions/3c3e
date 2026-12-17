@@ -1,3 +1,4 @@
+import { trimTrailingSlashes } from "../utils.js";
 import { resolve } from "path";
 import type { StaticSiteConfig, ResolvedConfig, I18nData } from "../types.js";
 import { loadI18n } from "./i18n.js";
@@ -85,7 +86,7 @@ export async function loadConfig(
 
     // Merge user config with defaults
     const config: ResolvedConfig = {
-        domain: userConfig.domain.replace(/\/+$/, ""),
+        domain: trimTrailingSlashes(userConfig.domain),
         defaultLanguage: userConfig.defaultLanguage,
         pagesDir: userConfig.pagesDir ?? DEFAULTS.pagesDir,
         componentsDir: userConfig.componentsDir ?? DEFAULTS.componentsDir,

@@ -1,3 +1,4 @@
+import { trimTrailingSlashes } from "../utils.js";
 import type { PageDescriptor, PageRegistry } from "../types.js";
 
 /**
@@ -72,7 +73,7 @@ export function createPageRegistry(
 
             if (typeof id === "string") {
                 // Try trimming leading/trailing slashes if someone wrote '/about/'
-                const trimmed = id.replace(/^\/+|\/+$/g, "");
+                const trimmed = trimTrailingSlashes(id.replace(/^\/+/, ""));
                 if (trimmed !== id) {
                     direct = lookupMap.get(trimmed);
                     if (direct) return direct;

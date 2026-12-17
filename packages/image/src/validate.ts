@@ -19,9 +19,8 @@ export interface PluginValidationContext {
     pages?: Array<{ sourcePath: string; content?: string }>;
 }
 
-const IMG_TAG_REGEX = /<img\s+([^>]*?)>/gi;
+const IMG_TAG_REGEX = /<img\s([^<>]*)>/gi;
 const OPT_OUT_REGEX = /\bdata-(?:no-optimize|unoptimized|skip-optimize)\b/i;
-const SVG_REGEX = /\.svg(?:\?.*)?$/i;
 const EXTERNAL_URL_REGEX = /^(?:(?:https?:)?\/\/)/i;
 const DATA_URI_REGEX = /^data:image\//i;
 
@@ -86,7 +85,7 @@ export function findUnoptimizedImagesInContent(
         }
 
         // 5. Ignore SVG vector images (not raster, don't need Sharp processing)
-        if (SVG_REGEX.test(src)) {
+        if (src.split(/[?#]/, 1)[0].toLowerCase().endsWith(".svg")) {
             continue;
         }
 

@@ -57,22 +57,20 @@ export function injectGeneratorMeta(
     return html.replace(/<\/head>/i, (closing) => `    ${tag}\n${closing}`);
 }
 
-/** Deep merge two objects, mutating the target. Arrays are replaced, not concatenated. */
-function deepMerge(target: unknown, source: unknown): unknown {
-    if (target === null || typeof target !== "object" || Array.isArray(target)) return source;
-    if (source === null || typeof source !== "object" || Array.isArray(source)) return source;
-
-    const tgt = target as Record<string, unknown>;
-    const src = source as Record<string, unknown>;
-
-    for (const key of Object.keys(src)) {
-        if (src[key] instanceof Object && key in tgt && !Array.isArray(src[key])) {
-            tgt[key] = deepMerge(tgt[key], src[key]);
+/** Merge page-local JSON into a private copy of the global translations. */
+export function mergeTranslations(target: TranslationData, source: TranslationData): TranslationData {
+    for (const [key, value] of Object.entries(source)) {
+        if (key === "__proto__" || key === "constructor" || key === "prototype") continue;
+        if (value !== null && typeof value === "object" && !Array.isArray(value)) {
+            const previous = Object.hasOwn(target, key) ? target[key] : undefined;
+            const base = previous !== null && typeof previous === "object" && !Array.isArray(previous)
+                ? previous as TranslationData : {};
+            target[key] = mergeTranslations(base, value as TranslationData);
         } else {
-            tgt[key] = src[key];
+            target[key] = value;
         }
     }
-    return tgt;
+    return target;
 }
 
 /**
@@ -111,7 +109,7 @@ export async function renderPages(
                         const pageLocalesRaw = await readFile(page.pageLocales[lang], "utf-8");
                         const pageLocales = JSON.parse(pageLocalesRaw) as TranslationData;
                         // Deep clone to avoid mutating the global translations for other pages
-                        translations = deepMerge(structuredClone(translations), pageLocales) as TranslationData;
+                        translations = mergeTranslations(structuredClone(translations), pageLocales);
                     } catch (err) {
                         // Only ignore ENOENT (file not found); re-warn on parse errors
                         if (err instanceof SyntaxError) {

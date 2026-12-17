@@ -10,6 +10,13 @@ export async function fileExists(path: string): Promise<boolean> {
     }
 }
 
+/** Trim the trailing slash run in one pass, including for slash-only paths. */
+export function trimTrailingSlashes(value: string): string {
+    let end = value.length;
+    while (end > 0 && value[end - 1] === "/") end--;
+    return value.slice(0, end);
+}
+
 /** Escape a string for safe inclusion in HTML attributes */
 export function escapeHtml(str: string): string {
     return str

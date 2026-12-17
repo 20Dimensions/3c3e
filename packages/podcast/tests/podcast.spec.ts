@@ -293,6 +293,8 @@ describe("@20dimensions/3c3e-podcast", () => {
 
     it("scaffolds episode .liquid templates cleanly with German slugification and episode scan", async () => {
         expect(slugifyGerman("Größte Taube über Köln - BBT 12")).toBe("groesste-taube-ueber-koeln-bbt-12");
+        expect(slugifyGerman(" —... Hallo... Welt! — ")).toBe("hallo-welt");
+        expect(slugifyGerman("...")).toBe("");
 
         const tmp = await mkdtemp(join(tmpdir(), "3c3e-podcast-scaffold-"));
         try {

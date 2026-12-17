@@ -28,6 +28,12 @@ function mockPage(overrides: Partial<PageDescriptor>): PageDescriptor {
 }
 
 describe("PageRegistry", () => {
+    it("removes repeated outer slashes without changing nested identifiers", () => {
+        const page = mockPage({ identifier: "pages/about" });
+        const registry = createPageRegistry([page], ["en", "de"]);
+        expect(registry.getByIdentifier("///pages/about///")).toBe(page);
+    });
+
     it("should resolve URLs by string identifier", () => {
         const pages = [
             mockPage({

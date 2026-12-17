@@ -32,8 +32,11 @@ export function initNavigation() {
   const switcher = document.querySelector('[data-docs-switcher]');
   if (switcher instanceof HTMLSelectElement) {
     switcher.addEventListener('change', () => {
-      if (switcher.value && switcher.value !== window.location.pathname) {
-        window.location.assign(switcher.value);
+      const path = switcher.value;
+      if (/^\/[a-z0-9-]+(?:\/[a-z0-9-]+)*\/$/i.test(path) && path !== window.location.pathname) {
+        const destination = new URL('/', window.location.origin);
+        destination.pathname = path;
+        window.location.assign(destination);
       }
     });
   }
