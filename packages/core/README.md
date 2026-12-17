@@ -321,14 +321,22 @@ Access in templates via `{{ globals.apiUrl }}`.
 
 ## SVG Spritemaps
 
-The builder includes robust, enterprise-ready support for SVG spritemapping via `vite-plugin-svg-spritemap`.
+Core uses `vite-plugin-svg-spritemap` to build the icon sprite.
 
 ### 1. Installation
 
-This is an optional feature. To enable it, simply install the peer dependency:
+Core includes the plugin as an optional dependency. If you skip optional dependencies, install `vite-plugin-svg-spritemap@2` as a development dependency to use icons.
 
-```bash
-npm install vite-plugin-svg-spritemap -D
+SVGO 4.1.0 can install `css-what@7`. Check with `npm ls css-what`. If that version appears under SVGO, add the following override to your project's root `package.json`, then run `npm install` and check again. [npm applies overrides from the root project](https://docs.npmjs.com/cli/v11/configuring-npm/package-json/#overrides).
+
+```json
+{
+  "overrides": {
+    "svgo@4": {
+      "css-what": "^8.1.0"
+    }
+  }
+}
 ```
 
 ### 2. Usage
