@@ -19,6 +19,20 @@ export function postBuildPlugin(ctx: BuildContext): Plugin {
             const config = ctx.resolvedConfig;
             const prefix = config.outputDir + (config.outputDir.endsWith("/") ? "" : "/");
 
+            // Read the two transformed pages before moving assets. emitFile does
+            // not guarantee that the new keys are available in this hook.
+            const readPage = (page: string) => {
+                const key = `${config.defaultLanguage}/${page}`;
+                const asset = bundle[prefix + key] ?? bundle[key];
+                if (asset?.type === "asset") {
+                    return typeof asset.source === "string" ? asset.source : new TextDecoder().decode(asset.source);
+                }
+                const path = resolve(config.root, config.outputDir, key);
+                return existsSync(path) ? readFileSync(path, "utf-8") : undefined;
+            };
+            const defaultHomeSource = readPage("index.html");
+            const default404Source = readPage("404/index.html");
+
             for (const key of Object.keys(bundle)) {
                 if (key.startsWith(prefix)) {
                     const chunk = bundle[key];
@@ -83,17 +97,6 @@ export function postBuildPlugin(ctx: BuildContext): Plugin {
                 .join("");
 
             // Extract favicon, icon links, and theme-color metadata from default language index.html if available
-            const defaultHomeKey = `${config.defaultLanguage}/index.html`;
-            const defaultHomeAsset = bundle[defaultHomeKey];
-            const defaultHomePath = resolve(config.root, config.outputDir, config.defaultLanguage, "index.html");
-            let defaultHomeSource: string | undefined;
-
-            if (defaultHomeAsset && defaultHomeAsset.type === "asset" && typeof defaultHomeAsset.source === "string") {
-                defaultHomeSource = defaultHomeAsset.source;
-            } else if (existsSync(defaultHomePath)) {
-                defaultHomeSource = readFileSync(defaultHomePath, "utf-8");
-            }
-
             let iconLinks = "";
             if (defaultHomeSource) {
                 const iconMatches = defaultHomeSource.match(/<(?:link\s+[^>]*(?:rel=["'](?:icon|shortcut icon|apple-touch-icon|manifest)["'])[^>]*|meta\s+[^>]*(?:name=["'](?:apple-mobile-web-app-title|theme-color)["'])[^>]*)>/gi);
@@ -139,17 +142,6 @@ export function postBuildPlugin(ctx: BuildContext): Plugin {
             emitIfMissing("index.html", indexHtml, "Custom index.html detected. Skipping automatic redirect generation.");
 
             // 1b. Root 404.html (Fallback for Cloudflare Pages / hosting platforms to avoid soft-404)
-            const default404Key = `${config.defaultLanguage}/404/index.html`;
-            const default404Asset = bundle[default404Key];
-            const default404Path = resolve(config.root, config.outputDir, config.defaultLanguage, "404/index.html");
-            let default404Source: string | Uint8Array | undefined;
-
-            if (default404Asset && default404Asset.type === "asset") {
-                default404Source = default404Asset.source;
-            } else if (existsSync(default404Path)) {
-                default404Source = readFileSync(default404Path);
-            }
-
             if (default404Source) {
                 emitIfMissing("404.html", default404Source, "Custom 404.html detected. Skipping automatic 404 generation.");
             }

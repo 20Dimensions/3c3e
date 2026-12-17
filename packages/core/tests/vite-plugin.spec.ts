@@ -147,6 +147,36 @@ describe("liquidSitePlugin", () => {
         expect(emittedFiles["404.html"].source).toBe("<html>404 Not Found</html>");
     });
 
+    it("uses the bundled default-language pages after removing the output directory prefix", async () => {
+        const plugin = postBuildPlugin({
+            resolvedConfig: {
+                domain: "https://example.com",
+                defaultLanguage: "de",
+                languages: ["en", "de"],
+                outputDir: ".liquid",
+                root: "/mock/empty",
+            } as unknown as StaticSiteConfig,
+        });
+        const icon = '<link rel="icon" href="/assets/icon-abc.svg">';
+        const notFound = '<link rel="stylesheet" href="/assets/error-xyz.css"><h1>Fehler</h1>';
+        const bundle = {
+            ".liquid/de/index.html": { type: "asset", source: new TextEncoder().encode(icon) },
+            ".liquid/de/404/index.html": { type: "asset", source: notFound },
+            ".liquid/en/404/index.html": { type: "asset", source: "<h1>Not found</h1>" },
+        };
+        const emitted = new Map<string, string | Uint8Array>();
+        const context = {
+            emitFile(file: { fileName: string; source: string | Uint8Array }) {
+                emitted.set(file.fileName, file.source);
+            },
+        };
+        // @ts-expect-error - only the emitFile hook is needed here
+        await plugin.generateBundle.call(context, {}, bundle);
+        expect(emitted.get("de/404/index.html")).toBe(notFound);
+        expect(emitted.get("404.html")).toBe(notFound);
+        expect(emitted.get("index.html")).toContain(icon);
+    });
+
     it("should have closeBundle hook that handles 404.html fallback", () => {
         const mockConfig = {
             domain: "https://example.com",

@@ -21,8 +21,12 @@ for (const [language, packages, showcase, docs] of [
     }
   }
 }
-assert.match(await read('index.html'), /navigator\.languages/);
-assert.match(await read('404.html'), /noindex/);
+const redirect = await read('index.html');
+assert.match(redirect, /navigator\.languages/);
+assert.match(redirect, /href="\/favicon\.svg"/);
+const fallback = await read('404.html');
+assert.match(fallback, /noindex/);
+assert.equal(fallback, await read('en/404/index.html'), 'Root 404 must match the bundled English page');
 
 // Keep the Pages worker and Netlify redirect out of the Workers static asset bundle.
 await mkdir('.cloudflare', { recursive: true });
