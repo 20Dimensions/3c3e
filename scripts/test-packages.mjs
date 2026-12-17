@@ -40,6 +40,14 @@ try {
     ...archives.map(({ filename }) => './' + filename),
     'vite@' + devDependencies.vite, 'liquidjs@' + devDependencies.liquidjs,
   ], dir);
+  // Workspace overrides do not carry over to consumers of the published archives.
+  const { packages: installed } = JSON.parse(await read('package-lock.json'));
+  for (const [path, pkg] of Object.entries(installed)) {
+    if (path.endsWith('/css-what')) {
+      const [major, minor] = pkg.version.split('.').map(Number);
+      assert.ok(major > 8 || (major === 8 && minor >= 1), 'Unexpected css-what@' + pkg.version + ' in ' + path);
+    }
+  }
   execFileSync(process.execPath, ['--input-type=module', '-e', `
     import { build } from '@20dimensions/3c3e';
     import { liquidImagePlugin } from '@20dimensions/3c3e-image';

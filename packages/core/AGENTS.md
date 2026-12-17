@@ -213,7 +213,7 @@ Sites using `@20dimensions/3c3e-image` generate optimized modern formats (WebP, 
 
 ## 6. SVG Spritemaps & Icons (`{% icon %}`)
 
-The builder provides native SVG spritemapping via `vite-plugin-svg-spritemap`.
+The Vite plugin builds the SVG sprite directly from local icons.
 
 ### Setup:
 Drop raw `.svg` files into `src/icons/` (e.g. `src/icons/arrow-right.svg`, `src/icons/check.svg`).

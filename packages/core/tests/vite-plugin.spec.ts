@@ -1,3 +1,7 @@
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { buildSprite } from "../src/vite/plugins/svg-icons.js";
 import { describe, it, expect } from "vitest";
 import type { Plugin } from "vite";
 import { liquidSitePlugin } from "../src/vite/plugin.js";
@@ -14,43 +18,9 @@ describe("liquidSitePlugin", () => {
         expect(plugins.length).toBeGreaterThan(0);
     });
 
-    it("should include svg-icons plugin (handles promise and flattening)", async () => {
-        // Mock process.argv so the plugin resolves the root to 'playground'
-        const originalArgv = process.argv;
-        process.argv = ["node", "vite", "serve", "playground"];
-
-        const plugins = liquidSitePlugin({
-            domain: "https://example.com",
-            defaultLanguage: "en",
-        });
-
-        // Restore original argv
-        process.argv = originalArgv;
-
-        // Await all promises in the array
-        const results = await Promise.all(plugins);
-
-        // Flatten the array because some plugins (like svg-spritemap) return an array of plugins
-        const resolvedPlugins = results.flat().filter(Boolean);
-
-        // The new implementation returns the actual spritemap plugin instance(s)
-        const spritemapPlugin = resolvedPlugins.find(p => p && "name" in p && p.name.includes("svg-spritemap"));
-
-        // It should be found if vite-plugin-svg-spritemap is installed in the test environment
-        expect(spritemapPlugin).toBeDefined();
-    });
-
-    it("should not include old wrapper plugin with config hook", async () => {
-        const plugins = liquidSitePlugin({
-            domain: "https://example.com",
-            defaultLanguage: "en",
-        });
-
-        const results = await Promise.all(plugins);
-        const resolvedPlugins = results.flat().filter(Boolean);
-        const oldWrapper = resolvedPlugins.find(p => p && "name" in p && p.name === "liquid-site-builder:svg-icons-wrapper");
-
-        expect(oldWrapper).toBeUndefined();
+    it("includes the SVG sprite plugin", () => {
+        const plugins = liquidSitePlugin({ domain: "https://example.com", defaultLanguage: "en" });
+        expect(plugins.some(plugin => plugin.name === "3c3e:svg-spritemap")).toBe(true);
     });
 
     it("should include redirect files in post-build plugin", async () => {
@@ -191,5 +161,36 @@ describe("liquidSitePlugin", () => {
         });
 
         expect(plugin.closeBundle).toBeDefined();
+    });
+});
+
+describe("SVG sprites", () => {
+    it("scopes references and keeps nested geometry intact", async ({ onTestFinished }) => {
+        const dir = await mkdtemp(join(tmpdir(), "3c3e-icons-"));
+        onTestFinished(() => rm(dir, { recursive: true, force: true }));
+        expect(await buildSprite(join(dir, "missing"))).toBeUndefined();
+        await writeFile(join(dir, "not an icon.svg"), "ignored");
+        expect(await buildSprite(dir)).toBeUndefined();
+
+        const content = '<defs><linearGradient id="color"/></defs><rect id="box" fill="url(#color)" width="8" height="9"/><use href="#box"/>';
+        await writeFile(join(dir, "beta.svg"), '<svg width="20" height="10">' + content + '</svg>');
+        await writeFile(join(dir, "alpha.svg"), '<svg viewBox="1 2 3 4">' + content + '</svg>');
+        const sprite = await buildSprite(dir);
+        expect(sprite).toContain('id="sprite-alpha" viewBox="1 2 3 4"');
+        expect(sprite).toContain('id="sprite-beta" viewBox="0 0 20 10"');
+        for (const id of ["sprite-alpha", "sprite-beta"]) {
+            expect(sprite).toContain('id="' + id + '-color"');
+            expect(sprite).toContain('fill="url(#' + id + '-color)" width="8" height="9"');
+            expect(sprite).toContain('href="#' + id + '-box"');
+        }
+    });
+
+    it("reports invalid icon sources", async ({ onTestFinished }) => {
+        const dir = await mkdtemp(join(tmpdir(), "3c3e-icons-"));
+        onTestFinished(() => rm(dir, { recursive: true, force: true }));
+        await writeFile(join(dir, "broken.svg"), "<svg><path></svg>");
+        await expect(buildSprite(dir)).rejects.toThrow("broken.svg");
+        await writeFile(join(dir, "broken.svg"), "<html/>");
+        await expect(buildSprite(dir)).rejects.toThrow("Expected an SVG in broken.svg");
     });
 });

@@ -6,7 +6,7 @@ import { buildTriggerPlugin } from "./plugins/build-trigger.js";
 import { postBuildPlugin } from "./plugins/post-build.js";
 import { fileWatcherPlugin } from "./plugins/file-watcher.js";
 import { serveHtmlPlugin } from "./plugins/serve-html.js";
-import { svgIconsWrapperPlugin } from "./plugins/svg-icons.js";
+import { svgIconsPlugin } from "./plugins/svg-icons.js";
 
 /**
  * Vite plugin for the static site builder.
@@ -16,8 +16,9 @@ import { svgIconsWrapperPlugin } from "./plugins/svg-icons.js";
  * 3. Auto rollup inputs — discovers output HTML files for Vite's rollup input
  * 4. Root redirect — redirects / to /{defaultLanguage}/
  * 5. Post build — cleans up generated HTML roll-up chunks
+ * 6. SVG icons — serves and emits the same spritemap in development and production
  */
-export function liquidSitePlugin(options: StaticSiteConfig): (Plugin | Promise<Plugin | Plugin[] | null> | null)[] {
+export function liquidSitePlugin(options: StaticSiteConfig): Plugin[] {
     // Work on a shallow clone to avoid mutating the caller's options object
     const opts = { ...options };
     const userPlugins = opts.plugins || [];
@@ -37,6 +38,6 @@ export function liquidSitePlugin(options: StaticSiteConfig): (Plugin | Promise<P
         postBuildPlugin(ctx),
         fileWatcherPlugin(opts),
         serveHtmlPlugin(ctx),
-        svgIconsWrapperPlugin(opts),
-    ].filter(Boolean);
+        svgIconsPlugin(opts),
+    ];
 }

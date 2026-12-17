@@ -1,72 +1,84 @@
-import { resolve } from "path";
-import { existsSync } from "fs";
-import { createRequire } from "module";
+import { existsSync } from "node:fs";
+import { readFile, readdir } from "node:fs/promises";
+import { dirname, join, resolve } from "node:path";
+import { DOMParser, XMLSerializer } from "@xmldom/xmldom";
 import type { Plugin } from "vite";
 import type { StaticSiteConfig } from "../../types.js";
 
-const require = createRequire(import.meta.url);
+const filename = "__spritemap.svg";
+const svgNS = "http://www.w3.org/2000/svg";
 
-/**
- * Wrapper for vite-plugin-svg-spritemap that only activates
- * if the package is installed and icons exist.
- * Uses the promise-in-array pattern supported by Vite 3+
- * to avoid returning plugins from the config hook (ignored in Vite 6+).
- */
-export function svgIconsWrapperPlugin(options: StaticSiteConfig): Promise<Plugin | Plugin[] | null> | null {
-    try {
-        require.resolve("vite-plugin-svg-spritemap");
-    } catch {
-        // vite-plugin-svg-spritemap not installed — skip silently
-        return null;
-    }
+function symbol(name: string, source: string): string {
+    const doc = new DOMParser({
+        onError(_level, message) { throw new Error(`${name}.svg: ${message}`); },
+    }).parseFromString(source, "image/svg+xml");
+    const svg = doc.documentElement;
+    if (!svg || svg.localName !== "svg") throw new Error(`Expected an SVG in ${name}.svg`);
 
-    // Try to guess Vite root from CLI args
-    let root = process.cwd();
-    const args = process.argv;
-    for (let i = 0; i < args.length; i++) {
-        if (args[i] === "serve" || args[i] === "build" || args[i] === "dev") {
-            if (args[i + 1] && !args[i + 1].startsWith("-")) {
-                root = resolve(process.cwd(), args[i + 1]);
+    const id = "sprite-" + name;
+    const result = doc.createElementNS(svgNS, "symbol");
+    result.setAttribute("id", id);
+    const width = Number(svg.getAttribute("width"));
+    const height = Number(svg.getAttribute("height"));
+    const viewBox = svg.getAttribute("viewBox") || (width && height ? `0 0 ${width} ${height}` : "");
+    if (viewBox) result.setAttribute("viewBox", viewBox);
+
+    // Keep references to gradients, masks and clip paths local to each symbol.
+    for (const element of Array.from(svg.getElementsByTagName("*"))) {
+        for (const attr of Array.from(element.attributes)) {
+            if (attr.name === "id") {
+                attr.value = id + "-" + attr.value;
+            } else if (attr.localName === "href" && attr.value.startsWith("#")) {
+                attr.value = "#" + id + "-" + attr.value.slice(1);
+            } else if (attr.value.includes("url(")) {
+                attr.value = attr.value.replace(/url\(\s*(['"]?)#([^)'"]+)\1\s*\)/g, `url(#${id}-$2)`);
             }
-            break;
-        } else if (args[i] === "--root" && args[i + 1]) {
-            root = resolve(process.cwd(), args[i + 1]);
-            break;
         }
     }
+    while (svg.firstChild) result.appendChild(svg.firstChild);
+    return new XMLSerializer().serializeToString(result);
+}
 
-    const iconsDir = options.iconsDir
-        ? resolve(process.cwd(), options.iconsDir)
-        : resolve(root, "src/icons");
+export async function buildSprite(directory: string): Promise<string | undefined> {
+    if (!existsSync(directory)) return;
+    const files = (await readdir(directory)).filter(file => /^[a-zA-Z0-9_-]+\.svg$/.test(file)).sort();
+    if (!files.length) return;
+    const symbols = await Promise.all(files.map(async file =>
+        symbol(file.slice(0, -4), await readFile(join(directory, file), "utf8"))
+    ));
+    return `<svg xmlns="${svgNS}">${symbols.join("")}</svg>`;
+}
 
-    return (async () => {
-        try {
-            // Only activate if icons actually exist
-            if (!existsSync(iconsDir)) {
-                return null;
-            }
-
-            const { svgSpritemap } = await import("vite-plugin-svg-spritemap");
-            // Use absolute path normalized for fast-glob
-            const pattern = resolve(iconsDir, "*.svg").replace(/\\/g, "/");
-
-            return svgSpritemap({
-                pattern,
-                symbolId: "sprite-[name]",
-                filename: "__spritemap.svg",
-                svgo: {
-                    plugins: [
-                        {
-                            name: "removeAttrs",
-                            params: {
-                                attrs: "svg:(width|height)",
-                            },
-                        },
-                    ],
-                },
+export function svgIconsPlugin(options: StaticSiteConfig): Plugin {
+    let directory: string;
+    return {
+        name: "3c3e:svg-spritemap",
+        configResolved(config) {
+            directory = resolve(config.root, options.iconsDir ?? "src/icons");
+        },
+        async generateBundle() {
+            const source = await buildSprite(directory);
+            if (source) this.emitFile({ type: "asset", fileName: filename, source });
+        },
+        configureServer(server) {
+            server.watcher.add(directory);
+            server.watcher.on("all", (event, file) => {
+                if (dirname(resolve(file)) === directory && file.endsWith(".svg")
+                    && ["add", "change", "unlink"].includes(event)) {
+                    server.ws.send({ type: "full-reload" });
+                }
             });
-        } catch {
-            return null;
-        }
-    })();
+            server.middlewares.use(async (req, res, next) => {
+                if (req.url?.split("?")[0] !== "/" + filename) return next();
+                try {
+                    const source = await buildSprite(directory);
+                    if (!source) return next();
+                    res.writeHead(200, { "Content-Type": "image/svg+xml", "Cache-Control": "no-store" });
+                    res.end(source);
+                } catch (error) {
+                    next(error);
+                }
+            });
+        },
+    };
 }

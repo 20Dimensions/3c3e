@@ -22,7 +22,7 @@ Convention-based multi-language static site builder with Liquid templates and Vi
 - **Vite plugin** — auto rollup inputs, file watcher with HMR, and dev server routing
 - **Per-page JS** — `<script type="module">` in templates for progressive enhancement
 - **Environment variables** — `.env` files with Vite-compatible precedence
-- **SVG Spritemaps** — Built-in support for `vite-plugin-svg-spritemap`
+- **SVG Spritemaps** — Built-in generation of SVG symbols from local icons
 
 ## TODO
 - **Documentation**: Use the playground as the actual documentation for this project.
@@ -321,30 +321,9 @@ Access in templates via `{{ globals.apiUrl }}`.
 
 ## SVG Spritemaps
 
-Core uses `vite-plugin-svg-spritemap` to build the icon sprite.
+Core reads SVG files directly from `src/icons/` and serves the same `/__spritemap.svg` in development and production. Set `iconsDir` to choose another folder relative to the Vite root. No additional plugin is needed.
 
-### 1. Installation
-
-Core includes the plugin as an optional dependency. If you skip optional dependencies, install `vite-plugin-svg-spritemap@2` as a development dependency to use icons.
-
-SVGO 4.1.0 can install `css-what@7`. Check with `npm ls css-what`. If that version appears under SVGO, add the following override to your project's root `package.json`, then run `npm install` and check again. [npm applies overrides from the root project](https://docs.npmjs.com/cli/v11/configuring-npm/package-json/#overrides).
-
-```json
-{
-  "overrides": {
-    "svgo@4": {
-      "css-what": "^8.1.0"
-    }
-  }
-}
-```
-
-### 2. Usage
-
-Once installed, simply create a `src/icons/` directory in your project root and drop your raw `.svg` files there. The builder will automatically:
-1. Scan for any `.svg` files in `src/icons/`.
-2. Generate an optimized SVG spritemap with `sprite-` prefixed IDs.
-3. Automatically serve and bundle the spritemap as a static asset.
+Use letters, numbers, underscores and hyphens in icon names. For example, `check.svg` becomes `#sprite-check`. Keep the viewBox on the root SVG and set stroke and fill on the outer icon or its child paths.
 
 **In your `.liquid` templates:**
 
@@ -365,8 +344,6 @@ You can now use the native `{% icon %}` tag to instantly render icons. The tag s
 ### 3. Accessibility & Styling
 
 **Accessibility Built-in:** If you don't provide a `title` or `aria-hidden` attribute, the tag automatically injects `aria-hidden="true"` to hide decorative icons from screen readers.
-
-**Styling:** Because the spritemap plugin optimizes SVGs and strips root attributes, ensure you define your desired structural styles (like stroke/fill) in your CSS targeting the `svg` element, or pass them directly as attributes to the `{% icon %}` tag.
 
 ## Root Redirects & Language Detection
 

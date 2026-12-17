@@ -8,6 +8,7 @@ These are source versions in the repository. No packages have been published to 
 - Resolve translated slugs and internal links through page identifiers.
 - Check links, anchors, headings and metadata during builds.
 - Generate a multilingual sitemap, language redirects and a 404 page.
+- Build SVG sprites directly from local icons without a separate Vite plugin or npm overrides.
 
 ## Image 0.2.0
 

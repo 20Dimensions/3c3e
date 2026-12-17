@@ -20,11 +20,6 @@
         "lint": "eslint packages/*/src packages/*/tests apps/website/src/js",
         "format": "prettier --write \"packages/*/src/**/*.{ts,js}\" \"apps/website/src/js/**/*.js\""
     },
-    "overrides": {
-        "svgo@4": {
-            "css-what": "^8.1.0"
-        }
-    },
     "devDependencies": {
         "@eslint/js": "^10.0.1",
         "@types/js-yaml": "^4.0.9",
@@ -37,7 +32,6 @@
         "typescript": "^5.9.3",
         "typescript-eslint": "^8.56.1",
         "vite": "^8.4.4",
-        "vite-plugin-svg-spritemap": "^2.0.1",
         "vitest": "^4.1.0"
     },
     "license": "UNLICENSED"
