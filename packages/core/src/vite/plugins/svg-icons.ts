@@ -52,7 +52,7 @@ export function svgIconsWrapperPlugin(options: StaticSiteConfig): Promise<Plugin
 
             return svgSpritemap({
                 pattern,
-                prefix: "sprite",
+                symbolId: "sprite-[name]",
                 filename: "__spritemap.svg",
                 svgo: {
                     plugins: [

@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+// Test the archives in a separate project so workspace links cannot mask missing files.
+const dir = await mkdtemp(join(tmpdir(), '3c3e-consumer-'));
+const npm = (args, cwd = process.cwd()) =>
+  execFileSync(process.execPath, [process.env.npm_execpath, ...args], { cwd, encoding: 'utf8' });
+const read = (file) => readFile(join(dir, file), 'utf8');
+
+try {
+  const packages = ['core', 'image', 'podcast'];
+  const archives = JSON.parse(npm([
+    'pack', '--json', '--ignore-scripts', '--pack-destination', dir,
+    ...packages.map((name) => '--workspace=packages/' + name),
+  ]));
+  assert.equal(archives.length, packages.length);
+  for (const archive of archives) {
+    const files = archive.files.map((file) => file.path);
+    for (const expected of ['package.json', 'README.md', 'LICENSE', 'dist/index.js', 'dist/index.d.ts']) {
+      assert.ok(files.includes(expected), archive.name + ' is missing ' + expected);
+    }
+    assert.ok(files.every((file) => /^(dist\/.+\.js|dist\/.+\.d\.ts|package\.json|README\.md|AGENTS\.md|LICENSE)$/.test(file)));
+  }
+
+  await cp('apps/starter/src', join(dir, 'src'), { recursive: true });
+  await cp('apps/starter/vite.config.js', join(dir, 'vite.config.js'));
+  await mkdir(join(dir, 'src/icons'), { recursive: true });
+  await cp('apps/website/src/icons/check.svg', join(dir, 'src/icons/check.svg'));
+  await mkdir(join(dir, 'audio'));
+  await writeFile(join(dir, 'package.json'), JSON.stringify({
+    private: true, type: 'module',
+    scripts: { build: 'vite build', probe: '3c3e-podcast probe audio' },
+  }));
+  const { devDependencies } = JSON.parse(await readFile('package.json', 'utf8'));
+  npm([
+    'install', '--no-fund', '--no-audit', '--ignore-scripts', '--strict-peer-deps',
+    ...archives.map(({ filename }) => './' + filename),
+    'vite@' + devDependencies.vite, 'liquidjs@' + devDependencies.liquidjs,
+  ], dir);
+  execFileSync(process.execPath, ['--input-type=module', '-e', `
+    import { build } from '@20dimensions/3c3e';
+    import { liquidImagePlugin } from '@20dimensions/3c3e-image';
+    import { liquidPodcastPlugin } from '@20dimensions/3c3e-podcast';
+    if (typeof build !== 'function' || typeof liquidPodcastPlugin !== 'function'
+      || liquidImagePlugin().name !== 'liquid-image') throw new Error('Unexpected package exports');
+  `], { cwd: dir });
+  assert.equal(npm(['run', '--silent', 'probe'], dir).trim(), '[]', 'Podcast CLI did not run');
+  npm(['run', 'build'], dir);
+  assert.match(await read('dist/de/index.html'), /href="\/de\/ueber-uns\/"/);
+  assert.match(await read('dist/en/index.html'), /href="\/en\/about\/"/);
+  assert.match(await read('dist/__spritemap.svg'), /id="sprite-check"/);
+  console.log('Installed all three archives, verified the podcast CLI and built the bilingual starter.');
+} finally {
+  await rm(dir, { recursive: true, force: true });
+}

@@ -21,16 +21,19 @@ npm ci
 npm run build
 npm run lint
 npm test
+npm run test:packages
 npm run build:starter
 npm run build:website
 ```
 
 The [starter](apps/starter) demonstrates translated slugs and a language switcher. Run `npm run dev:starter` for the starter or `npm run dev:website` for the product site.
 
+`npm run test:packages` packs the three libraries locally and installs them in a temporary project. It checks the archive contents, the podcast command, SVG icons and both language versions of the starter. Run `npm run build` first.
+
 To run checks in Docker instead, use the provided Compose service.
 
 ```bash
-docker compose run --rm pkg sh -ec "npm ci && npm run build && npm run lint && npm test && npm run build:starter && npm run build:website"
+docker compose run --rm pkg sh -ec "npm ci && npm run build && npm run lint && npm test && npm run test:packages && npm run build:starter && npm run build:website"
 ```
 
 ## Website deployment

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 import { readdir, readFile, stat } from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { existsSync, realpathSync } from "node:fs";
 import { extname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { parseFile } from "music-metadata";
 import { inferAudioMimeType } from "./store.js";
 import { runNewEpisodeCli } from "./scaffold.js";
@@ -140,7 +141,9 @@ async function runValidate(feedArg: string): Promise<void> {
     console.log(`RSS feed valid (${result.itemCount} episode(s)): ${absFeed}`);
 }
 
-const isCliEntry = process.argv[1]?.endsWith("cli.js") || process.argv[1]?.endsWith("cli.ts");
+// npm runs the binary via a symlink named 3c3e-podcast on Unix.
+const isCliEntry = process.argv[1] && existsSync(process.argv[1])
+    && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isCliEntry) {
     const [, , command, target] = process.argv;
     if (command === "probe" && target) {

@@ -1,6 +1,6 @@
 # @20dimensions/3c3e-podcast
 
-Source preview. All rights reserved by Christopher Adels. See [terms](../../LICENSE). This workspace is not distributed on npm.
+Copyright © 2026 Christopher Adels. All rights reserved. See the [package terms](./LICENSE).
 
 Podcast plugin for `@20dimensions/3c3e` (`3c3e <>`), providing:
 - Spec-compliant **RSS 2.0 + Apple Podcasts + Podcasting 2.0** feed generation (`/feed.xml`)

@@ -15,6 +15,7 @@
         "build:website": "npm run build -w @20dimensions/3c3e-website",
         "dev:starter": "npm run dev -w @20dimensions/3c3e-starter",
         "build:starter": "npm run build -w @20dimensions/3c3e-starter",
+        "test:packages": "node scripts/test-packages.mjs",
         "test": "npm run test -w @20dimensions/3c3e && npm run test -w @20dimensions/3c3e-image && npm run test -w @20dimensions/3c3e-podcast",
         "lint": "eslint packages/*/src packages/*/tests apps/website/src/js",
         "format": "prettier --write \"packages/*/src/**/*.{ts,js}\" \"apps/website/src/js/**/*.js\""
@@ -30,8 +31,8 @@
         "prettier": "^3.8.1",
         "typescript": "^5.9.3",
         "typescript-eslint": "^8.56.1",
-        "vite": "^5.4.11",
-        "vite-plugin-svg-spritemap": "^1.0.13",
+        "vite": "^8.4.4",
+        "vite-plugin-svg-spritemap": "^2.0.1",
         "vitest": "^4.1.0"
     },
     "license": "UNLICENSED"

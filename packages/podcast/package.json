@@ -37,7 +37,7 @@
     },
     "dependencies": {
         "gray-matter": "^4.0.3",
-        "music-metadata": "^10.6.0"
+        "music-metadata": "^13.6.1"
     },
     "peerDependencies": {
         "liquidjs": ">=10.0.0",
@@ -47,7 +47,7 @@
         "@types/node": "^25.3.5",
         "liquidjs": "^10.24.0",
         "typescript": "^5.9.3",
-        "vite": "^5.4.11",
+        "vite": "^8.4.4",
         "vitest": "^4.1.0"
     }
 }

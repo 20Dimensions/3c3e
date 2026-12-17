@@ -1,6 +1,6 @@
 # @20dimensions/3c3e-image
 
-Source preview. All rights reserved by Christopher Adels. See [terms](../../LICENSE). This workspace is not distributed on npm.
+Copyright © 2026 Christopher Adels. All rights reserved. See the [package terms](./LICENSE).
 
 A high-performance image optimization plugin for any Vite + LiquidJS project.
 

@@ -45,7 +45,7 @@
         "liquidjs": "^10.24.0"
     },
     "optionalDependencies": {
-        "vite-plugin-svg-spritemap": "^1.0.13"
+        "vite-plugin-svg-spritemap": "^2.0.1"
     },
     "peerDependencies": {
         "vite": ">=5.0.0"
@@ -59,8 +59,8 @@
         "@types/js-yaml": "^4.0.9",
         "@types/node": "^25.3.5",
         "typescript": "^5.9.3",
-        "vite": "^5.4.11",
-        "vite-plugin-svg-spritemap": "^1.0.13",
+        "vite": "^8.4.4",
+        "vite-plugin-svg-spritemap": "^2.0.1",
         "vitest": "^4.1.0"
     }
 }

@@ -1,6 +1,6 @@
 # @20dimensions/3c3e
 
-Source preview. All rights reserved by Christopher Adels. See [terms](../../LICENSE). This workspace is not distributed on npm.
+Copyright © 2026 Christopher Adels. All rights reserved. See the [package terms](./LICENSE).
 
 Convention-based multi-language static site builder with Liquid templates and Vite integration.
 
@@ -9,7 +9,7 @@ Convention-based multi-language static site builder with Liquid templates and Vi
 - **Universal Page Identifiers** — assign stable `identifier: "about"` or numeric IDs (e.g. `identifier: 42`)
 - **Translated Slugs** — override route slugs per language via colocated `{lang}.json` or frontmatter
 - **Resilient Internal Linking** — link via `{{ 'identifier' | page_url }}` or `{% page_url %}` with automatic localized slug resolution
-- **Multi-language i18n** — auto-detects languages from `src/locales/*.json` and merges them with page-specific translations (`src/liquid/pages/.../en.json`)
+- **Multi-language i18n** — auto-detects languages from `src/liquid/locales/*.json` and merges them with page-specific translations (`src/liquid/pages/.../en.json`)
 - **Enterprise Guardrails** — fatal route collision prevention, slug hygiene checks, cross-platform case clash detection, and direct link usage warnings
 - **Dead Link & Anchor Hash Crawler** — post-render validation detects broken internal URLs and missing `#anchor` fragments
 - **HTML, SEO & A11y Guardrails** — post-render audit ensures complete head metadata (`canonical`, `x-default`, `title`), heading hierarchy (single `<h1>`), and valid JSON-LD structured data

@@ -24,6 +24,7 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: npm test
+      - run: npm run test:packages
       - run: npm run build:starter
       - run: npm run build:website
       - name: Verify localized pages and prepare static assets
