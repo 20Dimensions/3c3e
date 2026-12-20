@@ -39,10 +39,13 @@
   }
 }
 
-.compare-card,
-.about-card {
+.compare-card {
   padding-block: 1.4rem .5rem;
   border-top: 1px solid var(--border-strong);
+}
+
+.compare-card,
+.about-card {
   min-width: 0;
   overflow-wrap: anywhere;
 
