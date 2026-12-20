@@ -18,8 +18,9 @@ function escapeHtml(str: string): string {
         .replace(/>/g, "&gt;");
 }
 
-/** Calculate height based on width and aspectRatio string like "16:9" */
-function calculateHeight(width: number, aspectRatio: string): number | undefined {
+type Dimensions = { width: number; height: number };
+
+function parseAspectRatio(aspectRatio: string): Dimensions | undefined {
     const parts = aspectRatio.split(':');
     if (parts.length !== 2) {
         console.warn(`[vite-plugin-liquid-image] Invalid aspect ratio format: "${aspectRatio}". Expected W:H (e.g. 16:9).`);
@@ -29,7 +30,19 @@ function calculateHeight(width: number, aspectRatio: string): number | undefined
     const h = parseInt(parts[1], 10);
     if (isNaN(w) || isNaN(h)) return undefined;
     if (w <= 0 || h <= 0) return undefined;
-    return Math.round((width * h) / w);
+    return { width: w, height: h };
+}
+
+/** Limit both axes before emitting the filename and srcset width for a cover crop. */
+function presetDimensions(width: number, aspectRatio: string | undefined, native: Dimensions | undefined, allowUpscale: boolean) {
+    const ratio = aspectRatio ? parseAspectRatio(aspectRatio) : native;
+    if (!allowUpscale && native) {
+        width = Math.min(width, native.width);
+        if (ratio && width * ratio.height > native.height * ratio.width) {
+            return { width: Math.max(1, Math.round(native.height * ratio.width / ratio.height)), height: native.height };
+        }
+    }
+    return { width, height: ratio ? Math.round(width * ratio.height / ratio.width) : undefined };
 }
 
 /** Pick the best non-modern format for the fallback <img> tag. */
@@ -68,7 +81,7 @@ export function imageTag(config: ImagePluginConfig = {}, providedStore?: ImageSt
 
     // Per-plugin-instance cache so metadata is read from disk only once per file,
     // avoiding global multi-tenant leaks.
-    const dimensionCache = new Map<string, { width: number; height: number }>();
+    const dimensionCache = new Map<string, Dimensions>();
 
     if (finalConfig.widths.some(w => w <= 0) || finalConfig.multipliers.some(m => m <= 0)) {
         console.warn("[vite-plugin-liquid-image] Warning: Configured widths or multipliers contain zero or negative values.");
@@ -207,7 +220,7 @@ export function imageTag(config: ImagePluginConfig = {}, providedStore?: ImageSt
 
                 // Read native image dimensions once — needed for smart aspect-ratio fallback
                 // and for injecting width/height on the fallback <img>.
-                let nativeDims: { width: number; height: number } | undefined;
+                let nativeDims: Dimensions | undefined;
                 if (fs.existsSync(fullPath)) {
                     try {
                         let dims = dimensionCache.get(fullPath);
@@ -246,20 +259,19 @@ export function imageTag(config: ImagePluginConfig = {}, providedStore?: ImageSt
 
                     for (const breakpoint of breakpoints) {
                         const bpSizes = breakpoint.sizes || '100vw';
+                        const variants = new Map<number, number | undefined>();
+                        for (const m of finalConfig.multipliers) {
+                            const { width, height } = presetDimensions(
+                                breakpoint.width * m, breakpoint.aspectRatio, nativeDims, finalConfig.allowUpscale
+                            );
+                            variants.set(width, height);
+                        }
 
                         for (const format of finalConfig.formats) {
                             if (format === "original") continue;
 
-                            const srcset = finalConfig.multipliers
-                                .map((m) => {
-                                    const w = breakpoint.width * m;
-                                    let h: number | undefined;
-                                    if (breakpoint.aspectRatio) {
-                                        h = calculateHeight(w, breakpoint.aspectRatio);
-                                    } else if (nativeDims) {
-                                        // Smart fallback: maintain original image aspect ratio
-                                        h = Math.round(w * (nativeDims.height / nativeDims.width));
-                                    }
+                            const srcset = Array.from(variants)
+                                .map(([w, h]) => {
                                     const filename = h
                                         ? `${basename}-${w}w-${h}h.${format}`
                                         : `${basename}-${w}w.${format}`;
@@ -292,14 +304,9 @@ export function imageTag(config: ImagePluginConfig = {}, providedStore?: ImageSt
                         breakpoints[breakpoints.length - 1];
                     const fallbackFormat = pickFallbackFormat(finalConfig.formats);
 
-                    // Derive preset height from aspectRatio or original image ratio
-                    const presetW = defaultBreakpoint.width;
-                    let presetH: number | undefined;
-                    if (defaultBreakpoint.aspectRatio) {
-                        presetH = calculateHeight(presetW, defaultBreakpoint.aspectRatio);
-                    } else if (nativeDims) {
-                        presetH = Math.round(presetW * (nativeDims.height / nativeDims.width));
-                    }
+                    const { width: presetW, height: presetH } = presetDimensions(
+                        defaultBreakpoint.width, defaultBreakpoint.aspectRatio, nativeDims, finalConfig.allowUpscale
+                    );
 
                     // Manual tag overrides win over preset-derived values
                     const finalW = manualWidth ?? presetW;
@@ -333,7 +340,8 @@ export function imageTag(config: ImagePluginConfig = {}, providedStore?: ImageSt
                     const targetWidths = new Set<number>();
                     for (const w of baseWidths) {
                         for (const m of finalConfig.multipliers) {
-                            targetWidths.add(w * m);
+                            const width = w * m;
+                            targetWidths.add(!finalConfig.allowUpscale && nativeDims ? Math.min(width, nativeDims.width) : width);
                         }
                     }
                     const sortedWidths = Array.from(targetWidths).sort((a, b) => a - b);

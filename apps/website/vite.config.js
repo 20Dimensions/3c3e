@@ -39,9 +39,10 @@ export default defineConfig({
       },
       plugins: [
         liquidImagePlugin({
-          formats: ['avif', 'webp'],
+          formats: ['webp'],
           widths: [],
           multipliers: [1, 2],
+          allowUpscale: false,
           quality: 82,
           injectDimensions: true,
           warnUnoptimizedImages: true,

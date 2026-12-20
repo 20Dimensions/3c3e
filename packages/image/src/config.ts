@@ -18,8 +18,16 @@ export interface ImagePluginConfig {
     widths?: number[];
     /** Multipliers to apply to each width (base and retina). Default: [1, 2] */
     multipliers?: number[];
+    /** Allow generated variants to exceed the source dimensions. Default: true */
+    allowUpscale?: boolean;
     /** Output image quality. Default: 80 */
     quality?: number;
+    /** AVIF encoding effort, from 0 (fastest) to 9 (slowest). Default: 4 */
+    avifEffort?: number;
+    /** WebP encoding effort, from 0 (fastest) to 6 (slowest). Default: 4 */
+    webpEffort?: number;
+    /** Reuse unchanged production variants in Vite's cacheDir. Default: true */
+    buildCache?: boolean;
     /** Default loading behavior. Default: 'lazy' */
     defaultLoading?: 'lazy' | 'eager';
     /** Output directory relative to Vite dist, commonly 'images' */
@@ -50,7 +58,11 @@ export const defaultConfig: Required<Omit<ImagePluginConfig, 'presets' | 'ignore
     formats: ['avif', 'webp', 'original'],
     widths: [],
     multipliers: [1, 2],
+    allowUpscale: true,
     quality: 80,
+    avifEffort: 4,
+    webpEffort: 4,
+    buildCache: true,
     defaultLoading: 'lazy',
     outDir: 'assets/images',
     injectDimensions: true,

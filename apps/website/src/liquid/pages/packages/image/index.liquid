@@ -48,10 +48,13 @@ export default {
       defaultLanguage: 'en',
       plugins: [
         liquidImagePlugin({
-          formats: ['avif', 'webp', 'original'],
+          formats: ['avif', 'webp'],
           widths: [],
           multipliers: [1, 2],
+          allowUpscale: false,
           quality: 82,
+          avifEffort: 3,
+          webpEffort: 4,
           injectDimensions: true,
           warnUnoptimizedImages: true,
           baseDir: process.cwd(),

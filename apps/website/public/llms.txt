@@ -9,7 +9,7 @@ Install Core with `npm install -D @20dimensions/3c3e@beta vite`. Use the `beta` 
 ## Packages
 
 - `@20dimensions/3c3e` (`v0.2.0-beta.0`): File-based i18n routing, colocated `{lang}.json` localized slugs, `page_url` internal linking, SVG spritemaps (`{% icon %}`), Git-based `sitemap.xml`, Cloudflare `_worker.js` redirects, and build checks.
-- `@20dimensions/3c3e-image` (`v0.2.0-beta.0`): Sharp-powered `{% optimized_image %}` Liquid tag for responsive AVIF/WebP `<picture>` elements, art-direction presets, intrinsic CLS dimensions, and `unoptimized-image` build warnings.
+- `@20dimensions/3c3e-image` (`v0.2.0-beta.1`) generates responsive AVIF/WebP `<picture>` elements using Sharp and the `{% optimized_image %}` Liquid tag. It supports art-direction presets, intrinsic dimensions, build caching, encoder settings and `unoptimized-image` warnings.
 - `@20dimensions/3c3e-podcast` (`v0.1.0-beta.0`): Spec-compliant RSS 2.0 + Apple Podcasts + Podcasting 2.0 `/feed.xml` generator, HTTP 206 local dev audio streaming, Schema.org JSON-LD filters, schema guardrails, and `3c3e-podcast new | probe | validate` CLI.
 
 ## Documentation & Pages (English)

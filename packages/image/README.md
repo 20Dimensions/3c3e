@@ -106,7 +106,31 @@ export default defineConfig({
 | **`widths: [400, 800]`** | Those exact widths |
 | **`widths: []` (default)** | Original image's native width (auto-detected via `sharp`) |
 
-In all cases, `multipliers` (default `[1, 2]`) are applied. A 1000px image with defaults generates `1000w` and `2000w` variants. Upscaling is supported.
+In all cases, `multipliers` (default `[1, 2]`) are applied. A 1000px image with defaults generates `1000w` and `2000w` variants.
+
+Set `allowUpscale: false` to cap variants at the source dimensions. For a 1024px image with base widths of 560px and 880px, the two 2× requests share one 1024px file per format. A preset crop also respects the available source height. The tag uses the resulting widths in `srcset` and removes duplicates.
+
+## Encoding speed and parallel builds
+
+Use `formats: ['webp']` for WebP-only sites. For sites using both formats, set `avifEffort` (0–9) and `webpEffort` (0–6) independently. Both default to 4. Lower values can reduce encoding time and increase file size. Compare the results on your own images at the same `quality`.
+
+```js
+liquidImagePlugin({
+  formats: ['avif', 'webp'],
+  quality: 82,
+  avifEffort: 3,
+  webpEffort: 4,
+  allowUpscale: false,
+})
+```
+
+The plugin schedules up to eight image jobs at a time. On a machine with spare cores, compare WebP builds with an empty cache using the default Node.js thread pool and `UV_THREADPOOL_SIZE=8 npm run build` (POSIX shell). Set the variable before starting Node.js. The pool is shared across the process and larger pools can increase memory use. See [Sharp performance](https://sharp.pixelplumbing.com/performance/).
+
+## Production build cache
+
+By default, the plugin stores optimized images in `3c3e-image/` under Vite’s `cacheDir` (usually `node_modules/.vite/`). Clearing `dist/` is safe. Each build copies matching variants into the output and runs Sharp only for new variants. The cache key includes the source contents, dimensions, crop position, format, quality, encoder effort for that format and Sharp library versions.
+
+To reuse the cache in CI, restore that directory after installing dependencies. Delete the directory to reclaim space or set `buildCache: false` to skip cache reads and writes. The dev server keeps its own in-memory cache.
 
 ## Art Direction & Presets
 
@@ -178,9 +202,9 @@ export default defineConfig({
 
 ## How It Works
 1. When Liquid parses `{% optimized_image %}`, it constructs a `<picture>` element with `srcset` URLs pointing to `avif` and `webp` variants.
-2. Each request is cached in a module-level store.
+2. The plugin collects one request per output path.
 3. During local Vite `dev`, a middleware intercepts these asset URLs and processes images on-the-fly with `sharp`.
-4. During Vite `build`, the `writeBundle` hook processes the full queue and writes optimized binaries into Vite's output folder.
+4. During Vite `build`, the `writeBundle` hook restores cached variants and encodes the remaining images into Vite's output folder.
 
 ## Contributing
 Contributions are always welcome! Feel free to open an issue or submit a Pull Request.

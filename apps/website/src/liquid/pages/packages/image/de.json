@@ -15,7 +15,7 @@
     },
     "config": {
       "title": "Plugin-Konfiguration",
-      "body": "Lege Ausgabeformate, Qualität, Retina-Multiplikatoren und automatische Maße in `vite.config.js` fest."
+      "body": "Mit `formats: ['webp']` erzeugst du nur WebP. `allowUpscale: false` begrenzt die Varianten auf die Originalgröße. Über `avifEffort` und `webpEffort` stellst du den Rechenaufwand pro Format ein. Beide stehen standardmäßig auf 4. Der Build verwendet unveränderte Varianten aus dem Vite-Cache wieder. Mit `buildCache: false` schaltest du den Bild-Cache ab."
     },
     "tag": {
       "title": "Tag-Verwendung & Liquid-Ausdrücke",

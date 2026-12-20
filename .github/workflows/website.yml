@@ -26,6 +26,13 @@ jobs:
       - run: npm test
       - run: npm run test:packages
       - run: npm run build:starter
+      - name: Cache optimized website images
+        uses: actions/cache@v4
+        with:
+          path: apps/website/node_modules/.vite/3c3e-image
+          key: images-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('apps/website/src/images/**', 'apps/website/vite.config.js', 'packages/image/src/**', 'package-lock.json') }}
+          restore-keys: |
+            images-${{ runner.os }}-${{ runner.arch }}-
       - run: npm run build:website
       - name: Verify localized pages and prepare static assets
         run: echo "SITE_DIR=$(node scripts/prepare-site.mjs)" >> "$GITHUB_ENV"
