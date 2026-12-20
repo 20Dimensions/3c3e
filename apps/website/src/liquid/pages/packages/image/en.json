@@ -15,7 +15,7 @@
     },
     "config": {
       "title": "Plugin Configuration",
-      "body": "Configure output formats, quality, multipliers, and intrinsic dimension injection in `vite.config.js`."
+      "body": "Use `formats: ['webp']` for WebP alone. Set `allowUpscale: false` to limit variants to the source dimensions. Adjust encoding speed per format with `avifEffort` and `webpEffort`. Both default to 4. Builds reuse unchanged variants from Vite’s cache unless you set `buildCache: false`."
     },
     "tag": {
       "title": "Tag Usage & Liquid Expressions",

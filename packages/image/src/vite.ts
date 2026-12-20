@@ -1,6 +1,7 @@
 import { Plugin, ResolvedConfig } from 'vite';
 import { defaultConfig, ImagePluginConfig } from './config.js';
 import { ImageStore, ImageRequest } from './store.js';
+import { createBuildCache } from './build-cache.js';
 import sharp from 'sharp';
 import fs from 'node:fs/promises';
 import fsSync from 'node:fs';
@@ -13,16 +14,23 @@ import path from 'node:path';
  */
 const BUILD_CONCURRENCY = 8;
 
+function encoderOptions(format: ImageRequest['format'], config: typeof defaultConfig) {
+    const { quality, avifEffort, webpEffort } = config;
+    if (format === 'avif') return { quality, effort: avifEffort };
+    if (format === 'webp') return { quality, effort: webpEffort };
+    return { quality };
+}
+
 /** Build a configured Sharp pipeline for a given image request. */
-function buildSharpPipeline(srcPath: string, req: ImageRequest, quality: number) {
-    return sharp(srcPath)
+function buildSharpPipeline(input: string | Buffer, req: ImageRequest, options: ReturnType<typeof encoderOptions>) {
+    return sharp(input)
         .resize({
             width: req.width,
             height: req.height,
             position: req.position,
             fit: req.height ? "cover" : "inside",
         })
-        .toFormat(req.format === 'jpg' ? 'jpeg' : (req.format as 'webp' | 'avif' | 'png'), { quality });
+        .toFormat(req.format === 'jpg' ? 'jpeg' : req.format, options);
 }
 
 export function staticImagePlugin(userConfig: ImagePluginConfig = {}, providedStore?: ImageStore): Plugin {
@@ -91,7 +99,8 @@ export function staticImagePlugin(userConfig: ImagePluginConfig = {}, providedSt
                         return;
                     }
 
-                    const buffer = await buildSharpPipeline(srcPath, imageReq, config.quality).toBuffer();
+                    const options = encoderOptions(imageReq.format, config);
+                    const buffer = await buildSharpPipeline(srcPath, imageReq, options).toBuffer();
 
                     devCache.set(imageReq.outputPath, { buffer, mtimeMs: currentMtime });
 
@@ -117,6 +126,10 @@ export function staticImagePlugin(userConfig: ImagePluginConfig = {}, providedSt
             console.log(`\n🖼️  Optimizing ${requests.length} image variants...`);
 
             const dirPromises = new Map<string, Promise<string | undefined>>();
+            const writeCached = config.buildCache
+                ? await createBuildCache(viteConfig.cacheDir, BUILD_CONCURRENCY)
+                : undefined;
+            let cacheHits = 0;
 
             const processImage = async (req: (typeof requests)[number]) => {
                 const srcPath = path.resolve(viteConfig.root, req.src);
@@ -135,15 +148,20 @@ export function staticImagePlugin(userConfig: ImagePluginConfig = {}, providedSt
                 }
                 await dirPromises.get(dir);
 
-                await buildSharpPipeline(srcPath, req, config.quality).toFile(destPath);
+                const options = encoderOptions(req.format, config);
+                const encode = (input: string | Buffer) => buildSharpPipeline(input, req, options).toFile(destPath);
+                if (writeCached) {
+                    if (await writeCached(srcPath, req, destPath, options, encode)) cacheHits++;
+                } else {
+                    await encode(srcPath);
+                }
             };
 
-            // Performance: process using a worker pool to maximize CPU utilization
-            const queue = [...requests];
-            const workers = Array(BUILD_CONCURRENCY).fill(null).map(async () => {
-                while (queue.length > 0) {
-                    const req = queue.shift()!;
-                    await processImage(req);
+            // Share a cursor so large builds don't copy or shift the queue on each job.
+            let nextIndex = 0;
+            const workers = Array.from({ length: Math.min(BUILD_CONCURRENCY, requests.length) }, async () => {
+                while (nextIndex < requests.length) {
+                    await processImage(requests[nextIndex++]);
                 }
             });
             await Promise.all(workers);
@@ -151,7 +169,7 @@ export function staticImagePlugin(userConfig: ImagePluginConfig = {}, providedSt
             // Clear the store so watch-mode rebuilds start fresh
             store.clear();
 
-            console.log(`✅ Image optimization complete!\n`);
+            console.log(`✅ Image optimization complete!${writeCached ? ` (${cacheHits} cached)` : ''}\n`);
         },
     };
 }

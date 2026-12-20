@@ -12,6 +12,12 @@ Core, Image and Podcast use the npm tag `beta` and the [3c3e Public Beta License
 - Generate a multilingual sitemap, language redirects and a 404 page.
 - Build SVG sprites directly from local icons without a separate Vite plugin or npm overrides.
 
+### Image 0.2.0-beta.1
+
+- Reuse unchanged variants across production builds in Vite’s cache directory. Set `buildCache: false` to opt out.
+- Set `allowUpscale: false` to cap responsive variants at source dimensions and avoid duplicate widths.
+- Tune AVIF and WebP encoding speed independently with `avifEffort` and `webpEffort`. Both default to 4.
+
 ### Image 0.2.0-beta.0
 
 - Render responsive AVIF and WebP images with Sharp.
