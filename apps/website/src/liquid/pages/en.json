@@ -1,12 +1,12 @@
 {
   "meta": {
-    "title": "3c3e – Multilingual static sites with Liquid and Vite",
-    "description": "Build multilingual sites with Liquid and Vite. Try the 3c3e Public Beta with localised URLs, responsive images and podcast feeds for free on personal projects."
+    "title": "3c3e – Static Site Generator for AI coding agents",
+    "description": "Build complex multilingual sites with AI, Liquid and Vite. 3c3e gives your coding agent project rules and checks links, anchors and metadata on every build."
   },
   "hero": {
-    "title": "One template.",
-    "title_end": "Many languages.",
-    "subtitle": "Write the copy for each language. 3c3e uses Liquid and Vite to build static pages, link translations and catch broken links before you publish.",
+    "title": "Build complex sites",
+    "title_end": "with AI.",
+    "subtitle": "3c3e gives your AI coding agent clear rules for templates and translations. Every build checks links, anchors and metadata across all languages.",
     "start": "Get started"
   },
   "ecosystem": {
@@ -24,9 +24,13 @@
       "desc": "Add an audio file and show notes. Podcast reads the duration and adds the episode to your RSS feed."
     }
   },
+  "security": {
+    "heading": "A smaller attack surface",
+    "body": "3c3e generates HTML at build time. If you publish just the static files, you can serve them without running a CMS. That leaves no CMS login to target or outdated CMS plugins to exploit."
+  },
   "guardrails": {
-    "heading": "What the build checks",
-    "lead": "Your AI assistant moved a section. Does the menu still point to it? 3c3e checks the finished HTML. Explore the checks in Core, Image and Podcast.",
+    "heading": "What does 3c3e check at build time?",
+    "lead": "Your agent renames a section, but the shared menu still links to the old anchor. The build tells you which pages have a broken link.",
     "filter_label": "Filter checks",
     "filters": {
       "all": "All (12)",
@@ -139,15 +143,15 @@
     "image_alt": "Desktop view of my-relaunch.com built with 3c3e"
   },
   "ai": {
-    "heading": "Vibe coding in two languages",
-    "desc": "“Add an English version of the About page and link to it from the menu.” The `AGENTS.md` file shows your coding agent where to put the copy and how to link to the page with `page_url`.",
-    "guide_cta": "Build with an AI assistant",
+    "heading": "Project rules for your AI agent",
+    "desc": "Core includes an `AGENTS.md` file for Liquid and Vite. Add the rules that fit your project so your agent knows how to use `page_url` to link to the right language.",
+    "guide_cta": "Read the guide and copy the template",
     "faq_cta": "Frequently asked questions",
     "compare_cta": "Compare 3c3e"
   },
   "example": {
-    "heading": "Two URLs, one template",
-    "body": "The About page has one name in the code, “about”. Its German and English copy lives in de.json and en.json beside the template. Try both links.",
+    "heading": "One prompt, two languages",
+    "body": "“Create an About page in German and English.” Your agent writes one Liquid template and two language files. 3c3e builds both pages. Try the links below.",
     "link": "Learn how page links work"
   }
 }

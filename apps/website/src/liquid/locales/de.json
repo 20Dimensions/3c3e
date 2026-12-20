@@ -88,7 +88,7 @@
   "footer": {
     "nav_aria": "Footer-Navigation",
     "legal_aria": "Rechtliches",
-    "tagline": "Mehrsprachige statische Websites mit Liquid und Vite.",
+    "tagline": "Static Site Generator für die Arbeit mit KI-Agenten.",
     "packages_heading": "Pakete",
     "resources_heading": "Ressourcen",
     "project_heading": "Projekt",

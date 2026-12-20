@@ -33,7 +33,7 @@ priority: 1.0
 <section class="hero-section">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="hero-kicker"><span class="status-light"></span>Public Beta</p>
+      <p class="hero-kicker"><span class="status-light"></span>Static Site Generator <span class="slash" aria-hidden="true">/</span> Public Beta</p>
       <h1>{{ i18n.hero.title | escape }} <span>{{ i18n.hero.title_end | escape }}</span></h1>
       <p class="hero-subtitle">{{ i18n.hero.subtitle | escape }}</p>
       <div class="hero-actions">
@@ -89,6 +89,15 @@ priority: 1.0
       </a>
     </div>
     {% render 'code-preview', i18n: i18n %}
+  </div>
+  <div class="container">
+    <div class="security-note">
+      <h3>
+        {% icon 'shield-check', width: '24', height: '24' %}
+        {{ i18n.security.heading | escape }}
+      </h3>
+      <p>{{ i18n.security.body | escape }}</p>
+    </div>
   </div>
 </section>
 

@@ -22,7 +22,7 @@
     "c3e_points": [
       "Copy and templates live together in Git.",
       "The build checks links and anchors in each language.",
-      "You upload the generated files to a web server and maintain the build tools in your project."
+      "You publish static files without running a CMS or database on your web server. This reduces the attack surface. You keep your build tools up to date in the project."
     ],
     "case_label": "Real migration",
     "case_body": "When the Bodybuildertauben podcast moved from Contao to 3c3e, the team changed how they publish. A single set of episode details now feeds both the website and the RSS feed.",

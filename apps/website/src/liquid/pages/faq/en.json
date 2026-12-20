@@ -2,7 +2,7 @@
   "slug": "faq",
   "meta": {
     "title": "FAQ — 3c3e",
-    "description": "Answers on forms, vibecoding vs. conventions, Vite + Liquid architecture, SPA coexistence, licensing, and hosting for @20dimensions/3c3e."
+    "description": "How do you protect a static site? Get answers about security, hosting, forms, AI and the 3c3e license."
   },
   "faq": {
     "heading": "Frequently asked questions",
@@ -33,6 +33,10 @@
         "q": "Which projects are free during the beta?",
         "a": "You can run a personal blog, showcase your work and test 3c3e internally. Ask Christopher Adels first for client work, production use by organisations or commercial use beyond a personal portfolio.",
         "license": true
+      },
+      {
+        "q": "Can a static site be hacked?",
+        "a": "Yes. Someone who takes over your hosting account can replace static files. Enable two-factor authentication for your hosting and source code accounts. Review third-party scripts and secure form services and APIs separately."
       },
       {
         "q": "Where can I host my site?",

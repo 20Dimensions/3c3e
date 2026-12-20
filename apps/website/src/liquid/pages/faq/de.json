@@ -2,7 +2,7 @@
   "slug": "faq",
   "meta": {
     "title": "FAQ — 3c3e",
-    "description": "Antworten zu Formularen, Vibecoding vs. Konventionen, Liquid + Vite, SPA-Kombination, Kosten und Hosting für @20dimensions/3c3e."
+    "description": "Wie schützt du eine statische Website? Antworten zu Sicherheit, Hosting, Formularen, KI und der Lizenz von 3c3e."
   },
   "faq": {
     "heading": "Häufige Fragen",
@@ -33,6 +33,10 @@
         "q": "Für welche Projekte ist die Beta kostenlos?",
         "a": "Du kannst privat bloggen, dein Portfolio zeigen und 3c3e intern testen. Für Kundenprojekte, den produktiven Einsatz in Organisationen oder kommerzielle Nutzung über das persönliche Portfolio hinaus brauchst du vorab die Zustimmung von Christopher Adels.",
         "license": true
+      },
+      {
+        "q": "Kann eine statische Website gehackt werden?",
+        "a": "Ja. Wer dein Hosting-Konto übernimmt, kann auch statische Dateien austauschen. Schütze die Zugänge zu deinem Hosting und deinem Code-Repository mit Zwei-Faktor-Authentifizierung. Prüfe außerdem, welche externen Skripte du einbindest, und sichere Formulardienste und APIs separat ab."
       },
       {
         "q": "Wo kann ich die Website hosten?",

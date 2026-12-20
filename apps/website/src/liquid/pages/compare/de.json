@@ -22,7 +22,7 @@
     "c3e_points": [
       "Texte und Templates liegen gemeinsam in Git.",
       "Beim Build prüft ihr Links und Sprungziele in jeder Sprachversion.",
-      "Ihr ladet die fertigen Dateien auf einen Webserver hoch. Updates der Build-Werkzeuge plant ihr im Projekt ein."
+      "Euer Webserver liefert fertige Dateien ohne CMS und Datenbank aus. Das reduziert die Angriffsfläche. Die Build-Werkzeuge haltet ihr im Projekt aktuell."
     ],
     "case_label": "Praxisbeispiel",
     "case_body": "Beim Podcast Bodybuildertauben hat der Wechsel von Contao zu 3c3e auch die Arbeit an einer neuen Folge verändert. Aus den Episodendaten entstehen jetzt die Website und der RSS-Feed.",

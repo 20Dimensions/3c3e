@@ -1,12 +1,12 @@
 {
   "meta": {
-    "title": "3c3e – Mehrsprachige Websites mit Liquid und Vite",
-    "description": "Baue mehrsprachige Websites mit Liquid und Vite. Probiere die 3c3e Public Beta mit lokalisierten URLs, Bildoptimierung und Podcast-Feeds privat kostenlos aus."
+    "title": "3c3e – Static Site Generator für die Arbeit mit KI-Agenten",
+    "description": "Baue komplexe, mehrsprachige Websites mit KI, Liquid und Vite. 3c3e liefert Regeln für deinen KI-Agenten und prüft beim Build Links, Sprungziele und Metadaten."
   },
   "hero": {
-    "title": "Ein Template.",
-    "title_end": "Viele Sprachen.",
-    "subtitle": "Du pflegst die Texte für jede Sprache. 3c3e baut daraus mit Liquid und Vite statische Seiten, verknüpft die Sprachversionen und meldet defekte Links vor dem Livegang.",
+    "title": "Komplexe Websites",
+    "title_end": "mit KI bauen.",
+    "subtitle": "3c3e gibt deinem KI-Agenten klare Regeln für Templates und Übersetzungen. Bei jedem Build prüft es Links, Sprungziele und Metadaten in allen Sprachversionen.",
     "start": "Loslegen"
   },
   "ecosystem": {
@@ -24,9 +24,13 @@
       "desc": "Lege Audiodatei und Shownotes ab. Podcast liest die Laufzeit aus und trägt die Folge in deinen RSS-Feed ein."
     }
   },
+  "security": {
+    "heading": "Weniger Angriffsfläche",
+    "body": "3c3e erzeugt das HTML schon beim Build. Wenn du nur die fertigen Dateien veröffentlichst, brauchst du auf dem Webserver kein CMS. Damit entfallen Angriffswege über den CMS-Login oder veraltete CMS-Plugins."
+  },
   "guardrails": {
-    "heading": "Was der Build prüft",
-    "lead": "Deine KI hat einen Abschnitt verschoben. Führt der Link im Menü noch dorthin? 3c3e prüft das fertige HTML. Hier findest du die Prüfungen von Core, Image und Podcast.",
+    "heading": "Was prüft 3c3e beim Build?",
+    "lead": "Dein Agent benennt einen Abschnitt um. Im gemeinsamen Menü steht noch der alte Link. 3c3e zeigt dir beim Build, auf welchen Seiten das Sprungziel fehlt.",
     "filter_label": "Prüfungen filtern",
     "filters": {
       "all": "Alle (12)",
@@ -139,15 +143,15 @@
     "image_alt": "Desktop-Ansicht von my-relaunch.com auf Basis von 3c3e"
   },
   "ai": {
-    "heading": "Vibecoding in zwei Sprachen",
-    "desc": "„Ergänze die englische Version der Über-uns-Seite und verlinke sie im Menü.“ In `AGENTS.md` steht, wo dein Coding-Agent den Text ablegt und wie er mit `page_url` auf die Seite verweist.",
-    "guide_cta": "Mit KI an der Website arbeiten",
+    "heading": "Vibecoding mit Projektregeln",
+    "desc": "Core enthält eine `AGENTS.md` für die Arbeit mit Liquid und Vite. Übernimm die passenden Regeln in dein Projekt. So weiß dein Agent zum Beispiel, wie er mit `page_url` auf die richtige Sprachversion verlinkt.",
+    "guide_cta": "Zum KI-Leitfaden mit Vorlage",
     "faq_cta": "Häufige Fragen",
     "compare_cta": "3c3e im Vergleich"
   },
   "example": {
-    "heading": "Zwei URLs, eine Vorlage",
-    "body": "Die Über-uns-Seite heißt im Code „about“. Die Texte liegen in de.json und en.json neben dem Template. Probier beide Links aus.",
+    "heading": "Ein Auftrag, zwei Sprachen",
+    "body": "„Leg die Über-uns-Seite auf Deutsch und Englisch an.“ Dein Agent erstellt ein Liquid-Template und zwei Sprachdateien. 3c3e baut daraus beide Seiten. Probier die Links aus.",
     "link": "So verlinkst du Seiten"
   }
 }

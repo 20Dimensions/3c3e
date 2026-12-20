@@ -88,7 +88,7 @@
   "footer": {
     "nav_aria": "Footer navigation",
     "legal_aria": "Legal",
-    "tagline": "Multilingual static sites with Liquid and Vite.",
+    "tagline": "A static site generator for working with AI coding agents.",
     "packages_heading": "Packages",
     "resources_heading": "Resources",
     "project_heading": "Project",
