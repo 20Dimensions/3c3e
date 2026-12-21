@@ -20,6 +20,13 @@ export function serveHtmlPlugin(ctx: BuildContext): Plugin {
 
                 const url = req.url?.split("?")[0] || "/";
 
+                if (url === "/llms.txt" && ctx.cachedLlms !== undefined) {
+                    res.setHeader("Content-Type", "text/plain; charset=utf-8");
+                    res.setHeader("Cache-Control", "no-cache");
+                    res.end(ctx.cachedLlms);
+                    return;
+                }
+
                 // Allow Vite/other plugins to handle internal routes like /__spritemap, /@vite/client, and app/api routes
                 if (url.startsWith("/__") || url.startsWith("/@") || url.startsWith("/hub") || url.startsWith("/u/") || url.startsWith("/api")) return next();
 

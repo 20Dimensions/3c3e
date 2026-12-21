@@ -6,4 +6,5 @@ import type { ResolvedConfig } from "../types.js";
 export interface BuildContext {
     resolvedConfig?: ResolvedConfig;
     cachedSitemap?: string;
+    cachedLlms?: string;
 }

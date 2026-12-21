@@ -202,7 +202,9 @@ Every page template and layout receives these variables:
 | `aliases` | `(string \| number)[]` | `[]` | Additional lookup keys for `page_url` resolution |
 | `layout` | `string` | `'default'` | Layout template to use |
 | `priority` | `number` | `0.5` | Sitemap priority (0.0–1.0) |
-| `noindex` | `boolean` | `false` | Exclude from sitemap |
+| `noindex` | `boolean` | `false` | Exclude from the sitemap and llms.txt |
+| `sitemap` | `boolean` | `true` | Set to `false` to omit the page from both the sitemap and llms.txt |
+| `llms` | `boolean` | `true` | Set to `false` to omit the page from llms.txt in every language |
 | `title` | `string` | — | Translation key or string override for `<title>` |
 | `description` | `string` | — | Translation key or string override for meta description |
 
@@ -289,6 +291,7 @@ See [AGENTS.md](./AGENTS.md) for full instructions, architectural rules, and com
 |---|---|---|---|
 | `domain` | `string` | **required** | Production domain |
 | `defaultLanguage` | `string` | **required** | Default language for root redirect |
+| `llms` | `false \| LlmsConfig` | `false` | Generate a [multilingual llms.txt](#multilingual-llmstxt) from a Liquid template |
 | `pagesDir` | `string` | `'src/liquid/pages'` | Pages directory |
 | `componentsDir` | `string` | `'src/liquid/components'` | Partials directory |
 | `layoutsDir` | `string` | `'src/liquid/layouts'` | Layouts directory |
@@ -302,6 +305,49 @@ See [AGENTS.md](./AGENTS.md) for full instructions, architectural rules, and com
 | `checkJsonLd` | `boolean` | `true` | Validate syntax of all JSON-LD structured data blocks |
 | `generator` | `boolean \| string` | `true` | Inject `<meta name="generator" content="3c3e">` into `<head>` (set `false` to disable, or pass a custom string) |
 | `globals` | `object` | — | Global variables for templates |
+
+## Multilingual llms.txt
+
+Use the [llms.txt format](https://llmstxt.org/#format) to introduce your site and link to selected HTML pages. The builder writes one UTF-8 file at `/llms.txt`. A static `public/llms.txt` works as before when this option is omitted or set to `false`.
+
+```ts
+liquidSitePlugin({
+  domain: 'https://example.com',
+  defaultLanguage: 'de',
+  llms: {
+    template: 'src/liquid/llms.txt.liquid',
+    include: ['services', 'projects', 'about']
+  }
+})
+```
+
+Keep the template outside `pagesDir`. Write the heading and introduction yourself and place `{{ llms.sections }}` where the link directory should appear. The builder renders the template once without an HTML layout.
+
+```liquid
+# Example Studio
+
+> A design and development studio based in Cologne.
+
+{{ llms.sections }}
+```
+
+- Use page identifiers in `include`, preserving their string or numeric type. Each language lists the pages in that order. An unknown identifier, including a lookup alias, fails the build with its configuration path.
+- Omit `include` for all eligible pages in sorted source path order. An empty array gives you just the authored text.
+- The default language comes first. Each canonical URL appears once. Redirects, 404s and pages marked `noindex: true`, `sitemap: false` or `llms: false` are skipped even when explicitly selected.
+
+For shorter link text, add either field to a page locale file such as `src/liquid/pages/services/de.json`.
+
+```json
+{
+  "slug": "leistungen",
+  "meta": { "title": "Unsere Leistungen – Example Studio" },
+  "llms": { "title": "Leistungen", "description": "Web-Apps und Onlineshops." }
+}
+```
+
+Each field falls back independently to the merged `meta.title` or `meta.description`, then to the top-level `title` or `description`. A missing title uses the page identifier. Missing descriptions are omitted. Vite serves the same file in development and watches the template and translations.
+
+To migrate a static file, move its introductory text into the template, replace the link lists with `{{ llms.sections }}` and remove the public copy. The build fails if both would own `/llms.txt`.
 
 ## Globals
 

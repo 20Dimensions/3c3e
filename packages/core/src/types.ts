@@ -4,6 +4,13 @@ import type { Liquid } from "liquidjs";
 /** Type for LiquidJS plugins */
 type LiquidPlugin = Parameters<Liquid["plugin"]>[0];
 
+export interface LlmsConfig {
+    /** Project-relative path to the standalone Liquid template outside pagesDir. */
+    template: string;
+    /** Stable page identifiers in display order. Defaults to all eligible pages. */
+    include?: readonly (string | number)[];
+}
+
 /**
  * Configuration for the static site builder.
  * Loaded from `build.config.js` or `build.config.ts` in the consumer project root.
@@ -14,6 +21,9 @@ export interface StaticSiteConfig {
 
     /** The default language code, used for root redirect. e.g. 'en' */
     defaultLanguage: string;
+
+    /** Generate a curated multilingual /llms.txt. Disabled by default. */
+    llms?: false | LlmsConfig;
 
     /** Directory containing .liquid page templates. Default: 'src/liquid/pages' */
     pagesDir?: string;
@@ -94,9 +104,10 @@ export interface StaticSiteConfig {
 }
 
 /** Resolved config with all defaults applied */
-export interface ResolvedConfig extends Required<Omit<StaticSiteConfig, "globals" | "liquidPlugins">> {
+export interface ResolvedConfig extends Required<Omit<StaticSiteConfig, "globals" | "liquidPlugins" | "llms">> {
     globals?: Record<string, unknown>;
     liquidPlugins?: LiquidPlugin[];
+    llms?: StaticSiteConfig["llms"];
     /** Absolute path to the project root */
     root: string;
     /** All detected language codes */
@@ -135,6 +146,9 @@ export interface Frontmatter {
 
     /** If false, page is excluded from sitemap. Default: true */
     sitemap?: boolean;
+
+    /** Set to false to omit this page from llms.txt in all languages. */
+    llms?: boolean;
 
     /** Optional translation key override for <title>. If not set, uses i18n.meta.title */
     title?: string;
@@ -190,6 +204,9 @@ export interface PageDescriptor {
 
     /** Absolute paths to page-specific translation files, keyed by language code */
     pageLocales: Record<string, string>;
+
+    /** Colocated JSON read during discovery, before merging with global translations. */
+    pageLocaleData?: I18nData;
 }
 
 /** Translation data for a single language */
