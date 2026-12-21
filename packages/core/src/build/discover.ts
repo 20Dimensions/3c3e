@@ -2,7 +2,7 @@ import { resolve, relative, join } from "path";
 import fg from "fast-glob";
 import { readFile, stat } from "fs/promises";
 import { parseFrontmatter } from "./frontmatter.js";
-import type { PageDescriptor, ResolvedConfig } from "../types.js";
+import type { I18nData, PageDescriptor, ResolvedConfig } from "../types.js";
 
 /**
  * Discover all .liquid page files in the pages directory.
@@ -35,7 +35,7 @@ export async function discoverPages(
 
                 // Discover page-specific translations (colocated {lang}.json files)
                 const pageLocales: Record<string, string> = {};
-                const pageLocaleSlugs: Record<string, string> = {};
+                const pageLocaleData: I18nData = {};
 
                 for (const lang of config.languages) {
                     const localePath = join(file, "..", `${lang}.json`);
@@ -43,15 +43,16 @@ export async function discoverPages(
                         const fileStat = await stat(localePath);
                         if (fileStat.isFile()) {
                             pageLocales[lang] = localePath;
-                            // Check if this locale file specifies a localized slug
+                            // Share one snapshot between slug discovery, HTML and llms.txt.
                             try {
                                 const localeRaw = await readFile(localePath, "utf-8");
                                 const parsed = JSON.parse(localeRaw);
-                                if (parsed && typeof parsed.slug === "string") {
-                                    pageLocaleSlugs[lang] = sanitizeSlug(parsed.slug);
+                                if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+                                    pageLocaleData[lang] = parsed;
                                 }
-                            } catch {
-                                // Ignore parse errors here; render/validate will handle or report
+                            } catch (error) {
+                                const reason = error instanceof SyntaxError ? "Invalid JSON in" : "Error reading";
+                                console.warn(`⚠️  ${reason} page locale: ${localePath}`);
                             }
                         }
                     } catch {
@@ -83,8 +84,9 @@ export async function discoverPages(
                     let localizedSlug = canonicalSlug;
 
                     // Priority 1: Colocated locale JSON slug (e.g. de.json: { "slug": "ueber-uns" })
-                    if (pageLocaleSlugs[lang] !== undefined) {
-                        localizedSlug = pageLocaleSlugs[lang];
+                    const localeSlug = pageLocaleData[lang]?.slug;
+                    if (typeof localeSlug === "string") {
+                        localizedSlug = sanitizeSlug(localeSlug);
                     }
                     // Priority 2: Frontmatter localized slug mapping (e.g. slug: { de: "ueber-uns" })
                     else if (
@@ -123,6 +125,7 @@ export async function discoverPages(
                     frontmatter,
                     content,
                     pageLocales,
+                    pageLocaleData,
                 };
             })
         );

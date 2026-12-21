@@ -6,7 +6,7 @@ import { join, resolve } from "path";
 /**
  * Plugin that runs after Vite has generated HTML chunks.
  * 1. Strips the intermediate outputDir prefix to prevent nested HTML outputs (e.g. dist/dist/en/index.html)
- * 2. Restores the cached sitemap.xml
+ * 2. Restores the cached sitemap.xml and optional llms.txt
  * 3. Generates root redirect files: index.html (JS-based), _worker.js (CF-based), _redirects (Generic)
  */
 export function postBuildPlugin(ctx: BuildContext): Plugin {
@@ -59,6 +59,12 @@ export function postBuildPlugin(ctx: BuildContext): Plugin {
                 });
             }
 
+            if (ctx.cachedLlms !== undefined) {
+                if (bundle["llms.txt"]) {
+                    throw new Error("Another plugin already emitted llms.txt. Disable one generator or set llms: false.");
+                }
+                this.emitFile({ type: "asset", fileName: "llms.txt", source: ctx.cachedLlms });
+            }
 
             /** Helper to emit a file only if it doesn't already exist in the bundle or on disk (e.g. from public/) */
             const emitIfMissing = (fileName: string, source: string | Uint8Array, warning?: string) => {

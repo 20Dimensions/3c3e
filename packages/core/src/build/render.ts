@@ -1,8 +1,8 @@
 import { resolve } from "path";
-import { readFile, writeFile, mkdir } from "fs/promises";
+import { writeFile, mkdir } from "fs/promises";
 import type { Liquid } from "liquidjs";
 import { getLiquidEngine } from "./engine.js";
-import { createPageRegistry } from "./registry.js";
+import { createPageRegistry, localizedPath } from "./registry.js";
 import type {
     ResolvedConfig,
     PageDescriptor,
@@ -73,6 +73,12 @@ export function mergeTranslations(target: TranslationData, source: TranslationDa
     return target;
 }
 
+/** HTML and generated directories use the same snapshot as localized slug discovery. */
+export function pageTranslations(page: PageDescriptor, lang: string, i18nData: I18nData): TranslationData {
+    const local = page.pageLocaleData?.[lang];
+    return local ? mergeTranslations(structuredClone(i18nData[lang]), local) : i18nData[lang];
+}
+
 /**
  * Render all pages for all languages and write the output HTML files.
  * Uses chunked concurrency to avoid exhausting file descriptors.
@@ -103,22 +109,7 @@ export async function renderPages(
         const chunk = tasks.slice(i, i + RENDER_CHUNK_SIZE);
         await Promise.all(
             chunk.map(async ({ lang, page }) => {
-                let translations = i18nData[lang];
-                if (page.pageLocales[lang]) {
-                    try {
-                        const pageLocalesRaw = await readFile(page.pageLocales[lang], "utf-8");
-                        const pageLocales = JSON.parse(pageLocalesRaw) as TranslationData;
-                        // Deep clone to avoid mutating the global translations for other pages
-                        translations = mergeTranslations(structuredClone(translations), pageLocales);
-                    } catch (err) {
-                        // Only ignore ENOENT (file not found); re-warn on parse errors
-                        if (err instanceof SyntaxError) {
-                            console.warn(`⚠️  Invalid JSON in page locale: ${page.pageLocales[lang]}`);
-                        } else if (err instanceof Error && "code" in err && (err as NodeJS.ErrnoException).code !== "ENOENT") {
-                            console.warn(`⚠️  Error reading page locale: ${page.pageLocales[lang]}: ${err.message}`);
-                        }
-                    }
-                }
+                const translations = pageTranslations(page, lang, i18nData);
                 const html = await renderSinglePage(
                     liquid,
                     config,
@@ -164,22 +155,18 @@ async function renderSinglePage(
     brokenPageRefs: Array<{ target: string | number; sourceFile?: string }>
 ): Promise<string> {
     const currentSlug = page.slugs?.[lang] ?? page.canonicalSlug ?? "";
-    const pagePath = currentSlug ? `/${lang}/${currentSlug}/` : `/${lang}/`;
-    const canonicalUrl = `${config.domain}${pagePath}`;
+    const canonicalUrl = config.domain + localizedPath(page, lang);
 
     const alternateUrls: Record<string, string> = {};
     const alternatePaths: Record<string, string> = {};
     for (const l of config.languages) {
-        const altSlug = page.slugs?.[l] ?? page.canonicalSlug ?? "";
-        const altPath = altSlug ? `/${l}/${altSlug}/` : `/${l}/`;
+        const altPath = localizedPath(page, l);
         alternateUrls[l] = `${config.domain}${altPath}`;
         alternatePaths[l] = altPath;
     }
 
     const isHomePage = (page.canonicalSlug ?? "") === "";
-    const defSlug = page.slugs?.[config.defaultLanguage] ?? page.canonicalSlug ?? "";
-    const defPath = defSlug ? `/${config.defaultLanguage}/${defSlug}/` : `/${config.defaultLanguage}/`;
-    const xDefaultUrl = isHomePage ? `${config.domain}/` : `${config.domain}${defPath}`;
+    const xDefaultUrl = isHomePage ? `${config.domain}/` : alternateUrls[config.defaultLanguage];
     alternateUrls["x-default"] = xDefaultUrl;
 
     const context: RenderContext & Record<string, unknown> = {

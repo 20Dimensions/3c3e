@@ -36,7 +36,7 @@ export function liquidSitePlugin(options: StaticSiteConfig): Plugin[] {
         ...extraVitePlugins,
         buildTriggerPlugin(opts, ctx),
         postBuildPlugin(ctx),
-        fileWatcherPlugin(opts),
+        fileWatcherPlugin(opts, ctx),
         serveHtmlPlugin(ctx),
         svgIconsPlugin(opts),
     ];

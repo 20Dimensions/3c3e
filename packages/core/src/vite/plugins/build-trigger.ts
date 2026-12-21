@@ -36,7 +36,7 @@ export function buildTriggerPlugin(options: StaticSiteConfig, ctx: BuildContext)
             // The build function handles mutex + lockfile internally.
             let result;
             try {
-                result = await build({ root, config: options });
+                result = await build({ root, config: options, publicDir: viteConfig.publicDir });
             } catch (err) {
                 const message = err instanceof Error ? err.message : String(err);
                 if (message.includes("Could not acquire build lock")) {
@@ -50,6 +50,7 @@ export function buildTriggerPlugin(options: StaticSiteConfig, ctx: BuildContext)
             }
 
             ctx.resolvedConfig = result.config;
+            ctx.cachedLlms = result.llms;
             const pages = result.allPages;
 
             // Cache sitemap.xml because Vite's emptyOutDir will delete it before rollup outputs it

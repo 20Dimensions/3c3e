@@ -1,5 +1,5 @@
 import { trimTrailingSlashes } from "../utils.js";
-import { resolve } from "path";
+import { resolve, sep } from "path";
 import type { StaticSiteConfig, ResolvedConfig, I18nData } from "../types.js";
 import { loadI18n } from "./i18n.js";
 
@@ -84,15 +84,35 @@ export async function loadConfig(
 
     validateDefaultLanguage(userConfig.defaultLanguage, languages, localesDir);
 
+    const pagesDir = userConfig.pagesDir ?? DEFAULTS.pagesDir;
+    const outputDir = userConfig.outputDir ?? DEFAULTS.outputDir;
+    const llms = userConfig.llms ?? false;
+    if (llms !== false) {
+        if (typeof llms.template !== "string" || !llms.template.trim()) {
+            throw new Error("llms.template must be a non-empty path to a Liquid template.");
+        }
+        const template = resolve(root, llms.template);
+        if (template.startsWith(resolve(root, pagesDir) + sep)) {
+            throw new Error("Move llms.template outside pagesDir so it is not discovered as an HTML page.");
+        }
+        if (template === resolve(root, outputDir, "llms.txt")) {
+            throw new Error("Move llms.template outside outputDir to avoid overwriting the template with /llms.txt.");
+        }
+        if (llms.include !== undefined && !Array.isArray(llms.include)) {
+            throw new Error("llms.include must be an array of page identifiers.");
+        }
+    }
+
     // Merge user config with defaults
     const config: ResolvedConfig = {
         domain: trimTrailingSlashes(userConfig.domain),
         defaultLanguage: userConfig.defaultLanguage,
-        pagesDir: userConfig.pagesDir ?? DEFAULTS.pagesDir,
+        pagesDir,
+        llms,
         componentsDir: userConfig.componentsDir ?? DEFAULTS.componentsDir,
         layoutsDir: userConfig.layoutsDir ?? DEFAULTS.layoutsDir,
         localesDir,
-        outputDir: userConfig.outputDir ?? DEFAULTS.outputDir,
+        outputDir,
         globals: userConfig.globals,
         liquidPlugins: userConfig.liquidPlugins,
         plugins: userConfig.plugins || [],

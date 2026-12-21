@@ -5,6 +5,7 @@ import { createPageRegistry } from "./registry.js";
 import { validate, validateRenderedLinks, validateRenderedHtml, printWarnings } from "./validate.js";
 import { renderPages } from "./render.js";
 import { generateSitemap } from "./sitemap.js";
+import { generateLlms } from "./llms.js";
 import { buildMutex } from "./mutex.js";
 import { acquireFileLock } from "./lockfile.js";
 import type {
@@ -21,6 +22,7 @@ export interface BuildResultInternal extends BuildResult {
     config: ResolvedConfig;
     allPages: PageDescriptor[];
     registry: PageRegistry;
+    llms?: string;
 }
 
 /**
@@ -35,13 +37,15 @@ export interface BuildResultInternal extends BuildResult {
  * 5. Create PageRegistry and validate guardrails (slug collisions, hygiene)
  * 6. Render all pages × all languages
  * 7. Validate rendered HTML (dead links, broken anchor fragments)
- * 8. Generate sitemap.xml
+ * 8. Generate sitemap.xml and optional llms.txt from all pages
  * 9. Release locks
  */
 export async function build(options: {
     config: StaticSiteConfig;
     root?: string;
     changedFile?: string;
+    /** Static assets directory for llms.txt ownership checks. Defaults to public. */
+    publicDir?: string | false;
     /** Suppress console output during build */
     silent?: boolean;
 }): Promise<BuildResultInternal> {
@@ -81,16 +85,12 @@ export async function build(options: {
 
         let pagesToRender = allPages;
 
-        const normalizedChangedFile = options.changedFile?.replace(/\\/g, "/");
-        const normalizedPagesDir = config.pagesDir.replace(/\\/g, "/");
-        const isPageChange =
-            normalizedChangedFile &&
-            normalizedChangedFile.includes(`/${normalizedPagesDir}/`);
-
-        if (isPageChange) {
-            pagesToRender = allPages.filter(
-                (p) => p.sourcePath.replace(/\\/g, "/") === normalizedChangedFile
-            );
+        // A locale edit can change slugs referenced by other pages. Only narrow
+        // the render pass for an actual page template, never for a colocated JSON file.
+        const changedPath = options.changedFile && resolve(root, options.changedFile);
+        const changedPage = changedPath && allPages.find(page => resolve(page.sourcePath) === changedPath);
+        if (changedPage) {
+            pagesToRender = [changedPage];
             log(`   Incremental: Recompiling ${pagesToRender.length} page(s)`);
         } else {
             log(`   Found ${allPages.length} page(s)`);
@@ -152,9 +152,11 @@ export async function build(options: {
             }
         }
 
-        // 6. Sitemap
+        // 6. Site-wide files always use the full set of pages.
         log("🗺️  Generating sitemap...");
         await generateSitemap(config, allPages, log);
+        const llms = await generateLlms(config, allPages, i18nData, registry, options.publicDir);
+        if (llms !== undefined) log("✅ llms.txt generated");
 
         log("─".repeat(50));
         log("🎉 Build complete!\n");
@@ -167,6 +169,7 @@ export async function build(options: {
             config,
             allPages,
             registry,
+            llms,
         };
     } finally {
         // Always release locks in reverse order, even if the build fails

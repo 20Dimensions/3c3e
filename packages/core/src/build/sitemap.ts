@@ -3,6 +3,7 @@ import { writeFile, stat, mkdir } from "fs/promises";
 import { execFile } from "child_process";
 import { promisify } from "util";
 import { escapeXml } from "../utils.js";
+import { localizedPath } from "./registry.js";
 import type { ResolvedConfig, PageDescriptor } from "../types.js";
 
 const execFileAsync = promisify(execFile);
@@ -32,6 +33,11 @@ async function getFileLastmod(filePath: string, cwd: string, fallback: string): 
     }
 }
 
+export function isSitemapPage(page: PageDescriptor): boolean {
+    return !page.frontmatter.noindex && page.frontmatter.sitemap !== false &&
+        ![page.canonicalSlug, page.slug].some(slug => slug === "404" || slug?.endsWith("/404"));
+}
+
 /**
  * Generate a sitemap.xml from discovered pages.
  * Respects frontmatter `noindex` (excluded) and `priority`.
@@ -42,15 +48,7 @@ export async function generateSitemap(
     pages: PageDescriptor[],
     log: (msg: string) => void = () => { }
 ): Promise<void> {
-    const indexablePages = pages.filter(
-        (p) =>
-            !p.frontmatter.noindex &&
-            p.frontmatter.sitemap !== false &&
-            p.canonicalSlug !== "404" &&
-            !p.canonicalSlug?.endsWith("/404") &&
-            p.slug !== "404" &&
-            !p.slug.endsWith("/404")
-    );
+    const indexablePages = pages.filter(isSitemapPage);
 
     const fallbackDate = new Date().toISOString().split("T")[0];
 
@@ -76,9 +74,7 @@ export async function generateSitemap(
         const pageSourceLastmod = pageSourceLastmodMap.get(page.sourcePath) ?? fallbackDate;
 
         for (const lang of config.languages) {
-            const slug = page.slugs?.[lang] ?? page.canonicalSlug ?? page.slug ?? "";
-            const pagePath = slug ? `/${lang}/${slug}/` : `/${lang}/`;
-            const fullUrl = `${config.domain}${pagePath}`;
+            const fullUrl = config.domain + localizedPath(page, lang);
 
             // Calculate final lastmod for this lang x page combination
             let lastmod = pageSourceLastmod;
@@ -90,17 +86,13 @@ export async function generateSitemap(
             }
 
             const isHomePage = (page.canonicalSlug ?? page.slug ?? "") === "";
-            const defSlug = page.slugs?.[config.defaultLanguage] ?? page.canonicalSlug ?? page.slug ?? "";
-            const defPath = defSlug ? `/${config.defaultLanguage}/${defSlug}/` : `/${config.defaultLanguage}/`;
+            const defPath = localizedPath(page, config.defaultLanguage);
             const xDefaultUrl = isHomePage ? `${config.domain}/` : `${config.domain}${defPath}`;
 
             // Generate alternate links for all languages plus x-default
             const alternatesList = config.languages
                 .map((altLang) => {
-                    const altSlug = page.slugs?.[altLang] ?? page.canonicalSlug ?? page.slug ?? "";
-                    const altPath = altSlug
-                        ? `/${altLang}/${altSlug}/`
-                        : `/${altLang}/`;
+                    const altPath = localizedPath(page, altLang);
                     return `    <xhtml:link rel="alternate" hreflang="${escapeXml(altLang)}" href="${escapeXml(config.domain + altPath)}"/>`;
                 });
             alternatesList.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(xDefaultUrl)}"/>`);

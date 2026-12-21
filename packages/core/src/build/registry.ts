@@ -1,6 +1,12 @@
 import { trimTrailingSlashes } from "../utils.js";
 import type { PageDescriptor, PageRegistry } from "../types.js";
 
+/** Use the discovered slug, including an explicit empty slug for the localized home page. */
+export function localizedPath(page: PageDescriptor, lang: string): string {
+    const slug = page.slugs?.[lang] ?? page.canonicalSlug ?? page.slug;
+    return slug ? `/${lang}/${slug}/` : `/${lang}/`;
+}
+
 /**
  * Creates a centralized PageRegistry that indexes all pages, resolves localized links,
  * and detects collisions or duplicate identifiers across pages.
@@ -106,9 +112,7 @@ export function createPageRegistry(
                 return undefined;
             }
 
-            // Fallback: localized slug -> canonicalSlug -> ""
-            const localizedSlug = page.slugs[lang] ?? page.canonicalSlug ?? "";
-            const basePath = localizedSlug === "" ? `/${lang}/` : `/${lang}/${localizedSlug}/`;
+            const basePath = localizedPath(page, lang);
 
             if (targetHash) {
                 const cleanHash = targetHash.startsWith("#") ? targetHash : `#${targetHash}`;
@@ -122,8 +126,7 @@ export function createPageRegistry(
             const routes = new Set<string>();
             for (const lang of languages) {
                 for (const page of pages) {
-                    const localizedSlug = page.slugs[lang] ?? page.canonicalSlug ?? "";
-                    const pathWithSlash = localizedSlug === "" ? `/${lang}/` : `/${lang}/${localizedSlug}/`;
+                    const pathWithSlash = localizedPath(page, lang);
                     routes.add(pathWithSlash);
                     if (pathWithSlash.endsWith("/")) {
                         routes.add(pathWithSlash.slice(0, -1));
@@ -140,8 +143,7 @@ export function createPageRegistry(
                 const routeMap = new Map<string, PageDescriptor[]>();
 
                 for (const page of pages) {
-                    const localizedSlug = page.slugs[lang] ?? page.canonicalSlug ?? "";
-                    const path = localizedSlug === "" ? `/${lang}/` : `/${lang}/${localizedSlug}/`;
+                    const path = localizedPath(page, lang);
 
                     const existing = routeMap.get(path) || [];
                     existing.push(page);
