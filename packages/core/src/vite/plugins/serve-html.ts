@@ -1,8 +1,44 @@
-import { join } from "path";
+import { join, resolve, sep } from "path";
 import { readFile } from "fs/promises";
 import type { Plugin, ViteDevServer } from "vite";
 import { fileExists } from "../../utils.js";
 import type { BuildContext } from "../types.js";
+
+/** Negotiate the best matching language from an HTTP Accept-Language header using q-values. */
+export function negotiateLanguage(
+    acceptLang: string | undefined,
+    languages: readonly string[],
+    defaultLang: string
+): string {
+    if (!acceptLang) return defaultLang;
+
+    const candidates = acceptLang
+        .split(",")
+        .map((entry, index) => {
+            const parts = entry.split(";");
+            const rawTag = parts[0]?.trim().toLowerCase() ?? "";
+            const primary = rawTag.split("-")[0];
+            let q = 1;
+            for (let i = 1; i < parts.length; i++) {
+                const param = parts[i].trim().toLowerCase();
+                if (param.startsWith("q=")) {
+                    q = Number.parseFloat(param.slice(2));
+                    break;
+                }
+            }
+            return { primary, q, index };
+        })
+        .filter((c) => c.primary && Number.isFinite(c.q) && c.q > 0)
+        .sort((a, b) => b.q - a.q || a.index - b.index);
+
+    for (const candidate of candidates) {
+        if (languages.includes(candidate.primary)) {
+            return candidate.primary;
+        }
+    }
+
+    return defaultLang;
+}
 
 /**
  * Plugin that serves generated HTML from the output directory during dev,
@@ -18,7 +54,15 @@ export function serveHtmlPlugin(ctx: BuildContext): Plugin {
             server.middlewares.use(async (req, res, next) => {
                 if (!ctx.resolvedConfig) return next();
 
-                const url = req.url?.split("?")[0] || "/";
+                const rawUrl = req.url?.split("?")[0] || "/";
+                let url: string;
+                try {
+                    url = decodeURIComponent(rawUrl);
+                } catch {
+                    res.writeHead(400);
+                    res.end("Bad Request");
+                    return;
+                }
 
                 if (url === "/llms.txt" && ctx.cachedLlms !== undefined) {
                     res.setHeader("Content-Type", "text/plain; charset=utf-8");
@@ -33,18 +77,11 @@ export function serveHtmlPlugin(ctx: BuildContext): Plugin {
                 // 1. Root redirect with language detection
                 if (url === "/") {
                     const config = ctx.resolvedConfig;
-                    const languages = config.languages;
-                    const defaultLang = config.defaultLanguage;
-
-                    const acceptLang = req.headers["accept-language"];
-                    let targetLang = defaultLang;
-
-                    if (acceptLang) {
-                        const detected = acceptLang.split(",")[0].split("-")[0].toLowerCase();
-                        if (languages.includes(detected)) {
-                            targetLang = detected;
-                        }
-                    }
+                    const targetLang = negotiateLanguage(
+                        req.headers["accept-language"],
+                        config.languages,
+                        config.defaultLanguage
+                    );
 
                     res.writeHead(302, { Location: `/${targetLang}/` });
                     res.end();
@@ -61,7 +98,13 @@ export function serveHtmlPlugin(ctx: BuildContext): Plugin {
                     htmlPath += "/index.html";
                 }
 
-                const absPath = join(ctx.resolvedConfig.root, ctx.resolvedConfig.outputDir, htmlPath);
+                const outputRoot = resolve(ctx.resolvedConfig.root, ctx.resolvedConfig.outputDir);
+                const absPath = resolve(outputRoot, "." + (htmlPath.startsWith("/") ? htmlPath : "/" + htmlPath));
+                if (!absPath.startsWith(outputRoot + sep)) {
+                    res.writeHead(403);
+                    res.end("Forbidden");
+                    return;
+                }
 
                 if (await fileExists(absPath)) {
                     try {

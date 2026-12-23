@@ -295,4 +295,26 @@ describe("validateRenderedHtml", () => {
         const warnings = await validateRenderedHtml(config, [page]);
         expect(warnings).toEqual([]);
     });
+
+    it("ignores inline <svg><title> inside <body> when checking duplicate <title> tags", async () => {
+        const html = `
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <title>Page Title</title>
+                <link rel="canonical" href="https://example.com/en/test/">
+                <link rel="alternate" hreflang="x-default" href="https://example.com/en/test/">
+            </head>
+            <body>
+                <h1>Heading</h1>
+                <svg role="img" aria-label="Check"><title>Check</title><path d="M0 0"/></svg>
+            </body>
+            </html>
+        `;
+        await writeFile(resolve(FIXTURE_ROOT, "dist/en/test/index.html"), html);
+        const warnings = await validateRenderedHtml(createMockConfig({ languages: ["en"] }), [
+            createMockPage({ outputPaths: { en: "en/test/index.html" } }),
+        ]);
+        expect(warnings).toEqual([]);
+    });
 });

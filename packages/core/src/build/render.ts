@@ -200,14 +200,19 @@ async function renderSinglePage(
     let implicitContent = page.content;
     let hasExplicitContentBlock = false;
 
-    // Matches {% block name %} ... {% endblock %} across multiple lines non-greedily
-    const blockRegex = /\{%\s*block\s+([a-zA-Z0-9_-]+)\s*%\}([\s\S]*?)\{%\s*endblock\s*%\}/g;
+    // Preserve {% raw %}...{% endraw %} and {% comment %}...{% endcomment %} verbatim
+    // so example {% block %} tags inside docs/comments are never hoisted out of them.
+    const blockRegex =
+        /(\{%-?\s*(raw|comment)\s*-?%\}[\s\S]*?\{%-?\s*end\2\s*-?%\})|(\{%-?\s*block\s+([a-zA-Z0-9_-]+)\s*-?%\}([\s\S]*?)\{%-?\s*endblock\s*-?%\})/g;
 
-    implicitContent = implicitContent.replace(blockRegex, (match, blockName) => {
+    implicitContent = implicitContent.replace(blockRegex, (match, ignored, _ignoredTag, blockMatch, blockName) => {
+        if (ignored) {
+            return match;
+        }
         if (blockName === "content") {
             hasExplicitContentBlock = true;
         }
-        explicitBlocks += match + "\n";
+        explicitBlocks += blockMatch + "\n";
         return ""; // remove from implicit content so it doesn't get double-rendered
     });
 

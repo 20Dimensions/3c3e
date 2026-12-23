@@ -47,6 +47,7 @@ export function initForms() {
       link.rel = 'noopener noreferrer';
       link.textContent = status.dataset.open;
       status.replaceChildren(status.dataset.ready + ' ', link);
+      link.focus();
     });
     button.disabled = false;
   }

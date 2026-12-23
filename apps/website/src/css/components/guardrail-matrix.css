@@ -14,13 +14,18 @@
   & p { max-width: 53ch; }
 }
 
-.filter-bar:not([hidden]) {
+.filter-bar {
   display: flex;
   flex-wrap: wrap;
   gap: .45rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 .filter-btn {
+  display: inline-flex;
+  align-items: center;
   padding: .4rem 0;
   background: none;
   border: 0;
@@ -31,9 +36,22 @@
 
   &:hover { color: var(--accent-ink); }
 
-  &[aria-pressed="true"] {
+  &:has(input:checked) {
     color: var(--accent-ink);
     border-color: currentColor;
+  }
+
+  &:has(input:focus-visible) {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 2px;
+  }
+}
+
+.guardrails-section {
+  &:has(#guardrail-filter-routing:checked) .guardrail-rule:not([data-category="routing"]),
+  &:has(#guardrail-filter-seo:checked) .guardrail-rule:not([data-category="seo"]),
+  &:has(#guardrail-filter-plugins:checked) .guardrail-rule:not([data-category="plugins"]) {
+    display: none;
   }
 }
 

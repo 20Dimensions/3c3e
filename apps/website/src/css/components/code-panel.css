@@ -110,14 +110,19 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.9rem;
-  height: 1.9rem;
+  min-inline-size: 2rem;
+  min-block-size: 2rem;
   padding: 0;
   border-radius: var(--radius-xs);
   border: 1px solid var(--border-subtle);
   background: transparent;
   color: inherit;
   cursor: pointer;
+
+  @media (pointer: coarse) {
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+  }
 
   & .copy-icon-done {
     display: none;

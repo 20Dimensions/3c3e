@@ -36,6 +36,11 @@
         "componentsDir": "Directory for partial templates included via {% render %}",
         "layoutsDir": "Directory for HTML layout shells containing {% block content %}",
         "localesDir": "Directory for global {lang}.json translation dictionaries",
+        "iconsDir": "Directory containing SVG files compiled into __spritemap.svg",
+        "outputDir": "Output directory for generated HTML files (isolated to .liquid-dev in dev)",
+        "globals": "Static data object exposed in every template via {{ globals.key }}",
+        "llms": "Generate curated /llms.txt from a standalone Liquid template and optional include list",
+        "ignoreRoutes": "Route patterns exempt from direct-link warnings and dead-link crawling",
         "strictLinks": "Abort the build if broken internal links or missing #anchors exist",
         "checkAnchors": "Verify every #fragment matches an id or name attribute",
         "warnDirectLinks": "Warn when hardcoded internal href=\"/de/...\" paths bypass page_url",
@@ -61,8 +66,10 @@
         "lang": "Active language code (for example 'en' or 'de')",
         "allLangs": "Array of all configured language codes",
         "canonicalUrl": "Full canonical URL with localized slug",
+        "xDefaultUrl": "Full URL for hreflang=\"x-default\" (root domain for home, default language for subpages)",
         "alternateUrls": "Absolute URL map keyed by language plus x-default",
         "alternatePaths": "Root-relative path map ideal for header language switchers",
+        "slug": "Active localized slug for the current page (empty on the index route)",
         "globals": "Static globals passed via vite.config.js",
         "page": "Frontmatter values of the current page"
       }

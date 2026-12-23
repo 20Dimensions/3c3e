@@ -1,43 +1,37 @@
 /**
- * Mobile header navigation and docs sidebar drawer toggles.
+ * Progressive enhancements for the declarative mobile popover menu and docs <dialog> drawer.
+ * Core open/close behavior is handled natively via `command` / `commandfor`.
  */
 export function initNavigation() {
-  const mobileBtn = document.querySelector('[data-mobile-nav-toggle]');
   const mobilePanel = document.getElementById('mobile-nav-panel');
-  if (mobileBtn && mobilePanel) {
-    mobileBtn.addEventListener('click', () => {
-      const isExpanded = mobileBtn.getAttribute('aria-expanded') === 'true';
-      mobileBtn.setAttribute('aria-expanded', String(!isExpanded));
-      mobilePanel.hidden = isExpanded;
-    });
-  }
-
-  const drawerBtn = document.querySelector('[data-docs-drawer-toggle]');
-  const sidebar = document.getElementById('docs-sidebar-nav');
-  if (drawerBtn && sidebar) {
-    drawerBtn.addEventListener('click', () => {
-      const isExpanded = drawerBtn.getAttribute('aria-expanded') === 'true';
-      drawerBtn.setAttribute('aria-expanded', String(!isExpanded));
-      sidebar.classList.toggle('is-open', !isExpanded);
-    });
-
-    sidebar.addEventListener('click', (event) => {
-      if (event.target instanceof Element && event.target.closest('a') && sidebar.classList.contains('is-open')) {
-        drawerBtn.setAttribute('aria-expanded', 'false');
-        sidebar.classList.remove('is-open');
+  if (mobilePanel) {
+    const mobileQuery = window.matchMedia('(min-width: 900px)');
+    mobileQuery.addEventListener('change', (event) => {
+      if (!event.matches) return;
+      if (typeof mobilePanel.hidePopover === 'function' && mobilePanel.matches(':popover-open')) {
+        mobilePanel.hidePopover();
+      } else {
+        mobilePanel.classList.remove('is-open');
       }
     });
   }
 
-  const switcher = document.querySelector('[data-docs-switcher]');
-  if (switcher instanceof HTMLSelectElement) {
-    switcher.addEventListener('change', () => {
-      const path = switcher.value;
-      if (/^\/[a-z0-9-]+(?:\/[a-z0-9-]+)*\/$/i.test(path) && path !== window.location.pathname) {
-        const destination = new URL('/', window.location.origin);
-        destination.pathname = path;
-        window.location.assign(destination);
+  const drawer = document.getElementById('docs-drawer');
+  if (drawer instanceof HTMLDialogElement) {
+    // Backdrop fallback for browsers without native `closedby="any"` + close after in-page anchor jump.
+    drawer.addEventListener('click', (event) => {
+      if (event.target === drawer) {
+        drawer.close();
+        return;
       }
+      if (event.target instanceof Element && event.target.closest('a[href*="#"]')) {
+        drawer.close();
+      }
+    });
+
+    const desktopQuery = window.matchMedia('(min-width: 960px)');
+    desktopQuery.addEventListener('change', (event) => {
+      if (event.matches && drawer.open) drawer.close();
     });
   }
 }

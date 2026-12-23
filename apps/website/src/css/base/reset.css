@@ -71,9 +71,9 @@ a {
 }
 
 .skip-link {
-  position: absolute;
-  top: -3rem;
-  left: 1rem;
+  position: fixed;
+  inset-block-start: 1rem;
+  inset-inline-start: 1rem;
   z-index: 100;
   padding: 0.5rem 0.875rem;
   background: var(--ink-primary);
@@ -83,8 +83,14 @@ a {
   font-weight: 600;
   text-decoration: none;
 
-  &:focus {
-    top: 1rem;
+  &:not(:focus-visible) {
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 

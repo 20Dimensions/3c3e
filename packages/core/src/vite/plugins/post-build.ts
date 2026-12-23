@@ -90,8 +90,10 @@ export function postBuildPlugin(ctx: BuildContext): Plugin {
                 });
             };
 
-            /** Helper to minify generated JS/HTML strings */
-            const minify = (s: string) => s.replace(/(?<!:)\/\/.*$/gm, "").replace(/\s+/g, " ").replace(/>\s+</g, "><").trim();
+            /** Helper to minify generated HTML without corrupting // inside attributes or URLs */
+            const minifyHtml = (s: string) => s.replace(/\s+/g, " ").replace(/>\s+</g, "><").trim();
+            /** Helper to minify generated JS strings by stripping standalone // comment lines */
+            const minifyJs = (s: string) => s.replace(/^\s*\/\/.*$/gm, "").replace(/\s+/g, " ").trim();
 
             // --- Generate Redirect Files ---
 
@@ -111,7 +113,7 @@ export function postBuildPlugin(ctx: BuildContext): Plugin {
                 }
             }
 
-            const indexHtml = minify(`
+            const indexHtml = minifyHtml(`
                 <!DOCTYPE html>
                 <html lang="${config.defaultLanguage}">
                 <head>
@@ -153,7 +155,7 @@ export function postBuildPlugin(ctx: BuildContext): Plugin {
             }
 
             // 2. _worker.js (Cloudflare Pages server-side redirects)
-            const workerJs = minify(`
+            const workerJs = minifyJs(`
                 export default {
                     async fetch(request, env) {
                         const url = new URL(request.url);
@@ -169,14 +171,34 @@ export function postBuildPlugin(ctx: BuildContext): Plugin {
                             const languages = ${JSON.stringify(config.languages)};
                             const defaultLang = ${JSON.stringify(config.defaultLanguage)};
 
-                            // Try to get language from Accept-Language header
+                            // Negotiate language from Accept-Language header respecting q-values
                             const acceptLang = request.headers.get('Accept-Language');
                             let targetLang = defaultLang;
 
                             if (acceptLang) {
-                                const detected = acceptLang.split(',')[0].split('-')[0].toLowerCase();
-                                if (languages.includes(detected)) {
-                                    targetLang = detected;
+                                const candidates = acceptLang
+                                    .split(',')
+                                    .map((entry, index) => {
+                                        const parts = entry.split(';');
+                                        const primary = (parts[0] || '').trim().toLowerCase().split('-')[0];
+                                        let q = 1;
+                                        for (let i = 1; i < parts.length; i++) {
+                                            const param = parts[i].trim().toLowerCase();
+                                            if (param.startsWith('q=')) {
+                                                q = Number.parseFloat(param.slice(2));
+                                                break;
+                                            }
+                                        }
+                                        return { primary, q, index };
+                                    })
+                                    .filter((c) => c.primary && Number.isFinite(c.q) && c.q > 0)
+                                    .sort((a, b) => b.q - a.q || a.index - b.index);
+
+                                for (const candidate of candidates) {
+                                    if (languages.includes(candidate.primary)) {
+                                        targetLang = candidate.primary;
+                                        break;
+                                    }
                                 }
                             }
 

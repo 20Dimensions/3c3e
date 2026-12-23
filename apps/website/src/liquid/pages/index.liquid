@@ -74,7 +74,7 @@ priority: 1.0
     <div>
       <h2 id="example-heading">{{ i18n.example.heading }}</h2>
       <p>{{ i18n.example.body | escape }}</p>
-      <ul class="example-output">
+      <ul class="example-output" role="list">
         {% for language in allLangs %}
           <li>
             <code>{{ language }}.json</code>

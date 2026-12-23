@@ -20,14 +20,15 @@ function applyMetaScheme(scheme) {
 }
 
 /**
- * Two-state color-scheme toggle following Modern Web Guidance:
+ * Two-state color-scheme toggle driven by `command="--toggle-theme" commandfor="color-scheme-meta"`:
  * toggles between system-default ("light dark") and explicit opposite override.
  */
 export function initThemeToggle() {
-  const btn = document.querySelector('[data-theme-toggle]');
-  if (!btn) return;
+  const meta = document.getElementById('color-scheme-meta');
+  if (!meta) return;
 
-  btn.addEventListener('click', () => {
+  meta.addEventListener('command', (event) => {
+    if (event.command !== '--toggle-theme') return;
     const rendered = getStoredScheme() ?? getSystemScheme();
     const target = rendered === 'dark' ? 'light' : 'dark';
     const system = getSystemScheme();

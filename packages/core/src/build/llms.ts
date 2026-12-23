@@ -43,11 +43,15 @@ function escapeMarkdown(value: string): string {
 
 function pageLink(page: PageDescriptor, lang: string, i18nData: I18nData, url: string): string {
     const translations = pageTranslations(page, lang, i18nData);
-    const overrides = page.pageLocaleData?.[lang]?.llms;
-    const title = field(overrides, "title") || field(translations.meta, "title") ||
-        text(translations.title) || text(String(page.identifier));
-    const description = field(overrides, "description") || field(translations.meta, "description") ||
-        text(translations.description);
+    const local = page.pageLocaleData?.[lang];
+    const overrides = local?.llms;
+    const title = field(overrides, "title") || field(local?.meta, "title") ||
+        text(local?.title) || text(page.frontmatter.title) ||
+        field(translations.meta, "title") || text(translations.title) ||
+        text(String(page.identifier));
+    const description = field(overrides, "description") || field(local?.meta, "description") ||
+        text(local?.description) || text(page.frontmatter.description) ||
+        field(translations.meta, "description") || text(translations.description);
     const href = url.replace(/\(/g, "%28").replace(/\)/g, "%29").replace(/[\s<>\\]/gu, encodeURIComponent);
     return `- [${escapeMarkdown(title)}](${href})` + (description ? `: ${escapeMarkdown(description)}` : "");
 }
@@ -58,7 +62,8 @@ export async function generateLlms(
     pages: PageDescriptor[],
     i18nData: I18nData,
     registry: PageRegistry,
-    publicDir: string | false = "public"
+    publicDir: string | false = "public",
+    brokenPageRefs?: Array<{ target: string | number; sourceFile?: string }>
 ): Promise<string | undefined> {
     if (!config.llms) return;
     if (publicDir && await fileExists(resolve(config.root, publicDir, "llms.txt"))) {
@@ -98,6 +103,8 @@ export async function generateLlms(
         allLangs: languages,
         i18n: i18nData[config.defaultLanguage],
         _pageRegistry: registry,
+        _currentSourcePath: templatePath,
+        _brokenPageRefs: brokenPageRefs,
     };
     const output = await liquid.parseAndRender(template, context, { globals: context });
     await writeFile(resolve(config.root, config.outputDir, "llms.txt"), output, "utf-8");

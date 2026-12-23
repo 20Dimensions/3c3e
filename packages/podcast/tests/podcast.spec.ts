@@ -341,4 +341,76 @@ describe("@20dimensions/3c3e-podcast", () => {
             await rm(tmp, { recursive: true, force: true });
         }
     });
+
+    it("unwraps page.episode in podcast_episode_json_ld and podcast_audio_url", async () => {
+        const store = new PodcastStore(baseConfig);
+        store.setSiteContext(process.cwd(), "https://bodybuildertauben.de", "de");
+        await store.syncFromPages([
+            {
+                sourcePath: "ep42.liquid",
+                identifier: "ep-42",
+                canonicalSlug: "s2/ep-42",
+                slugs: { de: "s2/ep-42" },
+                content: "",
+                frontmatter: {
+                    episode: {
+                        guid: "ep-42-guid",
+                        title: "Episode 42",
+                        summary: "Summary 42",
+                        pubDate: "2026-01-15T10:00:00Z",
+                        audio: "ep-42.m4a",
+                        byteLength: 1024,
+                        duration: 600,
+                        episodeNumber: 42,
+                        chapters: [{ startTime: 0, title: "Start" }],
+                    },
+                },
+            },
+        ]);
+
+        const engine = new Liquid();
+        engine.plugin(podcastLiquidPlugin(baseConfig, store));
+        const page = {
+            identifier: "ep-42",
+            episode: { guid: "ep-42-guid", audio: "ep-42.m4a" },
+        };
+        const audio = await engine.parseAndRender("{{ page | podcast_audio_url }}", { page });
+        expect(audio).toBe("https://audio.bodybuildertauben.de/ep-42.m4a");
+
+        const jsonStr = await engine.parseAndRender(
+            "{{ page | podcast_episode_json_ld | json }}",
+            { page, canonicalUrl: "https://bodybuildertauben.de/de/s2/ep-42/" }
+        );
+        const ld = JSON.parse(jsonStr);
+        expect(ld["@type"]).toBe("PodcastEpisode");
+        expect(ld.datePublished).toBe("2026-01-15T10:00:00Z");
+        expect(ld.episodeNumber).toBe(42);
+        expect(ld.timeRequired).toBe("PT10M");
+        expect(ld.associatedMedia.contentUrl).toBe("https://audio.bodybuildertauben.de/ep-42.m4a");
+
+        // chaptersPath uses GUID rather than leaf slug to prevent cross-season collisions
+        expect(store.getEpisodeByGuid("ep-42-guid")?.chaptersPath).toBe("/chapters/ep-42-guid.json");
+    });
+
+    it("quotes identifier and slug safely in YAML frontmatter when containing special characters", () => {
+        const rendered = renderEpisodeLiquid({
+            identifier: "ep:42 #special",
+            slug: "episoden/ep:42",
+            pageTitle: "Special",
+            description: "Desc",
+            guid: "ep:42 #special",
+            episodeCode: "EP 42",
+            episodeType: "full",
+            title: "Special",
+            summary: "Desc",
+            pubDate: "2026-01-15T10:00:00Z",
+            audio: "ep-42.m4a",
+            byteLength: 100,
+            mimeType: "audio/mp4",
+            duration: 60,
+        });
+        const parsed = matter(rendered);
+        expect(parsed.data.identifier).toBe("ep:42 #special");
+        expect(parsed.data.slug).toBe("episoden/ep:42");
+    });
 });

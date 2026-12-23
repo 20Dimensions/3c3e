@@ -1,5 +1,6 @@
-import { resolve } from "path";
+import { join, resolve } from "path";
 import { readFile } from "fs/promises";
+import fg from "fast-glob";
 import { findMissingKeys } from "./i18n.js";
 import { fileExists } from "../utils.js";
 import type {
@@ -44,7 +45,8 @@ export async function validate(
     config: ResolvedConfig,
     pages: PageDescriptor[],
     i18nData: I18nData,
-    registry?: PageRegistry
+    registry?: PageRegistry,
+    allPages?: PageDescriptor[]
 ): Promise<ValidationWarning[]> {
     const warnings: ValidationWarning[] = [];
 
@@ -78,9 +80,10 @@ export async function validate(
         }
     }
 
-    // 3. Cross-Platform Case Sensitivity Guard
+    // 3. Cross-Platform Case Sensitivity Guard (always scan all discovered pages even in incremental builds)
     const lowercasedPaths = new Map<string, string[]>();
-    for (const page of pages) {
+    const globalPages = allPages ?? pages;
+    for (const page of globalPages) {
         const lower = page.sourcePath.toLowerCase();
         const existing = lowercasedPaths.get(lower) || [];
         existing.push(page.sourcePath);
@@ -104,33 +107,57 @@ export async function validate(
         });
     }
 
-    // 5. Broken {% render %} / {% include %} references
+    // Collect template sources for broken-include and direct-link checks (pages + layouts + components)
     const componentsDir = resolve(config.root, config.componentsDir);
+    const layoutsDir = resolve(config.root, config.layoutsDir);
+    const scannedSources: Array<{ sourcePath: string; content: string }> = pages.map((p) => ({
+        sourcePath: p.sourcePath,
+        content: p.content,
+    }));
+    const seenSourcePaths = new Set(scannedSources.map((s) => resolve(s.sourcePath)));
+
+    for (const extraDir of [layoutsDir, componentsDir]) {
+        const pattern = join(extraDir, "**/*.liquid").replace(/\\/g, "/");
+        const extraFiles = await fg(pattern, { onlyFiles: true, absolute: true });
+        extraFiles.sort();
+        for (const file of extraFiles) {
+            const abs = resolve(file);
+            if (seenSourcePaths.has(abs)) continue;
+            seenSourcePaths.add(abs);
+            try {
+                scannedSources.push({ sourcePath: abs, content: await readFile(abs, "utf-8") });
+            } catch {
+                // Ignore unreadable template files
+            }
+        }
+    }
+
+    // 5. Broken {% render %} / {% include %} references
     const includePattern = /\{%[-\s]*(?:render|include)\s+['"]([^'"]+)['"]/g;
 
     const partialChecks: Array<{
         partialName: string;
         partialPath: string;
-        page: PageDescriptor;
+        sourcePath: string;
     }> = [];
 
-    for (const page of pages) {
-        const matches = page.content.matchAll(includePattern);
+    for (const source of scannedSources) {
+        const matches = source.content.matchAll(includePattern);
         for (const match of matches) {
             const partialName = match[1];
             const partialPath = resolve(componentsDir, `${partialName}.liquid`);
-            partialChecks.push({ partialName, partialPath, page });
+            partialChecks.push({ partialName, partialPath, sourcePath: source.sourcePath });
         }
     }
 
     const partialResults = await Promise.all(
-        partialChecks.map(async ({ partialName, partialPath, page }) => {
+        partialChecks.map(async ({ partialName, partialPath, sourcePath }) => {
             const exists = await fileExists(partialPath);
             if (!exists) {
                 return {
                     type: "broken-include" as const,
-                    message: `Partial '${partialName}' referenced in ${page.sourcePath} not found at ${partialPath}`,
-                    file: page.sourcePath,
+                    message: `Partial '${partialName}' referenced in ${sourcePath} not found at ${partialPath}`,
+                    file: sourcePath,
                 };
             }
             return null;
@@ -142,7 +169,6 @@ export async function validate(
     }
 
     // 6. Check layout files exist
-    const layoutsDir = resolve(config.root, config.layoutsDir);
     const usedLayouts = new Set(pages.map((p) => p.frontmatter.layout));
 
     const layoutResults = await Promise.all(
@@ -167,8 +193,8 @@ export async function validate(
     if (config.warnDirectLinks !== false) {
         const directLinkRegex = /<a\s+[^>]*href=["'](\/(?:[a-zA-Z0-9_.-]+\/)*[a-zA-Z0-9_.-]*|\/\{\{\s*lang\s*\}\}\/[^"']*)["']/g;
 
-        for (const page of pages) {
-            const matches = page.content.matchAll(directLinkRegex);
+        for (const source of scannedSources) {
+            const matches = source.content.matchAll(directLinkRegex);
             for (const match of matches) {
                 const href = match[1];
                 // Ignore static asset links
@@ -179,7 +205,7 @@ export async function validate(
                 warnings.push({
                     type: "direct-link",
                     message: `Direct internal link 'href="${href}"' detected in source template. Use '{{ "identifier" | page_url }}' instead to ensure links remain resilient to slug changes.`,
-                    file: page.sourcePath,
+                    file: source.sourcePath,
                 });
             }
         }
@@ -340,10 +366,14 @@ export async function validateRenderedHtml(
 
             const html = await readFile(fullPath, "utf-8");
 
-            // 1. Head & Meta Validation (checkHead)
+            // 1. Head & Meta Validation (checkHead) — scoped strictly to <head>...</head>
+            // so inline <svg><title> elements in <body> never trigger false duplicate <title> warnings.
             if (config.checkHead !== false) {
+                const headMatch = /<head\b[^>]*>([\s\S]*?)<\/head>/i.exec(html);
+                const headHtml = headMatch ? headMatch[1] : "";
+
                 // Title Check
-                const titleMatches = [...html.matchAll(/<title[^>]*>([\s\S]*?)<\/title>/gi)];
+                const titleMatches = [...headHtml.matchAll(/<title[^>]*>([\s\S]*?)<\/title>/gi)];
                 if (titleMatches.length === 0) {
                     warnings.push({
                         type: "missing-meta",
@@ -369,7 +399,7 @@ export async function validateRenderedHtml(
 
                 // Canonical Check (for indexable pages)
                 if (!isNoIndex) {
-                    const canonicalMatches = [...html.matchAll(/<link\s+[^>]*rel=["']canonical["'][^>]*>/gi)];
+                    const canonicalMatches = [...headHtml.matchAll(/<link\s+[^>]*rel=["']canonical["'][^>]*>/gi)];
                     if (canonicalMatches.length === 0) {
                         warnings.push({
                             type: "missing-meta",
@@ -387,8 +417,8 @@ export async function validateRenderedHtml(
                     // x-default Check (multi-language sites only)
                     if (config.languages.length > 1) {
                         const hasXDefault =
-                            /<link\s+[^>]*rel=["']alternate["'][^>]*hreflang=["']x-default["'][^>]*>/i.test(html) ||
-                            /<link\s+[^>]*hreflang=["']x-default["'][^>]*rel=["']alternate["'][^>]*>/i.test(html);
+                            /<link\s+[^>]*rel=["']alternate["'][^>]*hreflang=["']x-default["'][^>]*>/i.test(headHtml) ||
+                            /<link\s+[^>]*hreflang=["']x-default["'][^>]*rel=["']alternate["'][^>]*>/i.test(headHtml);
 
                         if (!hasXDefault) {
                             warnings.push({

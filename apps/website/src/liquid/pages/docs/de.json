@@ -36,6 +36,11 @@
         "componentsDir": "Verzeichnis für Partials via {% render %}",
         "layoutsDir": "Verzeichnis der Layout-Rahmen mit {% block content %}",
         "localesDir": "Verzeichnis für globale {lang}.json-Übersetzungen",
+        "iconsDir": "Verzeichnis mit SVG-Icons für __spritemap.svg",
+        "outputDir": "Ausgabeverzeichnis für generiertes HTML (im Dev-Modus .liquid-dev)",
+        "globals": "Statisches Datenobjekt, in jedem Template über {{ globals.key }} verfügbar",
+        "llms": "Erzeugt eine kuratierte /llms.txt aus einem eigenen Liquid-Template und optionaler include-Liste",
+        "ignoreRoutes": "Routenmuster, die von Direct-Link-Warnungen und Link-Prüfungen ausgenommen sind",
         "strictLinks": "Bricht den Build bei defekten internen Links oder #Ankern ab",
         "checkAnchors": "Prüft ob jedes #Fragment im Ziel-HTML als id oder name existiert",
         "warnDirectLinks": "Warnt bei hart codierten Pfaden wie href=\"/de/...\" statt page_url",
@@ -61,8 +66,10 @@
         "lang": "Aktiver Sprachcode (z. B. 'en' oder 'de')",
         "allLangs": "Liste aller erkannten Sprachcodes",
         "canonicalUrl": "Vollständige kanonische URL inkl. lokalisiertem Slug",
+        "xDefaultUrl": "Vollständige URL für hreflang=\"x-default\" (Root-Domain auf der Startseite, Standardsprache auf Unterseiten)",
         "alternateUrls": "Absolute URLs je Sprache inklusive x-default",
         "alternatePaths": "Relative Pfade je Sprache — ideal für den Sprachwechsler im Header",
+        "slug": "Aktueller lokalisierter Slug der Seite (leer auf der Startseite)",
         "globals": "Statische Konfigurationswerte aus vite.config.js",
         "page": "Frontmatter-Metadaten der aktuellen Seite"
       }

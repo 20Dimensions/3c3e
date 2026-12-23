@@ -60,7 +60,7 @@
   </div>
 
   <div class="container footer-bottom">
-    <button type="button" class="theme-toggle" data-theme-toggle aria-label="{{ i18n.theme.toggle }}">
+    <button type="button" class="theme-toggle" command="--toggle-theme" commandfor="color-scheme-meta">
       <span class="theme-option theme-option--to-dark">
         {% icon 'moon', width: '18', height: '18' %}
         <span>{{ i18n.theme.to_dark }}</span>

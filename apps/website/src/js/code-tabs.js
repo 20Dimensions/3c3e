@@ -6,17 +6,29 @@ function activateTab(tabs, nextTab) {
     const panelId = tab.getAttribute('aria-controls');
     if (panelId) {
       const panel = document.getElementById(panelId);
-      if (panel) panel.hidden = !isActive;
+      if (panel) {
+        if (isActive) {
+          panel.removeAttribute('hidden');
+          panel.setAttribute('tabindex', '0');
+        } else {
+          panel.setAttribute('hidden', 'until-found');
+          panel.setAttribute('tabindex', '-1');
+        }
+      }
       if (isActive) {
-        const copy = tab.closest('[data-tabs-root]')?.querySelector('[data-copy-target]');
+        const copy = tab.closest('[data-tabs-root]')?.querySelector('button[command="--copy"]');
         const source = panel?.querySelector('code');
-        if (copy && source?.id) copy.dataset.copyTarget = source.id;
+        if (copy && source?.id) copy.setAttribute('commandfor', source.id);
       }
     }
   }
 }
 
-function initTabLists() {
+/**
+ * Initializes accessible tab panels with `hidden="until-found"` find-in-page support.
+ * Guardrail category filtering is handled purely with CSS `:has()` and native radio inputs.
+ */
+export function initTabs() {
   const roots = document.querySelectorAll('[data-tabs-root]');
   for (const root of roots) {
     const tabs = [...root.querySelectorAll('[role="tab"]')];
@@ -28,43 +40,20 @@ function initTabLists() {
         const index = tabs.indexOf(tab);
         let nextIndex = -1;
         if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
-        if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === 'Home') nextIndex = 0;
+        else if (event.key === 'End') nextIndex = tabs.length - 1;
         if (nextIndex === -1) return;
         event.preventDefault();
         tabs[nextIndex].focus();
         activateTab(tabs, tabs[nextIndex]);
       });
+
+      const panelId = tab.getAttribute('aria-controls');
+      const panel = panelId ? document.getElementById(panelId) : null;
+      if (panel) {
+        panel.addEventListener('beforematch', () => activateTab(tabs, tab));
+      }
     }
   }
-}
-
-function initGuardrailFilters() {
-  const bar = document.querySelector('[data-guardrail-filters]');
-  const grid = document.querySelector('[data-guardrail-grid]');
-  if (!bar || !grid) return;
-
-  const buttons = [...bar.querySelectorAll('[data-filter]')];
-  const rules = [...grid.querySelectorAll('[data-category]')];
-  bar.hidden = false;
-
-  for (const btn of buttons) {
-    btn.addEventListener('click', () => {
-      const filter = btn.getAttribute('data-filter');
-      for (const b of buttons) {
-        b.setAttribute('aria-pressed', String(b === btn));
-      }
-      for (const rule of rules) {
-        const match = filter === 'all' || rule.getAttribute('data-category') === filter;
-        rule.hidden = !match;
-      }
-    });
-  }
-}
-
-/**
- * Initializes accessible tab panels and guardrail category filters.
- */
-export function initTabsAndFilters() {
-  initTabLists();
-  initGuardrailFilters();
 }

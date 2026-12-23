@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { Liquid } from 'liquidjs';
 import { imageTag } from '../src/tag.js';
+import { ImageStore } from '../src/store.js';
 import path from 'node:path';
 
 describe('{% optimized_image %} tag parser', () => {
@@ -9,9 +10,10 @@ describe('{% optimized_image %} tag parser', () => {
         engine.plugin(imageTag());
 
         const result = await engine.parseAndRender(`{% optimized_image 'hero.jpg' %}`);
-        // Default widths are empty, so it uses 1200 fallback + [1, 2] multipliers = 1200, 2400
-        expect(result).toContain('<img src="/assets/images/hero-2400w.webp"');
+        // Default formats include 'original' (jpg for .jpg), so fallback <img> uses .jpg
+        expect(result).toContain('<img src="/assets/images/hero-2400w.jpg"');
         expect(result).toContain('loading="lazy"');
+        expect(result).not.toMatch(/<img[^>]*\ssizes=/);
     });
 
     it('parses src and alt attributes', async () => {
@@ -19,7 +21,7 @@ describe('{% optimized_image %} tag parser', () => {
         engine.plugin(imageTag());
 
         const result = await engine.parseAndRender(`{% optimized_image "hero.jpg" alt="Hero Image" %}`);
-        expect(result).toContain('<img src="/assets/images/hero-2400w.webp"');
+        expect(result).toContain('<img src="/assets/images/hero-2400w.jpg"');
         expect(result).toContain('alt="Hero Image"');
     });
 
@@ -30,7 +32,7 @@ describe('{% optimized_image %} tag parser', () => {
         const template = `{% optimized_image "hero.jpg" alt="test" class="rounded shadow" sizes="(max-width: 768px) 100vw, 50vw" loading="eager" %}`;
         const result = await engine.parseAndRender(template);
 
-        expect(result).toContain('<img src="/assets/images/hero-2400w.webp"');
+        expect(result).toContain('<img src="/assets/images/hero-2400w.jpg"');
         expect(result).toContain('alt="test"');
         expect(result).toContain('class="rounded shadow"');
         expect(result).toContain('sizes="(max-width: 768px) 100vw, 50vw"');
@@ -132,5 +134,71 @@ describe('{% optimized_image %} tag parser', () => {
         expect(result).toContain('hero-300w.webp');
         // Warning should be logged to console in the backend, but tag rendering should succeed
         expect(result).toContain('<img src="/assets/images/hero-300w.webp" loading="lazy" />');
+    });
+
+    it('supports comma/colon attribute syntax and escapes special attribute characters', async () => {
+        const engine = new Liquid();
+        engine.plugin(imageTag({
+            formats: ['avif'],
+            widths: [600],
+            multipliers: [1],
+            presets: {
+                safe: [{ media: '(max-width: "600px")', width: 600, sizes: '100vw"bad' }]
+            }
+        }));
+
+        const basic = await engine.parseAndRender(`{% optimized_image "hero.jpg", alt: "Hero banner", loading: "eager" %}`);
+        expect(basic).toContain('alt="Hero banner"');
+        expect(basic).toContain('loading="eager"');
+        expect(basic).toContain('<img src="/assets/images/hero-600w.avif"');
+
+        const escaped = await engine.parseAndRender(`{% optimized_image "hero.jpg" preset="safe" loading='lazy"x' %}`);
+        expect(escaped).toContain('media="(max-width: &quot;600px&quot;)"');
+        expect(escaped).toContain('sizes="100vw&quot;bad"');
+        expect(escaped).toContain('loading="lazy&quot;x"');
+    });
+
+    it('registers preset fallback in ImageStore even when 1x is not in multipliers', async () => {
+        const store = new ImageStore();
+        const engine = new Liquid();
+        engine.plugin(imageTag({
+            formats: ['avif'],
+            multipliers: [2],
+            presets: {
+                hero: [{ media: 'default', width: 400, sizes: '100vw' }]
+            }
+        }, store));
+
+        const result = await engine.parseAndRender(`{% optimized_image "hero.jpg" preset="hero" %}`);
+        expect(result).toContain('<img src="/assets/images/hero-400w.avif"');
+        expect(store.getAll().some((r) => r.outputPath === '/assets/images/hero-400w.avif')).toBe(true);
+    });
+
+    it('avoids outputPath collisions for same basename in different directories or crop positions', async () => {
+        const store = new ImageStore();
+        const engine = new Liquid();
+        engine.plugin(imageTag({
+            formats: ['webp'],
+            widths: [400],
+            multipliers: [1],
+            presets: {
+                topCrop: [{ media: 'default', width: 400, sizes: '100vw', aspectRatio: '1:1', position: 'top' }],
+                bottomCrop: [{ media: 'default', width: 400, sizes: '100vw', aspectRatio: '1:1', position: 'bottom' }]
+            }
+        }, store));
+
+        const enHtml = await engine.parseAndRender(`{% optimized_image "en/hero.jpg" %}`);
+        const deHtml = await engine.parseAndRender(`{% optimized_image "de/hero.jpg" %}`);
+        const enSrc = enHtml.match(/<img src="([^"]+)"/)?.[1];
+        const deSrc = deHtml.match(/<img src="([^"]+)"/)?.[1];
+        expect(enSrc).toBeTruthy();
+        expect(deSrc).toBeTruthy();
+        expect(enSrc).not.toBe(deSrc);
+
+        const topHtml = await engine.parseAndRender(`{% optimized_image "en/hero.jpg" preset="topCrop" %}`);
+        const botHtml = await engine.parseAndRender(`{% optimized_image "en/hero.jpg" preset="bottomCrop" %}`);
+        const topSrc = topHtml.match(/<img src="([^"]+)"/)?.[1];
+        const botSrc = botHtml.match(/<img src="([^"]+)"/)?.[1];
+        expect(topSrc).not.toBe(botSrc);
     });
 });

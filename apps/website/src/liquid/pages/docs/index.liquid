@@ -68,17 +68,17 @@ priority: 0.9
 </section>
 
 <section id="config" class="docs-section">
-  <h2>{{ i18n.sections.config.title }}</h2>
+  <h2 id="config-heading">{{ i18n.sections.config.title }}</h2>
   <p>{{ i18n.sections.config.body }}</p>
 
   <div class="table-wrap">
-    <table class="docs-table">
+    <table class="docs-table" aria-labelledby="config-heading">
       <thead>
         <tr>
-          <th>{{ i18n.table.option }}</th>
-          <th>{{ i18n.table.type }}</th>
-          <th>{{ i18n.table.default }}</th>
-          <th>{{ i18n.table.description }}</th>
+          <th scope="col">{{ i18n.table.option }}</th>
+          <th scope="col">{{ i18n.table.type }}</th>
+          <th scope="col">{{ i18n.table.default }}</th>
+          <th scope="col">{{ i18n.table.description }}</th>
         </tr>
       </thead>
       <tbody>
@@ -88,6 +88,11 @@ priority: 0.9
         <tr><td><code>componentsDir</code></td><td><code>string</code></td><td><code>'src/liquid/components'</code></td><td>{{ i18n.sections.config.rows.componentsDir | escape }}</td></tr>
         <tr><td><code>layoutsDir</code></td><td><code>string</code></td><td><code>'src/liquid/layouts'</code></td><td>{{ i18n.sections.config.rows.layoutsDir | escape }}</td></tr>
         <tr><td><code>localesDir</code></td><td><code>string</code></td><td><code>'src/liquid/locales'</code></td><td>{{ i18n.sections.config.rows.localesDir | escape }}</td></tr>
+        <tr><td><code>iconsDir</code></td><td><code>string</code></td><td><code>'src/icons'</code></td><td>{{ i18n.sections.config.rows.iconsDir | escape }}</td></tr>
+        <tr><td><code>outputDir</code></td><td><code>string</code></td><td><code>'dist'</code></td><td>{{ i18n.sections.config.rows.outputDir | escape }}</td></tr>
+        <tr><td><code>globals</code></td><td><code>object</code></td><td><code>undefined</code></td><td>{{ i18n.sections.config.rows.globals | escape }}</td></tr>
+        <tr><td><code>llms</code></td><td><code>false | LlmsConfig</code></td><td><code>false</code></td><td>{{ i18n.sections.config.rows.llms | escape }}</td></tr>
+        <tr><td><code>ignoreRoutes</code></td><td><code>string[]</code></td><td><code>[]</code></td><td>{{ i18n.sections.config.rows.ignoreRoutes | escape }}</td></tr>
         <tr><td><code>strictLinks</code></td><td><code>boolean</code></td><td><code>false</code></td><td>{{ i18n.sections.config.rows.strictLinks | escape }}</td></tr>
         <tr><td><code>checkAnchors</code></td><td><code>boolean</code></td><td><code>true</code></td><td>{{ i18n.sections.config.rows.checkAnchors | escape }}</td></tr>
         <tr><td><code>warnDirectLinks</code></td><td><code>boolean</code></td><td><code>true</code></td><td>{{ i18n.sections.config.rows.warnDirectLinks | escape }}</td></tr>
@@ -140,16 +145,16 @@ aliases:
 </section>
 
 <section id="context" class="docs-section">
-  <h2>{{ i18n.sections.context.title }}</h2>
+  <h2 id="context-heading">{{ i18n.sections.context.title }}</h2>
   <p>{{ i18n.sections.context.body }}</p>
 
   <div class="table-wrap">
-    <table class="docs-table">
+    <table class="docs-table" aria-labelledby="context-heading">
       <thead>
         <tr>
-          <th>{{ i18n.table.variable }}</th>
-          <th>{{ i18n.table.type }}</th>
-          <th>{{ i18n.table.description }}</th>
+          <th scope="col">{{ i18n.table.variable }}</th>
+          <th scope="col">{{ i18n.table.type }}</th>
+          <th scope="col">{{ i18n.table.description }}</th>
         </tr>
       </thead>
       <tbody>
@@ -157,8 +162,10 @@ aliases:
         <tr><td><code>lang</code></td><td><code>string</code></td><td>{{ i18n.sections.context.rows.lang }}</td></tr>
         <tr><td><code>allLangs</code></td><td><code>string[]</code></td><td>{{ i18n.sections.context.rows.allLangs }}</td></tr>
         <tr><td><code>canonicalUrl</code></td><td><code>string</code></td><td>{{ i18n.sections.context.rows.canonicalUrl }}</td></tr>
+        <tr><td><code>xDefaultUrl</code></td><td><code>string</code></td><td>{{ i18n.sections.context.rows.xDefaultUrl }}</td></tr>
         <tr><td><code>alternateUrls</code></td><td><code>object</code></td><td>{{ i18n.sections.context.rows.alternateUrls }}</td></tr>
         <tr><td><code>alternatePaths</code></td><td><code>object</code></td><td>{{ i18n.sections.context.rows.alternatePaths }}</td></tr>
+        <tr><td><code>slug</code></td><td><code>string</code></td><td>{{ i18n.sections.context.rows.slug }}</td></tr>
         <tr><td><code>globals</code></td><td><code>object</code></td><td>{{ i18n.sections.context.rows.globals }}</td></tr>
         <tr><td><code>page</code></td><td><code>object</code></td><td>{{ i18n.sections.context.rows.page }}</td></tr>
       </tbody>

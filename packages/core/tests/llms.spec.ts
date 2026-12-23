@@ -138,6 +138,25 @@ describe("curated llms.txt", () => {
         await run({ ...config, llms: { template, include: [] } });
         expect((await read("dist/llms.txt")).trim()).toBe("# Studio\n\n> Studio für Webdesign.");
     });
+
+    it("uses frontmatter title/description and rejects templates anywhere inside outputDir", async () => {
+        await put(
+            "src/liquid/pages/fm-page.liquid",
+            "---\nidentifier: fm\ntitle: Frontmatter Title\ndescription: Frontmatter description.\n---\n<h1>FM</h1>"
+        );
+        await run({ ...config, llms: { template, include: ["fm"] } });
+        expect(await read("dist/llms.txt")).toContain(
+            "- [Frontmatter Title](https://example.com/en/fm-page/): Frontmatter description."
+        );
+        await expect(run({ ...config, llms: { template: "dist/nested/llms.liquid" } }))
+            .rejects.toThrow(/llms\.template outside outputDir/);
+    });
+
+    it("enforces strictLinks for unresolved page_url references inside llms.template", async () => {
+        await put(template, "# Site\n\n{{ 'does-not-exist' | page_url }}\n");
+        await expect(run({ ...config, strictLinks: true, llms: { template } }))
+            .rejects.toThrow(/strictLinks/);
+    });
 });
 
 describe("llms.txt in Vite", () => {

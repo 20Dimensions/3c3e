@@ -16,6 +16,7 @@ const BUILD_CONCURRENCY = 8;
 /** Build a configured Sharp pipeline for a given image request. */
 function buildSharpPipeline(srcPath: string, req: ImageRequest, quality: number) {
     return sharp(srcPath)
+        .rotate()
         .resize({
             width: req.width,
             height: req.height,
@@ -28,7 +29,17 @@ function buildSharpPipeline(srcPath: string, req: ImageRequest, quality: number)
 export function staticImagePlugin(userConfig: ImagePluginConfig = {}, providedStore?: ImageStore): Plugin {
     const config = { ...defaultConfig, ...userConfig };
     let viteConfig: ResolvedConfig;
+    let resolvedBaseDir = config.baseDir ? path.resolve(config.baseDir) : process.cwd();
     const store = providedStore || new ImageStore();
+    if (config.baseDir) {
+        store.setBaseDir(resolvedBaseDir);
+    }
+
+    const updateBaseDir = (root: string | undefined) => {
+        const viteRoot = root ? path.resolve(root) : process.cwd();
+        resolvedBaseDir = config.baseDir ? path.resolve(viteRoot, config.baseDir) : viteRoot;
+        store.setBaseDir(resolvedBaseDir);
+    };
 
     if (config.widths.some(w => w <= 0) || config.multipliers.some(m => m <= 0)) {
         console.warn("[vite-plugin-liquid-image] Warning: Configured widths or multipliers contain zero or negative values.");
@@ -44,8 +55,13 @@ export function staticImagePlugin(userConfig: ImagePluginConfig = {}, providedSt
         name: 'vite-plugin-liquid-image',
         enforce: 'pre',
 
+        config(userViteConfig) {
+            updateBaseDir(userViteConfig.root);
+        },
+
         configResolved(resolvedConfig) {
             viteConfig = resolvedConfig;
+            updateBaseDir(resolvedConfig.root);
         },
 
         // Hook into the Dev Server to generate & serve images on the fly!
@@ -64,11 +80,11 @@ export function staticImagePlugin(userConfig: ImagePluginConfig = {}, providedSt
                 }
 
                 try {
-                    const srcPath = path.resolve(viteConfig.root, imageReq.src);
+                    const srcPath = path.resolve(resolvedBaseDir, imageReq.src);
 
-                    // Security: ensure resolved path stays inside the project root
-                    const rootDir = path.resolve(viteConfig.root);
-                    if (!srcPath.startsWith(rootDir + path.sep) && srcPath !== rootDir) {
+                    // Security: ensure resolved path stays inside the configured baseDir
+                    const baseRoot = path.resolve(resolvedBaseDir);
+                    if (!srcPath.startsWith(baseRoot + path.sep) && srcPath !== baseRoot) {
                         console.warn('[vite-plugin-liquid-image] Blocked path traversal attempt:', imageReq.src);
                         return next();
                     }
@@ -86,7 +102,7 @@ export function staticImagePlugin(userConfig: ImagePluginConfig = {}, providedSt
                     if (cached && cached.mtimeMs === currentMtime && currentMtime > 0) {
                         const mime = imageReq.format === 'jpg' ? 'jpeg' : imageReq.format;
                         res.setHeader('Content-Type', `image/${mime}`);
-                        res.setHeader('Cache-Control', 'private, max-age=36000, immutable');
+                        res.setHeader('Cache-Control', 'no-cache');
                         res.end(cached.buffer);
                         return;
                     }
@@ -97,7 +113,7 @@ export function staticImagePlugin(userConfig: ImagePluginConfig = {}, providedSt
 
                     const mime = imageReq.format === 'jpg' ? 'jpeg' : imageReq.format;
                     res.setHeader('Content-Type', `image/${mime}`);
-                    res.setHeader('Cache-Control', 'private, max-age=36000, immutable');
+                    res.setHeader('Cache-Control', 'no-cache');
                     res.end(buffer);
                 } catch (err) {
                     console.error('[vite-plugin-liquid-image] Error processing dev image:', err);
@@ -112,17 +128,17 @@ export function staticImagePlugin(userConfig: ImagePluginConfig = {}, providedSt
             if (requests.length === 0) return;
 
             const outDir = path.resolve(viteConfig.root, viteConfig.build.outDir);
-            const rootDir = path.resolve(viteConfig.root);
+            const baseRoot = path.resolve(resolvedBaseDir);
 
             console.log(`\n🖼️  Optimizing ${requests.length} image variants...`);
 
             const dirPromises = new Map<string, Promise<string | undefined>>();
 
             const processImage = async (req: (typeof requests)[number]) => {
-                const srcPath = path.resolve(viteConfig.root, req.src);
+                const srcPath = path.resolve(resolvedBaseDir, req.src);
 
                 // Security: block path traversal in build too
-                if (!srcPath.startsWith(rootDir + path.sep) && srcPath !== rootDir) {
+                if (!srcPath.startsWith(baseRoot + path.sep) && srcPath !== baseRoot) {
                     console.warn('[vite-plugin-liquid-image] Skipped path traversal attempt:', req.src);
                     return;
                 }

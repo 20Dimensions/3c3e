@@ -18,6 +18,22 @@ export default defineConfig({
     liquidSitePlugin({
       domain: 'https://3c3e.de',
       defaultLanguage: 'en',
+      llms: {
+        template: 'src/liquid/llms.txt.liquid',
+        include: [
+          'home',
+          'docs-core',
+          'packages',
+          'docs-image',
+          'docs-podcast',
+          'compare',
+          'ai-guide',
+          'faq',
+          'showcase',
+          'license',
+          'about',
+        ],
+      },
       strictLinks: true,
       checkAnchors: true,
       warnDirectLinks: true,

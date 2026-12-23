@@ -88,12 +88,16 @@
     background: var(--bg-canvas);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-sm);
-    font-size: 0.9rem;
+    font-size: max(1rem, 1em);
     color: var(--ink-primary);
     resize: vertical;
 
     &::placeholder {
       color: var(--ink-muted);
+    }
+
+    &:user-invalid {
+      border-color: var(--danger-ink);
     }
 
     &:focus-visible {
@@ -126,11 +130,16 @@
   & .faq-checkbox {
     display: inline-flex;
     align-items: center;
+    min-block-size: 1.5rem;
     gap: 0.45rem;
     font-family: var(--font-mono);
     font-size: 0.8rem;
     color: var(--ink-secondary);
     cursor: pointer;
+
+    @media (pointer: coarse) {
+      min-block-size: 2.75rem;
+    }
 
     & input[type="checkbox"] {
       width: 1rem;

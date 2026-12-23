@@ -27,33 +27,42 @@ export function liquidIconTagPlugin(engine: Liquid) {
             let attrs = "";
             let className = "icon";
             let hasAriaHidden = false;
-            let hasTitle = false;
+            let hasAriaLabel = false;
+            let hasRole = false;
+            let titleText: string | undefined;
 
             for (let i = 1; i < parts.length; i++) {
-                const pair = parts[i].split(":");
-                if (pair.length === 2) {
-                    const key = pair[0].trim();
-                    const rawVal = await this.liquid.evalValue(pair[1].trim(), scope);
-                    const val = escapeHtml(String(rawVal));
+                const colonIdx = parts[i].indexOf(":");
+                if (colonIdx !== -1) {
+                    const key = parts[i].slice(0, colonIdx).trim();
+                    const rawVal = await this.liquid.evalValue(parts[i].slice(colonIdx + 1).trim(), scope);
+                    const strVal = String(rawVal);
 
                     if (key === "class") {
-                        className += ` ${val}`;
+                        className += ` ${strVal}`;
+                    } else if (key === "title") {
+                        titleText = escapeHtml(strVal);
                     } else {
-                        attrs += ` ${escapeHtml(key)}="${val}"`;
+                        attrs += ` ${escapeHtml(key)}="${escapeHtml(strVal)}"`;
                     }
 
                     if (key === "aria-hidden") hasAriaHidden = true;
-                    if (key === "title") hasTitle = true;
+                    if (key === "aria-label" || key === "aria-labelledby") hasAriaLabel = true;
+                    if (key === "role") hasRole = true;
                 }
             }
 
-
-            // Accessibility: hide the icon from screen readers if no title is provided and aria-hidden is not explicitly set
-            if (!hasAriaHidden && !hasTitle) {
+            // Accessibility: expose titled icons as labelled images with a child <title>,
+            // otherwise hide decorative icons from screen readers unless explicitly overridden.
+            if (titleText) {
+                if (!hasRole) attrs += ` role="img"`;
+                if (!hasAriaLabel) attrs += ` aria-label="${titleText}"`;
+            } else if (!hasAriaHidden && !hasAriaLabel) {
                 attrs += ` aria-hidden="true"`;
             }
 
-            return `<svg class="${escapeHtml(className)}"${attrs}><use xlink:href="/__spritemap.svg#sprite-${name}"></use></svg>`;
+            const titleEl = titleText ? `<title>${titleText}</title>` : "";
+            return `<svg class="${escapeHtml(className)}"${attrs}>${titleEl}<use xlink:href="/__spritemap.svg#sprite-${name}"></use></svg>`;
         }
     });
 }

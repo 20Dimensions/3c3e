@@ -1,11 +1,13 @@
+import { initInvokersFallback } from './invokers-fallback.js';
 import { initThemeToggle } from './theme-toggle.js';
-import { initTabsAndFilters } from './code-tabs.js';
+import { initTabs } from './code-tabs.js';
 import { initCopyButtons } from './copy-code.js';
 import { initNavigation } from './docs-nav.js';
 import { initForms } from './forms.js';
 
+initInvokersFallback();
 initThemeToggle();
-initTabsAndFilters();
+initTabs();
 initCopyButtons();
 initNavigation();
 initForms();

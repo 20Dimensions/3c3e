@@ -5,14 +5,27 @@
         <h2 id="guardrails-heading">{{ i18n.guardrails.heading }}</h2>
         <p>{{ i18n.guardrails.lead }}</p>
       </div>
-      <div class="filter-bar" role="group" aria-label="{{ i18n.guardrails.filter_label }}" data-guardrail-filters hidden>
-        {% assign categories = 'all,routing,seo,plugins' | split: ',' %}
-        {% for category in categories %}
-          <button type="button" class="filter-btn" aria-pressed="{{ forloop.first }}" data-filter="{{ category }}">{{ i18n.guardrails.filters[category] | escape }}</button>
-        {% endfor %}
-      </div>
+      <search>
+        <fieldset class="filter-bar">
+          <legend class="sr-only">{{ i18n.guardrails.filter_label | escape }}</legend>
+          {% assign categories = 'all,routing,seo,plugins' | split: ',' %}
+          {% for category in categories %}
+            <label class="filter-btn" for="guardrail-filter-{{ category }}">
+              <input
+                type="radio"
+                class="sr-only"
+                name="guardrail-filter"
+                id="guardrail-filter-{{ category }}"
+                value="{{ category }}"
+                {% if forloop.first %}checked{% endif %}
+              >
+              <span>{{ i18n.guardrails.filters[category] | escape }}</span>
+            </label>
+          {% endfor %}
+        </fieldset>
+      </search>
     </div>
-    <div class="guardrail-grid" data-guardrail-grid>
+    <div class="guardrail-grid">
       {% for rule in i18n.guardrails.rules %}
         <details class="guardrail-rule" data-category="{{ rule.category }}">
           <summary>

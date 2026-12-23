@@ -28,8 +28,10 @@
     user-select: text;
   }
 
-  & span { display: flex; }
-  & span:first-child, & .copy-icon-done { color: var(--accent-ink); }
+  & .install-prompt,
+  & .copy-icon-default,
+  & .copy-icon-done { display: flex; }
+  & .install-prompt, & .copy-icon-done { color: var(--accent-ink); }
   &:hover { color: var(--accent-ink); border-color: currentColor; }
   &:not(.is-copied) .copy-icon-done, &.is-copied .copy-icon-default { display: none; }
 }

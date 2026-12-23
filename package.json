@@ -3,7 +3,7 @@
     "private": true,
     "type": "module",
     "engines": {
-        "node": ">=20.0.0"
+        "node": ">=20.19.0"
     },
     "workspaces": [
         "packages/*",
@@ -17,7 +17,7 @@
         "build:starter": "npm run build -w @20dimensions/3c3e-starter",
         "test:packages": "node scripts/test-packages.mjs",
         "test": "npm run test -w @20dimensions/3c3e && npm run test -w @20dimensions/3c3e-image && npm run test -w @20dimensions/3c3e-podcast",
-        "lint": "eslint packages/*/src packages/*/tests apps/website/src/js",
+        "lint": "eslint packages/*/src packages/*/tests apps/website/src/js scripts/*.mjs apps/*/vite.config.js",
         "format": "prettier --write \"packages/*/src/**/*.{ts,js}\" \"apps/website/src/js/**/*.js\""
     },
     "devDependencies": {

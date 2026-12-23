@@ -44,7 +44,7 @@ export interface PodcastPluginConfig {
     author: string;
     /** BCP-47 / RSS language code, e.g. 'de-DE' or 'de' */
     language: string;
-    /** Copyright string, e.g. '© 2026 The Bodybuildertauben Crew' */
+    /** Copyright string, e.g. '© 2026 Example Podcast' */
     copyright?: string;
     /** Apple Podcasts owner contact */
     owner: PodcastOwner;
@@ -60,7 +60,7 @@ export interface PodcastPluginConfig {
     coverOutputPath?: string;
     /** Public path where the RSS feed is emitted. Default: '/feed.xml' */
     feedPath?: string;
-    /** Public base URL for hosted audio enclosures (e.g. 'https://audio.bodybuildertauben.de') */
+    /** Public base URL for hosted audio enclosures (e.g. 'https://audio.example-podcast.com') */
     audioBaseUrl: string;
     /** Optional local folder containing master audio files for dev streaming & auto-probing */
     localAudioDir?: string;

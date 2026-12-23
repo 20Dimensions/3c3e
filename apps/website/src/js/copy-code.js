@@ -1,31 +1,60 @@
+const resetTimers = new WeakMap();
+const lastAnnouncements = new WeakMap();
+
+function announce(live, message) {
+  if (!live || !message) return;
+  const previous = lastAnnouncements.get(live);
+  // Alternate trailing NBSP when repeating identical text so VoiceOver re-announces.
+  const next = previous === message ? `${message}\u00A0` : message;
+  lastAnnouncements.set(live, next);
+  live.textContent = next;
+}
+
 /**
- * Progressive clipboard copy buttons for code panels.
+ * Delegated Invoker Command handler for `command="--copy"`.
+ * `command` events do not bubble, so listen in the capture phase.
  */
 export function initCopyButtons() {
-  const buttons = document.querySelectorAll('[data-copy-target]');
-  for (const btn of buttons) {
-    btn.addEventListener('click', async () => {
-      const targetId = btn.getAttribute('data-copy-target');
-      const targetEl = targetId ? document.getElementById(targetId) : null;
-      if (!targetEl) return;
+  document.addEventListener(
+    'command',
+    async (event) => {
+      if (event.command !== '--copy') return;
+      const targetEl = event.target;
+      const btn = event.source;
+      if (!(targetEl instanceof Element) || !(btn instanceof Element)) return;
 
-      const text = (targetEl.value ?? targetEl.textContent).trim();
+      const raw = 'value' in targetEl ? targetEl.value : targetEl.textContent;
+      const text = String(raw ?? '').trim();
       if (!text) return;
+
+      const live = btn
+        .closest('.code-panel, .beta-install, .faq-form-actions')
+        ?.querySelector('[data-copy-live]');
+
+      const existingTimer = resetTimers.get(btn);
+      if (existingTimer) window.clearTimeout(existingTimer);
 
       try {
         await navigator.clipboard.writeText(text);
         btn.classList.add('is-copied');
-        const live = btn.closest('.code-panel, .beta-install, .faq-form-actions')?.querySelector('[data-copy-live]');
-        if (live) live.textContent = live.dataset.copyLive;
+        announce(live, live?.dataset.copyLive);
 
-        window.setTimeout(() => {
+        const timer = window.setTimeout(() => {
           btn.classList.remove('is-copied');
           if (live) live.textContent = '';
+          resetTimers.delete(btn);
         }, 1600);
+        resetTimers.set(btn, timer);
       } catch {
-        if (targetEl.select) targetEl.select();
-        else window.getSelection()?.selectAllChildren(targetEl);
+        btn.classList.remove('is-copied');
+        if (targetEl instanceof HTMLTextAreaElement || targetEl instanceof HTMLInputElement) {
+          targetEl.select();
+        } else {
+          window.getSelection()?.selectAllChildren(targetEl);
+        }
+        announce(live, live?.dataset.copyFailed);
       }
-    });
-  }
+    },
+    true
+  );
 }

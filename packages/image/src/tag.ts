@@ -1,6 +1,7 @@
 import { Liquid, TagToken, Context, Emitter } from "liquidjs";
 import { ImagePluginConfig, defaultConfig } from "./config.js";
 import { ImageStore, ImageRequest } from "./store.js";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import fs from "node:fs";
 import sharp from "sharp";
@@ -32,11 +33,65 @@ function calculateHeight(width: number, aspectRatio: string): number | undefined
     return Math.round((width * h) / w);
 }
 
-/** Pick the best non-modern format for the fallback <img> tag. */
-function pickFallbackFormat(formats: string[]): string {
-    if (formats.includes('jpg')) return 'jpg';
-    if (formats.includes('png')) return 'png';
-    return 'webp';
+/** Map a source file extension to a supported concrete output format. */
+function resolveOriginalFormat(ext: string): ImageRequest["format"] {
+    const lower = ext.toLowerCase();
+    if (lower === ".png") return "png";
+    if (lower === ".webp") return "webp";
+    if (lower === ".avif") return "avif";
+    return "jpg";
+}
+
+/** Resolve configured formats (expanding 'original') and deduplicate preserving order. */
+function resolveFormats(
+    formats: NonNullable<ImagePluginConfig["formats"]>,
+    ext: string
+): ImageRequest["format"][] {
+    const seen = new Set<ImageRequest["format"]>();
+    const out: ImageRequest["format"][] = [];
+    for (const format of formats) {
+        const concrete: ImageRequest["format"] =
+            format === "original" ? resolveOriginalFormat(ext) : format;
+        if (!seen.has(concrete)) {
+            seen.add(concrete);
+            out.push(concrete);
+        }
+    }
+    return out.length > 0 ? out : ["webp"];
+}
+
+/** Pick the best fallback format strictly from the formats actually being generated. */
+function pickFallbackFormat(resolvedFormats: ImageRequest["format"][]): ImageRequest["format"] {
+    if (resolvedFormats.includes("jpg")) return "jpg";
+    if (resolvedFormats.includes("png")) return "png";
+    if (resolvedFormats.includes("webp")) return "webp";
+    return resolvedFormats[resolvedFormats.length - 1] ?? "webp";
+}
+
+/**
+ * Build a collision-safe output filename.
+ * Root-level files with default crop keep clean `<name>-<w>w.<ext>` names;
+ * nested paths or non-default crop positions get a deterministic 8-char hash prefix.
+ */
+function buildVariantFilename(
+    basename: string,
+    normalizedSrc: string,
+    dirPart: string,
+    width: number,
+    height: number | undefined,
+    position: string | undefined,
+    format: ImageRequest["format"]
+): string {
+    const needsHash = Boolean(dirPart) || (Boolean(position) && position !== "center");
+    const sizePart = height ? `${width}w-${height}h` : `${width}w`;
+    if (needsHash) {
+        const hash = createHash("sha256")
+            .update(`${normalizedSrc}|${position || ""}`)
+            .digest("hex")
+            .slice(0, 8);
+        return `${hash}-${basename}-${sizePart}.${format}`;
+    }
+    return `${basename}-${sizePart}.${format}`;
 }
 
 /** Safely parse an integer, returning undefined for NaN / non-numeric. */
@@ -97,8 +152,11 @@ export function imageTag(config: ImagePluginConfig = {}, providedStore?: ImageSt
                     remaining = argsString.slice(quotedMatch[0].length).trim();
                 } else {
                     // Unquoted positional: could be a variable, a path, or a Liquid expression.
-                    // Find the boundary: the first key=value pattern marks where attributes begin.
-                    const attrStart = argsString.search(/(?:^|\s)[a-zA-Z_][a-zA-Z0-9_-]*=(?:"|'|[^\s])/);
+                    // Match `key=value` or comma-preceded `, key: value` (so Liquid filters like
+                    // `filename | append: "-hero"` are not mistaken for attributes).
+                    const attrStart = argsString.search(
+                        /(?:(?:^|\s)[a-zA-Z_][a-zA-Z0-9_-]*=(?:"|'|[^\s])|,\s*[a-zA-Z_][a-zA-Z0-9_-]*\s*:\s*(?:"|'|[^\s,]))/
+                    );
 
                     if (attrStart > 0) {
                         self.src = argsString.slice(0, attrStart).trim();
@@ -117,10 +175,11 @@ export function imageTag(config: ImagePluginConfig = {}, providedStore?: ImageSt
                     }
                 }
 
-                // 2. Parse key=value attributes from the remaining string
+                // 2. Parse key=value and comma/space-separated key: value attributes from remaining
                 if (remaining) {
-                    const attrRegex = /([a-zA-Z_][a-zA-Z0-9_-]*)=(?:"([^"\\]*)"|'([^'\\]*)'|([^\s'"{}]+))/g;
+                    const attrRegex = /,?\s*([a-zA-Z_][a-zA-Z0-9_-]*)\s*[:=]\s*(?:"([^"\\]*)"|'([^'\\]*)'|([^\s,'"{}]+))/g;
                     let match;
+                    let consumed = "";
 
                     while ((match = attrRegex.exec(remaining)) !== null) {
                         const key = match[1];
@@ -129,6 +188,15 @@ export function imageTag(config: ImagePluginConfig = {}, providedStore?: ImageSt
 
                         self.attributes[key] = val;
                         if (isUnquoted) self.unquotedKeys.add(key);
+                        consumed += match[0];
+                    }
+
+                    const cleanedRemaining = remaining.replace(/[\s,]+/g, "");
+                    const cleanedConsumed = consumed.replace(/[\s,]+/g, "");
+                    if (cleanedRemaining && cleanedRemaining !== cleanedConsumed) {
+                        console.warn(
+                            `[vite-plugin-liquid-image] Could not parse attributes in {% ${finalConfig.tagName} %}: "${remaining}"`
+                        );
                     }
                 }
 
@@ -196,9 +264,13 @@ export function imageTag(config: ImagePluginConfig = {}, providedStore?: ImageSt
 
                 const presetName = attributes.preset;
 
-                // Security: validate src stays within baseDir
-                const fullPath = path.resolve(finalConfig.baseDir, src);
-                const resolvedBase = path.resolve(finalConfig.baseDir);
+                // Security: resolve against the shared Vite/plugin baseDir and block traversal.
+                // staticImagePlugin already resolves config.baseDir relative to viteConfig.root on the store.
+                const activeBaseDir =
+                    store.getBaseDir() ||
+                    (config.baseDir ? path.resolve(process.cwd(), config.baseDir) : process.cwd());
+                const fullPath = path.resolve(activeBaseDir, src);
+                const resolvedBase = path.resolve(activeBaseDir);
                 if (!fullPath.startsWith(resolvedBase + path.sep) && fullPath !== resolvedBase) {
                     throw new Error(
                         `[vite-plugin-liquid-image] Path traversal detected in src: "${src}"`
@@ -214,7 +286,10 @@ export function imageTag(config: ImagePluginConfig = {}, providedStore?: ImageSt
                         if (!dims) {
                             const metadata = await sharp(fullPath).metadata();
                             if (metadata.width && metadata.height) {
-                                dims = { width: metadata.width, height: metadata.height };
+                                const swapped = metadata.orientation !== undefined && metadata.orientation >= 5;
+                                dims = swapped
+                                    ? { width: metadata.height, height: metadata.width }
+                                    : { width: metadata.width, height: metadata.height };
                                 dimensionCache.set(fullPath, dims);
                             }
                         }
@@ -231,9 +306,12 @@ export function imageTag(config: ImagePluginConfig = {}, providedStore?: ImageSt
                     .map(([key, value]) => `${escapeHtml(key)}="${escapeHtml(value)}"`)
                     .join(" ");
 
-                const loading = attributes.loading || finalConfig.defaultLoading;
-                const parsedPath = path.parse(src);
+                const loading = escapeHtml(attributes.loading || finalConfig.defaultLoading);
+                const normalizedSrc = src.replace(/\\/g, "/");
+                const parsedPath = path.posix.parse(normalizedSrc);
                 const basename = parsedPath.name;
+                const dirPart = parsedPath.dir === "." ? "" : parsedPath.dir;
+                const resolvedFormats = resolveFormats(finalConfig.formats, parsedPath.ext);
 
                 // Manual width/height from tag attributes — safely parsed with NaN guard
                 const manualWidth = safeParseInt(attributes.width);
@@ -245,11 +323,9 @@ export function imageTag(config: ImagePluginConfig = {}, providedStore?: ImageSt
                     const breakpoints = finalConfig.presets[presetName];
 
                     for (const breakpoint of breakpoints) {
-                        const bpSizes = breakpoint.sizes || '100vw';
+                        const bpSizes = escapeHtml(breakpoint.sizes || '100vw');
 
-                        for (const format of finalConfig.formats) {
-                            if (format === "original") continue;
-
+                        for (const format of resolvedFormats) {
                             const srcset = finalConfig.multipliers
                                 .map((m) => {
                                     const w = breakpoint.width * m;
@@ -260,9 +336,15 @@ export function imageTag(config: ImagePluginConfig = {}, providedStore?: ImageSt
                                         // Smart fallback: maintain original image aspect ratio
                                         h = Math.round(w * (nativeDims.height / nativeDims.width));
                                     }
-                                    const filename = h
-                                        ? `${basename}-${w}w-${h}h.${format}`
-                                        : `${basename}-${w}w.${format}`;
+                                    const filename = buildVariantFilename(
+                                        basename,
+                                        normalizedSrc,
+                                        dirPart,
+                                        w,
+                                        h,
+                                        breakpoint.position,
+                                        format
+                                    );
                                     const outputPath = `/${finalConfig.outDir}/${filename}`;
 
                                     store.add({
@@ -270,7 +352,7 @@ export function imageTag(config: ImagePluginConfig = {}, providedStore?: ImageSt
                                         width: w,
                                         height: h,
                                         position: breakpoint.position,
-                                        format: format as ImageRequest["format"],
+                                        format,
                                         outputPath,
                                     });
 
@@ -280,17 +362,17 @@ export function imageTag(config: ImagePluginConfig = {}, providedStore?: ImageSt
 
                             const mimeType = format === "jpg" ? "jpeg" : format;
                             const mediaAttr = breakpoint.media !== "default"
-                                ? ` media="${breakpoint.media}"`
+                                ? ` media="${escapeHtml(breakpoint.media)}"`
                                 : "";
                             html += `  <source type="image/${mimeType}"${mediaAttr} srcset="${srcset}" sizes="${bpSizes}">\n`;
                         }
                     }
 
-                    // Fallback <img> — use the 'default' breakpoint or last one
+                    // Fallback <img> — use the 'default' breakpoint or last one, and always register in store
                     const defaultBreakpoint =
                         breakpoints.find((b) => b.media === "default") ||
                         breakpoints[breakpoints.length - 1];
-                    const fallbackFormat = pickFallbackFormat(finalConfig.formats);
+                    const fallbackFormat = pickFallbackFormat(resolvedFormats);
 
                     // Derive preset height from aspectRatio or original image ratio
                     const presetW = defaultBreakpoint.width;
@@ -306,10 +388,24 @@ export function imageTag(config: ImagePluginConfig = {}, providedStore?: ImageSt
                     const finalH = manualHeight ?? presetH;
                     const dimStr = finalW && finalH ? `width="${finalW}" height="${finalH}"` : "";
 
-                    const fallbackFilename = presetH
-                        ? `${basename}-${presetW}w-${presetH}h.${fallbackFormat}`
-                        : `${basename}-${presetW}w.${fallbackFormat}`;
+                    const fallbackFilename = buildVariantFilename(
+                        basename,
+                        normalizedSrc,
+                        dirPart,
+                        presetW,
+                        presetH,
+                        defaultBreakpoint.position,
+                        fallbackFormat
+                    );
                     const fallbackSrc = `/${finalConfig.outDir}/${fallbackFilename}`;
+                    store.add({
+                        src,
+                        width: presetW,
+                        height: presetH,
+                        position: defaultBreakpoint.position,
+                        format: fallbackFormat,
+                        outputPath: fallbackSrc,
+                    });
 
                     const parts = [
                         `src="${fallbackSrc}"`,
@@ -338,18 +434,24 @@ export function imageTag(config: ImagePluginConfig = {}, providedStore?: ImageSt
                     }
                     const sortedWidths = Array.from(targetWidths).sort((a, b) => a - b);
 
-                    for (const format of finalConfig.formats) {
-                        if (format === "original") continue;
-
+                    for (const format of resolvedFormats) {
                         const srcset = sortedWidths
                             .map((w) => {
-                                const filename = `${basename}-${w}w.${format}`;
+                                const filename = buildVariantFilename(
+                                    basename,
+                                    normalizedSrc,
+                                    dirPart,
+                                    w,
+                                    undefined,
+                                    undefined,
+                                    format
+                                );
                                 const outputPath = `/${finalConfig.outDir}/${filename}`;
 
                                 store.add({
                                     src,
                                     width: w,
-                                    format: format as ImageRequest["format"],
+                                    format,
                                     outputPath,
                                 });
 
@@ -392,16 +494,31 @@ export function imageTag(config: ImagePluginConfig = {}, providedStore?: ImageSt
                     }
 
                     // Standard Mode Fallback <img>: use the largest generated optimized image
+                    // (no sizes attr on <img> because <img> itself has no srcset; <source> carries sizes).
                     const fallbackW = sortedWidths[sortedWidths.length - 1] ?? 1200;
-                    const fallbackFormat = pickFallbackFormat(finalConfig.formats);
-                    const fallbackSrc = `/${finalConfig.outDir}/${basename}-${fallbackW}w.${fallbackFormat}`;
+                    const fallbackFormat = pickFallbackFormat(resolvedFormats);
+                    const fallbackFilename = buildVariantFilename(
+                        basename,
+                        normalizedSrc,
+                        dirPart,
+                        fallbackW,
+                        undefined,
+                        undefined,
+                        fallbackFormat
+                    );
+                    const fallbackSrc = `/${finalConfig.outDir}/${fallbackFilename}`;
+                    store.add({
+                        src,
+                        width: fallbackW,
+                        format: fallbackFormat,
+                        outputPath: fallbackSrc,
+                    });
 
                     const parts = [
                         `src="${fallbackSrc}"`,
                         extraAttributes,
                         dimStr,
                         `loading="${loading}"`,
-                        `sizes="${sizes}"`,
                     ]
                         .filter(Boolean)
                         .join(" ");

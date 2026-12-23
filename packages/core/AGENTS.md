@@ -198,16 +198,16 @@ Sites using `@20dimensions/3c3e-image` generate optimized modern formats (WebP, 
 
 ```liquid
 <!-- Basic usage with lazy loading -->
-{% optimized_image "src/images/hero.jpg", alt: "Hero banner", loading: "lazy" %}
+{% optimized_image "src/images/hero.jpg" alt="Hero banner" loading="lazy" %}
 
 <!-- With specific preset and dimensions -->
-{% optimized_image "src/images/team/ceo.png", alt: "CEO portrait", preset: "avatar", class: "rounded-full" %}
+{% optimized_image "src/images/team/ceo.png" alt="CEO portrait" preset="avatar" class="rounded-full" %}
 ```
 
 ### Rules for AI:
 1. **Never use plain `<img>` tags for local content/hero images** — always use `{% optimized_image %}`.
-2. Always provide an explicit, meaningful `alt` attribute (or `alt: ""` for purely decorative images).
-3. Use `loading: "eager"` and `fetchpriority: "high"` for above-the-fold hero images (LCP optimization), and `loading: "lazy"` for all other images.
+2. Always provide an explicit, meaningful `alt` attribute (or `alt=""` for purely decorative images).
+3. Use `loading="eager"` and `fetchpriority="high"` for above-the-fold hero images (LCP optimization), and `loading="lazy"` for all other images.
 
 ---
 
@@ -272,6 +272,7 @@ Every `.liquid` template and layout receives these variables:
 | `allLangs` | `string[]` | Array of all configured language codes |
 | `globals` | `object` | Global variables from `vite.config.js` (`{{ globals.key }}`) |
 | `canonicalUrl` | `string` | Full canonical URL including localized translated slug |
+| `xDefaultUrl` | `string` | Full URL for `hreflang="x-default"` (root domain for homepage, default-language URL for subpages) |
 | `alternateUrls` | `object` | Map of `{ [lang]: fullUrl }` for hreflang alternates |
 | `alternatePaths` | `object` | Map of `{ [lang]: relativePath }` for language switchers |
 | `slug` | `string` | Localized slug for current page (empty for root index) |

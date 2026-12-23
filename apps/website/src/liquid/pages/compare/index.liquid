@@ -65,7 +65,7 @@ priority: 0.85
     <div class="compare-two-col">
       <article class="compare-card">
         <h3>{{ i18n.cms.classic_title | escape }}</h3>
-        <ul class="compare-list">
+        <ul class="compare-list" role="list">
           {% for item in i18n.cms.classic_points %}
             <li>{{ item | escape }}</li>
           {% endfor %}
@@ -74,7 +74,7 @@ priority: 0.85
 
       <article class="compare-card compare-card--accent">
         <h3>{{ i18n.cms.c3e_title | escape }}</h3>
-        <ul class="compare-list">
+        <ul class="compare-list" role="list">
           {% for item in i18n.cms.c3e_points %}
             <li>{{ item | escape }}</li>
           {% endfor %}
@@ -112,7 +112,7 @@ priority: 0.85
     <div class="not-for-box">
       <h2 id="compare-not-for-heading">{{ i18n.not_for.heading | escape }}</h2>
       <p>{{ i18n.not_for.lead | escape }}</p>
-      <ul class="compare-list">
+      <ul class="compare-list" role="list">
         {% for item in i18n.not_for.items %}
           <li>{{ item | escape }}</li>
         {% endfor %}
