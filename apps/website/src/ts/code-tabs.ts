@@ -1,4 +1,4 @@
-function activateTab(tabs, nextTab) {
+function activateTab(tabs: HTMLElement[], nextTab: HTMLElement): void {
   for (const tab of tabs) {
     const isActive = tab === nextTab;
     tab.setAttribute('aria-selected', String(isActive));
@@ -28,15 +28,15 @@ function activateTab(tabs, nextTab) {
  * Initializes accessible tab panels with `hidden="until-found"` find-in-page support.
  * Guardrail category filtering is handled purely with CSS `:has()` and native radio inputs.
  */
-export function initTabs() {
+export function initTabs(): void {
   const roots = document.querySelectorAll('[data-tabs-root]');
   for (const root of roots) {
-    const tabs = [...root.querySelectorAll('[role="tab"]')];
+    const tabs = [...root.querySelectorAll<HTMLElement>('[role="tab"]')];
     if (tabs.length === 0) continue;
 
     for (const tab of tabs) {
       tab.addEventListener('click', () => activateTab(tabs, tab));
-      tab.addEventListener('keydown', (event) => {
+      tab.addEventListener('keydown', (event: KeyboardEvent) => {
         const index = tabs.indexOf(tab);
         let nextIndex = -1;
         if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;

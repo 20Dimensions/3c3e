@@ -1,7 +1,9 @@
-const resetTimers = new WeakMap();
-const lastAnnouncements = new WeakMap();
+import { isInvokerCommandEvent } from './invokers-fallback';
 
-function announce(live, message) {
+const resetTimers = new WeakMap<Element, number>();
+const lastAnnouncements = new WeakMap<HTMLElement, string>();
+
+function announce(live: HTMLElement | null, message: string | undefined): void {
   if (!live || !message) return;
   const previous = lastAnnouncements.get(live);
   // Alternate trailing NBSP when repeating identical text so VoiceOver re-announces.
@@ -14,22 +16,26 @@ function announce(live, message) {
  * Delegated Invoker Command handler for `command="--copy"`.
  * `command` events do not bubble, so listen in the capture phase.
  */
-export function initCopyButtons() {
+export function initCopyButtons(): void {
   document.addEventListener(
     'command',
-    async (event) => {
-      if (event.command !== '--copy') return;
+    async (event: Event) => {
+      if (!isInvokerCommandEvent(event) || event.command !== '--copy') return;
       const targetEl = event.target;
       const btn = event.source;
       if (!(targetEl instanceof Element) || !(btn instanceof Element)) return;
 
-      const raw = 'value' in targetEl ? targetEl.value : targetEl.textContent;
+      const raw =
+        targetEl instanceof HTMLTextAreaElement || targetEl instanceof HTMLInputElement
+          ? targetEl.value
+          : targetEl.textContent;
       const text = String(raw ?? '').trim();
       if (!text) return;
 
-      const live = btn
-        .closest('.code-panel, .beta-install, .faq-form-actions')
-        ?.querySelector('[data-copy-live]');
+      const live =
+        btn
+          .closest('.code-panel, .beta-install, .faq-form-actions')
+          ?.querySelector<HTMLElement>('[data-copy-live]') ?? null;
 
       const existingTimer = resetTimers.get(btn);
       if (existingTimer) window.clearTimeout(existingTimer);
@@ -55,6 +61,6 @@ export function initCopyButtons() {
         announce(live, live?.dataset.copyFailed);
       }
     },
-    true
+    true,
   );
 }
