@@ -64,7 +64,7 @@ my-site/
       components/
         hero.liquid             ← partials via {% render 'hero' %}
       layouts/
-        default.liquid          ← HTML shell, receives {{ content }}
+        default.liquid          ← HTML shell, receives {% block content %}
       locales/
         en.json                 ← Global translations
         de.json

@@ -1,6 +1,6 @@
 import { createReadStream, existsSync } from "node:fs";
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
-import { dirname, extname, join, resolve } from "node:path";
+import { dirname, extname, join, resolve, sep } from "node:path";
 import type { Plugin, ResolvedConfig, ViteDevServer } from "vite";
 import { generateChaptersJson, generatePodcastRss } from "./rss.js";
 import { inferAudioMimeType, type PodcastStore } from "./store.js";
@@ -88,8 +88,8 @@ export function podcastVitePlugin(config: PodcastPluginConfig, store: PodcastSto
                     const audioDir = resolve(rootDir, config.localAudioDir);
                     const absAudio = resolve(audioDir, filename);
 
-                    // Security: prevent directory traversal
-                    if (!absAudio.startsWith(audioDir + "/") && absAudio !== audioDir) {
+                    // Security: prevent directory traversal and reject requesting the directory itself
+                    if (!absAudio.startsWith(audioDir + sep)) {
                         res.statusCode = 403;
                         res.end("Forbidden");
                         return;
@@ -100,6 +100,9 @@ export function podcastVitePlugin(config: PodcastPluginConfig, store: PodcastSto
                     }
 
                     const fileStat = await stat(absAudio);
+                    if (!fileStat.isFile()) {
+                        return next();
+                    }
                     const totalSize = fileStat.size;
                     const contentType = inferAudioMimeType(filename);
                     const rangeHeader = req.headers.range;
@@ -109,11 +112,35 @@ export function podcastVitePlugin(config: PodcastPluginConfig, store: PodcastSto
                     res.setHeader("Cache-Control", "no-store");
 
                     if (rangeHeader && rangeHeader.startsWith("bytes=")) {
-                        const [startStr, endStr] = rangeHeader.replace(/^bytes=/, "").split("-");
-                        const start = startStr ? Number.parseInt(startStr, 10) : 0;
-                        const end = endStr
-                            ? Math.min(Number.parseInt(endStr, 10), totalSize - 1)
-                            : totalSize - 1;
+                        if (totalSize === 0) {
+                            res.statusCode = 416;
+                            res.setHeader("Content-Range", `bytes */0`);
+                            res.end();
+                            return;
+                        }
+
+                        const firstRange = rangeHeader.replace(/^bytes=/, "").split(",")[0]?.trim() ?? "";
+                        const [startStr, endStr] = firstRange.split("-");
+                        let start: number;
+                        let end: number;
+
+                        if (startStr === "" && endStr) {
+                            // RFC 9110 suffix-byte-range-spec: bytes=-N serves the last N bytes
+                            const suffixLength = Number.parseInt(endStr, 10);
+                            if (Number.isNaN(suffixLength) || suffixLength <= 0) {
+                                res.statusCode = 416;
+                                res.setHeader("Content-Range", `bytes */${totalSize}`);
+                                res.end();
+                                return;
+                            }
+                            start = Math.max(0, totalSize - suffixLength);
+                            end = totalSize - 1;
+                        } else {
+                            start = Number.parseInt(startStr, 10);
+                            end = endStr
+                                ? Math.min(Number.parseInt(endStr, 10), totalSize - 1)
+                                : totalSize - 1;
+                        }
 
                         if (
                             Number.isNaN(start) ||

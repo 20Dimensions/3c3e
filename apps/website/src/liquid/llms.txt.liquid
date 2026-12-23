@@ -1,0 +1,20 @@
+# 3c3e (https://3c3e.de)
+
+> A static site generator for building complex multilingual sites with AI coding agents, Liquid and Vite. Core includes AGENTS.md with project conventions and checks links, anchors and metadata at build time.
+
+3c3e (`0x3C 0x3E`, ASCII for `<>`) is developed by 20Dimensions. Copyright 2026 Christopher Adels. Source available under the 3c3e Public Beta License 1.0. Free for personal non-commercial projects, individual portfolios, learning and internal evaluation. Client work, production use by organisations and other commercial use require prior permission from Christopher Adels.
+
+Install Core with `npm install -D @20dimensions/3c3e@beta vite`. Use the `beta` tag for each optional plugin as well. See the [license and permission requests](https://3c3e.de{{ 'license' | page_url: 'en' }}) or [Lizenz und Projektanfrage](https://3c3e.de{{ 'license' | page_url: 'de' }}).
+
+## Packages
+
+- `@20dimensions/3c3e` (`v{{ globals.versions.core }}`): File-based i18n routing, colocated `{lang}.json` localized slugs, `page_url` internal linking, SVG spritemaps (`{% raw %}{% icon %}{% endraw %}`), Git-based `sitemap.xml`, Cloudflare `_worker.js` redirects, curated `/llms.txt`, and build checks.
+- `@20dimensions/3c3e-image` (`v{{ globals.versions.image }}`): Sharp-powered `{% raw %}{% optimized_image %}{% endraw %}` Liquid tag for responsive AVIF/WebP `<picture>` elements, art-direction presets, intrinsic CLS dimensions, and `unoptimized-image` build warnings.
+- `@20dimensions/3c3e-podcast` (`v{{ globals.versions.podcast }}`): Spec-compliant RSS 2.0 + Apple Podcasts + Podcasting 2.0 `/feed.xml` generator, HTTP 206 local dev audio streaming, Schema.org JSON-LD filters, schema guardrails, and `3c3e-podcast new | probe | validate` CLI.
+
+{{ llms.sections }}
+
+## Source & Packages
+
+- GitHub: {{ globals.repoUrl }}
+- Usage rights: {{ globals.repoUrl }}/blob/main/LICENSE

@@ -8,6 +8,17 @@ import type { StaticSiteConfig } from "../../types.js";
 const filename = "__spritemap.svg";
 const svgNS = "http://www.w3.org/2000/svg";
 
+const PRESENTATION_ATTRS = [
+    "fill",
+    "stroke",
+    "stroke-width",
+    "stroke-linecap",
+    "stroke-linejoin",
+    "fill-rule",
+    "clip-rule",
+    "opacity",
+] as const;
+
 function symbol(name: string, source: string): string {
     const doc = new DOMParser({
         onError(_level, message) { throw new Error(`${name}.svg: ${message}`); },
@@ -22,6 +33,10 @@ function symbol(name: string, source: string): string {
     const height = Number(svg.getAttribute("height"));
     const viewBox = svg.getAttribute("viewBox") || (width && height ? `0 0 ${width} ${height}` : "");
     if (viewBox) result.setAttribute("viewBox", viewBox);
+    for (const attr of PRESENTATION_ATTRS) {
+        const value = svg.getAttribute(attr);
+        if (value) result.setAttribute(attr, value);
+    }
 
     // Keep references to gradients, masks and clip paths local to each symbol.
     for (const element of Array.from(svg.getElementsByTagName("*"))) {

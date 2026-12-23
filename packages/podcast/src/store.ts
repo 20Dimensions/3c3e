@@ -1,6 +1,6 @@
 import { stat } from "node:fs/promises";
 import { existsSync } from "node:fs";
-import { extname, resolve } from "node:path";
+import { extname, resolve, sep } from "node:path";
 import { parseFile } from "music-metadata";
 import type {
     PodcastEpisode,
@@ -127,7 +127,7 @@ export class PodcastStore {
 
         const audioDir = resolve(this.rootDir, this.config.localAudioDir);
         const absPath = resolve(audioDir, audioFile);
-        if (!absPath.startsWith(audioDir + "/") && absPath !== audioDir) {
+        if (!absPath.startsWith(audioDir + sep)) {
             return undefined;
         }
         if (!existsSync(absPath)) return undefined;
@@ -227,10 +227,13 @@ export class PodcastStore {
 
             const slug = page.slugs?.[this.defaultLanguage] || page.canonicalSlug;
             const chapters = Array.isArray(rawEpisode.chapters) ? rawEpisode.chapters : undefined;
+            const guidStem =
+                typeof rawEpisode.guid === "string" && rawEpisode.guid.trim()
+                    ? rawEpisode.guid.trim().replace(/[^a-zA-Z0-9_-]+/g, "-")
+                    : "";
+            const chaptersStem = guidStem || slug.split("/").pop() || "episode";
             const chaptersPath =
-                chapters && chapters.length > 0
-                    ? `/chapters/${slug.split("/").pop() || rawEpisode.guid || "episode"}.json`
-                    : undefined;
+                chapters && chapters.length > 0 ? `/chapters/${chaptersStem}.json` : undefined;
 
             collected.push({
                 guid: typeof rawEpisode.guid === "string" ? rawEpisode.guid.trim() : "",

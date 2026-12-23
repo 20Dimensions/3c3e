@@ -18,9 +18,13 @@
   --radius-sm: 4px;
   --radius-md: 5px;
   --radius-lg: 6px;
-  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --text-xs: 0.78rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
 
   --container-max: 80rem;
   --container-pad: clamp(1.25rem, 6vw, 4rem);

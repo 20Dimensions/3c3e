@@ -199,3 +199,64 @@ describe("injectGeneratorMeta", () => {
         expect(injectGeneratorMeta(fragment, true)).toBe(fragment);
     });
 });
+
+describe("engine, icon, and block extraction regressions", () => {
+    it("isolates distinct anonymous plugin closures in getLiquidEngine", async () => {
+        const { getLiquidEngine } = await import("../src/build/engine.js");
+        const pluginA = () => function (this: { registerFilter: (n: string, fn: () => string) => void }) {
+            this.registerFilter("who", () => "A");
+        };
+        const pluginB = () => function (this: { registerFilter: (n: string, fn: () => string) => void }) {
+            this.registerFilter("who", () => "B");
+        };
+        const engineA = getLiquidEngine("/tmp/l-a", "/tmp/c-a", [pluginA()]);
+        const engineB = getLiquidEngine("/tmp/l-a", "/tmp/c-a", [pluginB()]);
+        expect(await engineA.parseAndRender("{{ 'x' | who }}")).toBe("A");
+        expect(await engineB.parseAndRender("{{ 'x' | who }}")).toBe("B");
+    });
+
+    it("renders accessible titled {% icon %} with single-escaped class", async () => {
+        const { Liquid } = await import("liquidjs");
+        const { liquidIconTagPlugin } = await import("../src/build/tags/icon.js");
+        const engine = new Liquid();
+        liquidIconTagPlugin(engine);
+        const out = await engine.parseAndRender(`{% icon 'search', title: 'Find & Filter', class: 'a&b' %}`);
+        expect(out).toContain('class="icon a&amp;b"');
+        expect(out).not.toContain('a&amp;amp;b');
+        expect(out).toContain('role="img"');
+        expect(out).toContain('aria-label="Find &amp; Filter"');
+        expect(out).toContain('<title>Find &amp; Filter</title>');
+        expect(out).not.toContain('aria-hidden="true"');
+        expect(out).not.toContain(' title="');
+    });
+
+    it("preserves {% block %} inside {% raw %} when rendering pages", async () => {
+        const { mkdtempSync, mkdirSync, writeFileSync } = await import("fs");
+        const { tmpdir } = await import("os");
+        const { join } = await import("path");
+        const root = mkdtempSync(join(tmpdir(), "3c3e-raw-block-"));
+        try {
+            mkdirSync(join(root, "src/liquid/layouts"), { recursive: true });
+            mkdirSync(join(root, "src/liquid/locales"), { recursive: true });
+            mkdirSync(join(root, "src/liquid/pages"), { recursive: true });
+            writeFileSync(
+                join(root, "src/liquid/locales/en.json"),
+                JSON.stringify({ meta: { title: "Doc" } })
+            );
+            writeFileSync(
+                join(root, "src/liquid/layouts/default.liquid"),
+                "<html><head><title>T</title>{% block head %}{% endblock %}</head><body><h1>H</h1>{% block content %}{% endblock %}</body></html>"
+            );
+            writeFileSync(
+                join(root, "src/liquid/pages/index.liquid"),
+                "---\nlayout: default\n---\n<pre>{% raw %}{% block head %}<meta name=\"example\" content=\"1\">{% endblock %}{% endraw %}</pre>"
+            );
+            await build({ root, config: { ...TEST_CONFIG, checkHead: false, checkHeadings: false }, silent: true });
+            const html = readFileSync(join(root, "dist/en/index.html"), "utf-8");
+            expect(html).not.toMatch(/<head>[\s\S]*name="example"[\s\S]*<\/head>/);
+            expect(html).toContain("{% block head %}");
+        } finally {
+            rmSync(root, { recursive: true, force: true });
+        }
+    });
+});

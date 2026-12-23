@@ -1,6 +1,39 @@
 import type { Context, Liquid, TagToken } from "liquidjs";
+import type { FilterImpl } from "liquidjs/dist/template/filter-impl-options.js";
 import type { PodcastStore } from "./store.js";
 import type { PodcastEpisode, PodcastPluginConfig } from "./types.js";
+
+/** Unwrap either a PodcastEpisode or a page frontmatter object containing `episode: { ... }`. */
+function unwrapEpisode(
+    input: unknown,
+    store: PodcastStore
+): (Partial<PodcastEpisode> & { audioUrl?: string; devAudioUrl?: string }) | undefined {
+    if (!input || typeof input !== "object") return undefined;
+    const raw = input as Record<string, unknown>;
+    const nested =
+        raw.episode && typeof raw.episode === "object"
+            ? (raw.episode as Partial<PodcastEpisode>)
+            : undefined;
+    const candidate: Partial<PodcastEpisode> = nested
+        ? {
+              ...nested,
+              title: nested.title || (typeof raw.title === "string" ? raw.title : undefined),
+              identifier:
+                  nested.identifier ??
+                  (typeof raw.identifier === "string" || typeof raw.identifier === "number"
+                      ? raw.identifier
+                      : undefined),
+          }
+        : (raw as Partial<PodcastEpisode>);
+
+    const matched =
+        (candidate.guid ? store.getEpisodeByGuid(candidate.guid) : undefined) ||
+        (candidate.identifier !== undefined
+            ? store.getEpisodeByIdentifier(candidate.identifier)
+            : undefined);
+
+    return matched || candidate;
+}
 
 /** Format seconds into human-readable German duration ("1 Std. 13 Min.") or clock ("49:48" / "1:13:22") */
 export function formatPodcastDuration(secondsInput: unknown, style: "human" | "clock" = "human"): string {
@@ -220,16 +253,8 @@ export function podcastLiquidPlugin(config: PodcastPluginConfig, store: PodcastS
 
         // Returns devAudioUrl during `vite dev` (HTTP 206 local streaming) or audioUrl in production build
         this.registerFilter("podcast_audio_url", (episodeOrInput: unknown) => {
-            if (!episodeOrInput || typeof episodeOrInput !== "object") return "";
-            const obj = episodeOrInput as {
-                guid?: string;
-                audio?: string;
-                audioUrl?: string;
-                devAudioUrl?: string;
-            };
-
-            const matched = obj.guid ? store.getEpisodeByGuid(obj.guid) : undefined;
-            const ep = matched || obj;
+            const ep = unwrapEpisode(episodeOrInput, store);
+            if (!ep) return "";
 
             if (store.getMode() === "serve" && ep.devAudioUrl) {
                 return ep.devAudioUrl;
@@ -269,20 +294,25 @@ export function podcastLiquidPlugin(config: PodcastPluginConfig, store: PodcastS
             buildPodcastSeriesJsonLd(config, store.getDomain())
         );
 
-        this.registerFilter("podcast_episode_json_ld", (episodeOrGuid: unknown, pageUrl?: string) => {
-            let ep: Partial<PodcastEpisode> | undefined;
-            if (typeof episodeOrGuid === "string") {
-                ep = store.getEpisodeByGuid(episodeOrGuid);
-            } else if (episodeOrGuid && typeof episodeOrGuid === "object") {
-                const candidate = episodeOrGuid as Partial<PodcastEpisode>;
-                ep = (candidate.guid ? store.getEpisodeByGuid(candidate.guid) : undefined) || candidate;
+        this.registerFilter(
+            "podcast_episode_json_ld",
+            function (this: FilterImpl, episodeOrGuid: unknown, pageUrl?: string) {
+                let ep: Partial<PodcastEpisode> | undefined;
+                if (typeof episodeOrGuid === "string") {
+                    ep = store.getEpisodeByGuid(episodeOrGuid);
+                } else {
+                    ep = unwrapEpisode(episodeOrGuid, store);
+                }
+                if (!ep) return {};
+                const globals = this.context?.getAll?.() as Record<string, unknown> | undefined;
+                const contextUrl =
+                    typeof globals?.canonicalUrl === "string" ? globals.canonicalUrl : undefined;
+                return buildPodcastEpisodeJsonLd(
+                    config,
+                    { ...ep, url: ep.url || pageUrl || contextUrl },
+                    store.getDomain()
+                );
             }
-            if (!ep) return {};
-            return buildPodcastEpisodeJsonLd(
-                config,
-                { ...ep, url: ep.url || pageUrl },
-                store.getDomain()
-            );
-        });
+        );
     };
 }

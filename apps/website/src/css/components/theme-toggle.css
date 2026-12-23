@@ -7,7 +7,7 @@
   background: none;
   border: none;
   color: var(--ink-secondary);
-  font: .9rem var(--font-display);
+  font-size: var(--text-sm);
   cursor: pointer;
 
   &:hover { color: var(--accent-ink); }

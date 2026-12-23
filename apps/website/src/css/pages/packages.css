@@ -25,7 +25,6 @@
 .packages-hero, .package-catalog {
   & .inline-cta {
     gap: .55rem;
-    font-family: var(--font-display);
     text-decoration: none;
     &:hover { text-decoration: underline; }
   }
@@ -55,7 +54,7 @@
   & p {
     flex: 1;
     max-width: 52ch;
-    font-size: 1.05rem;
+    font-size: var(--text-lg);
     text-wrap: pretty;
   }
 
@@ -88,22 +87,22 @@
 
   & h2 + p {
     margin-top: 1rem;
-    font-size: 1.06rem;
+    font-size: var(--text-lg);
     max-width: 42ch;
     text-wrap: pretty;
   }
 
   & .faq-field {
     grid-template-columns: minmax(0, 1fr);
-    & label { font: 600 1rem/1.5 var(--font-display); }
+    & label { font-size: var(--text-base); font-weight: 600; line-height: 1.5; }
     & input, & textarea {
       padding: .7rem .85rem;
-      font-size: 1rem;
+      font-size: var(--text-base);
       background: var(--bg-surface);
     }
   }
 
-  & .faq-form-status { font-size: 1rem; }
+  & .faq-form-status { font-size: var(--text-base); }
 }
 
 @media (max-width: 870px) {

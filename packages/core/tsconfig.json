@@ -1,8 +1,8 @@
 {
     "compilerOptions": {
         "target": "ESNext",
-        "module": "ESNext",
-        "moduleResolution": "Bundler",
+        "module": "NodeNext",
+        "moduleResolution": "NodeNext",
         "strict": true,
         "resolveJsonModule": true,
         "isolatedModules": true,
@@ -14,13 +14,7 @@
         "declaration": true,
         "declarationDir": "dist",
         "outDir": "dist",
-        "rootDir": "src",
-        "baseUrl": ".",
-        "paths": {
-            "@/*": [
-                "src/*"
-            ]
-        }
+        "rootDir": "src"
     },
     "include": [
         "src/**/*.ts"

@@ -1,10 +1,31 @@
 import { Liquid, type TagToken, type Context } from "liquidjs";
-import type { FilterImpl } from "liquidjs/dist/template/filter-impl-options";
+import type { FilterImpl } from "liquidjs/dist/template/filter-impl-options.js";
 import type { PageRegistry } from "../types.js";
 import { liquidIconTagPlugin } from "./tags/icon.js";
 
 /**
- * Cached Liquid engine instances keyed by root directories.
+ * Assign a stable unique ID to each plugin reference so distinct closures
+ * (for example, fresh ImageStore/PodcastStore bindings on Vite config reload)
+ * never collide on an anonymous cache key.
+ */
+const pluginIdMap = new WeakMap<object, number>();
+let nextPluginId = 1;
+const MAX_LIQUID_CACHE_SIZE = 32;
+
+function getPluginCacheId(plugin: Parameters<Liquid["plugin"]>[0]): string {
+    if (plugin !== null && (typeof plugin === "function" || typeof plugin === "object")) {
+        let id = pluginIdMap.get(plugin);
+        if (id === undefined) {
+            id = nextPluginId++;
+            pluginIdMap.set(plugin, id);
+        }
+        return `ref:${id}`;
+    }
+    return String(plugin);
+}
+
+/**
+ * Cached Liquid engine instances keyed by root directories and plugin identities.
  * Avoids re-instantiation during dev watch mode rebuilds.
  */
 const liquidCache = new Map<string, Liquid>();
@@ -14,9 +35,7 @@ export function getLiquidEngine(
     componentsDir: string,
     plugins: Parameters<Liquid["plugin"]>[0][] = []
 ): Liquid {
-    const pluginIds = plugins
-        .map((p) => (typeof p === "function" ? p.name || "anon" : String(p)))
-        .join(",");
+    const pluginIds = plugins.map(getPluginCacheId).join(",");
     const key = `${layoutsDir}:${componentsDir}:${pluginIds}`;
     let engine = liquidCache.get(key);
 
@@ -158,6 +177,9 @@ export function getLiquidEngine(
             engine.plugin(plugin);
         }
 
+        if (liquidCache.size >= MAX_LIQUID_CACHE_SIZE) {
+            liquidCache.clear();
+        }
         liquidCache.set(key, engine);
     }
     return engine;

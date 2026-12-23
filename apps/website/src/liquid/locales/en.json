@@ -10,8 +10,8 @@
     "skip_to_content": "Skip to main content"
   },
   "nav": {
-    "aria_label": "Primary navigation",
-    "mobile_aria_label": "Mobile navigation",
+    "aria_label": "Primary",
+    "mobile_aria_label": "Mobile",
     "home_label": "Home",
     "docs": "Docs",
     "packages": "Packages",
@@ -31,6 +31,8 @@
   "actions": {
     "copy_code": "Copy to clipboard",
     "copied": "Copied",
+    "copy_failed": "Copy failed",
+    "close": "Close",
     "starter": "Starter project",
     "read_docs": "Read docs",
     "view_github": "GitHub",
@@ -47,7 +49,7 @@
   },
   "docs": {
     "breadcrumb_label": "Breadcrumb",
-    "sidebar_label": "Documentation navigation",
+    "sidebar_label": "Documentation",
     "sidebar_toggle": "Documentation menu",
     "switcher_label": "Package",
     "sections_label": "On this page",
@@ -86,7 +88,7 @@
     "back_home": "Back to home"
   },
   "footer": {
-    "nav_aria": "Footer navigation",
+    "nav_aria": "Footer",
     "legal_aria": "Legal",
     "tagline": "A static site generator for working with AI coding agents.",
     "packages_heading": "Packages",

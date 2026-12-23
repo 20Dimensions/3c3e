@@ -5,7 +5,7 @@
       <button type="button" class="code-tab" role="tab" id="tab-config" aria-selected="false" aria-controls="panel-config" tabindex="-1"><span class="tab-long">vite.config.js</span><span class="tab-short">Vite</span></button>
       <button type="button" class="code-tab" role="tab" id="tab-build" aria-selected="false" aria-controls="panel-build" tabindex="-1"><span class="tab-long">{{ i18n.hero.tab_build }}</span><span class="tab-short">Build</span></button>
     </div>
-    <button type="button" class="copy-btn" data-copy-target="source-liquid" aria-label="{{ i18n.actions.copy_code }}">
+    <button type="button" class="copy-btn" command="--copy" commandfor="source-liquid" aria-label="{{ i18n.actions.copy_code | escape }}">
       <span class="copy-icon-default">{% icon 'copy', width: '16', height: '16' %}</span>
       <span class="copy-icon-done">{% icon 'check', width: '16', height: '16' %}</span>
     </button>
@@ -23,7 +23,7 @@ slug:
 {% raw %}<span class="tok-tag">&lt;h1&gt;</span>{{ i18n.page.title | escape }}<span class="tok-tag">&lt;/h1&gt;</span>
 <span class="tok-tag">&lt;p&gt;</span>{{ i18n.page.lead | escape }}<span class="tok-tag">&lt;/p&gt;</span>{% endraw %}</code></pre>
     </div>
-    <div id="panel-config" role="tabpanel" aria-labelledby="tab-config" tabindex="0" hidden>
+    <div id="panel-config" role="tabpanel" aria-labelledby="tab-config" tabindex="-1" hidden="until-found">
       <pre><code id="source-config"><span class="tok-kw">import</span> { defineConfig } <span class="tok-kw">from</span> <span class="tok-str">'vite'</span>;
 <span class="tok-kw">import</span> { liquidSitePlugin } <span class="tok-kw">from</span> <span class="tok-str">'@20dimensions/3c3e/vite'</span>;
 
@@ -37,7 +37,7 @@ slug:
   ],
 });</code></pre>
     </div>
-    <div id="panel-build" role="tabpanel" aria-labelledby="tab-build" tabindex="0" hidden>
+    <div id="panel-build" role="tabpanel" aria-labelledby="tab-build" tabindex="-1" hidden="until-found">
       <pre><code id="source-build"><span class="tok-cmt">$ vite build</span>
 
 dist/
@@ -50,5 +50,5 @@ dist/
 └─ <span class="tok-str">sitemap.xml</span></code></pre>
     </div>
   </div>
-  <span class="sr-only" aria-live="polite" data-copy-live="{{ i18n.actions.copied }}"></span>
+  <span class="sr-only" role="status" data-copy-live="{{ i18n.actions.copied | escape }}" data-copy-failed="{{ i18n.actions.copy_failed | escape }}"></span>
 </div>

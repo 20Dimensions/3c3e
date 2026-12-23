@@ -65,7 +65,7 @@ priority: 0.9
     <div class="compare-two-col">
       <article class="compare-card">
         <h3>{{ i18n.sections.reality.good_title | escape }}</h3>
-        <ul class="compare-list">
+        <ul class="compare-list" role="list">
           {% for item in i18n.sections.reality.good_points %}
             <li>{{ item | escape }}</li>
           {% endfor %}
@@ -74,7 +74,7 @@ priority: 0.9
 
       <article class="compare-card">
         <h3>{{ i18n.sections.reality.break_title | escape }}</h3>
-        <ul class="compare-list">
+        <ul class="compare-list" role="list">
           {% for item in i18n.sections.reality.break_points %}
             <li>{{ item | escape }}</li>
           {% endfor %}
@@ -109,7 +109,7 @@ priority: 0.9
       <p>{{ i18n.sections.workflow.body | escape }}</p>
     </div>
 
-    <ol class="guide-steps">
+    <ol class="guide-steps" role="list">
       {% for step in i18n.sections.workflow.steps %}
         <li>
           <span class="guide-step-num">{{ step.num | escape }}</span>
@@ -133,7 +133,7 @@ priority: 0.9
     <div class="code-panel">
       <div class="code-panel-header">
         <span class="code-panel-title">AGENTS.md</span>
-        <button type="button" class="copy-btn" data-copy-target="agents-md-template-code" aria-label="{{ i18n.actions.copy_code }}">
+        <button type="button" class="copy-btn" command="--copy" commandfor="agents-md-template-code" aria-label="{{ i18n.actions.copy_code | escape }}: AGENTS.md">
           <span class="copy-icon-default">{% icon 'copy', width: '14', height: '14' %}</span>
           <span class="copy-icon-done">{% icon 'check', width: '14', height: '14' %}</span>
         </button>
@@ -150,6 +150,7 @@ priority: 0.9
 - Use the language switcher in both directions and test the menu links.
 - Report which pages you checked and what still needs human review.{% endraw %}</code></pre>
       </div>
+      <span class="sr-only" role="status" data-copy-live="{{ i18n.actions.copied | escape }}" data-copy-failed="{{ i18n.actions.copy_failed | escape }}"></span>
     </div>
   </div>
 </section>
@@ -162,11 +163,11 @@ priority: 0.9
     </div>
 
     <div class="table-wrap">
-      <table class="docs-table">
+      <table class="docs-table" aria-labelledby="why-3c3e-heading">
         <thead>
           <tr>
-            <th>{{ i18n.sections.why_3c3e.col_failure | escape }}</th>
-            <th>{{ i18n.sections.why_3c3e.col_guardrail | escape }}</th>
+            <th scope="col">{{ i18n.sections.why_3c3e.col_failure | escape }}</th>
+            <th scope="col">{{ i18n.sections.why_3c3e.col_guardrail | escape }}</th>
           </tr>
         </thead>
         <tbody>

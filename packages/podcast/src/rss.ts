@@ -134,7 +134,7 @@ export function generatePodcastRss(
     }
 
     for (const ep of published) {
-        const epTitle = ep.episodeCode ? `${ep.title}` : ep.title;
+        const epTitle = ep.title;
         lines.push(
             "    <item>",
             `      <title>${escapeXml(epTitle)}</title>`,

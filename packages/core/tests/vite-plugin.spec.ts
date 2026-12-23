@@ -193,4 +193,61 @@ describe("SVG sprites", () => {
         await writeFile(join(dir, "broken.svg"), "<html/>");
         await expect(buildSprite(dir)).rejects.toThrow("Expected an SVG in broken.svg");
     });
+
+    it("copies root SVG presentation attributes onto <symbol>", async ({ onTestFinished }) => {
+        const dir = await mkdtemp(join(tmpdir(), "3c3e-icons-attrs-"));
+        onTestFinished(() => rm(dir, { recursive: true, force: true }));
+        await writeFile(
+            join(dir, "lucide.svg"),
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>'
+        );
+        const sprite = await buildSprite(dir);
+        expect(sprite).toContain('fill="none"');
+        expect(sprite).toContain('stroke="currentColor"');
+        expect(sprite).toContain('stroke-width="2"');
+        expect(sprite).toContain('stroke-linecap="round"');
+        expect(sprite).toContain('stroke-linejoin="round"');
+    });
+});
+
+describe("serve-html and post-build regressions", () => {
+    it("negotiates weighted Accept-Language headers accurately", async () => {
+        const { negotiateLanguage } = await import("../src/vite/plugins/serve-html.js");
+        expect(negotiateLanguage("fr;q=0.9, de;q=0.8, en;q=0.7", ["en", "de"], "en")).toBe("de");
+        expect(negotiateLanguage("de;q=0.9", ["en", "de"], "en")).toBe("de");
+        expect(negotiateLanguage("de;q=0, en;q=0.5", ["en", "de"], "de")).toBe("en");
+        expect(negotiateLanguage("es-ES, es;q=0.9", ["en", "de"], "en")).toBe("en");
+    });
+
+    it("preserves // in HTML attributes and generates weighted Accept-Language in _worker.js", async () => {
+        const plugin = postBuildPlugin({
+            resolvedConfig: {
+                domain: "https://example.com",
+                defaultLanguage: "en",
+                languages: ["en", "de"],
+                outputDir: "dist",
+                root: "/mock/root",
+            } as unknown as StaticSiteConfig,
+        });
+        const emitted = new Map<string, string | Uint8Array>();
+        const context = {
+            emitFile(file: { fileName: string; source: string | Uint8Array }) {
+                emitted.set(file.fileName, file.source);
+            },
+        };
+        const bundle = {
+            "en/index.html": {
+                type: "asset" as const,
+                source: '<html><head><link rel="icon" href="//cdn.example.com/icon.svg"></head></html>',
+            },
+        };
+        // @ts-expect-error - mock context
+        await plugin.generateBundle.call(context, {}, bundle);
+        const indexHtml = String(emitted.get("index.html"));
+        expect(indexHtml).toContain('href="//cdn.example.com/icon.svg"');
+
+        const workerJs = String(emitted.get("_worker.js"));
+        expect(workerJs).toContain("q=");
+        expect(workerJs).toContain("sort");
+    });
 });

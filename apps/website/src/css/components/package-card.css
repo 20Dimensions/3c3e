@@ -22,7 +22,7 @@
   }
 
   & p {
-    font-size: 1rem;
+    font-size: var(--text-base);
     line-height: 1.55;
     text-wrap: pretty;
   }
@@ -39,7 +39,7 @@
 
   & h2 { font-size: clamp(1.45rem, 2vw, 1.7rem); font-weight: 700; }
   & svg:first-child { width: 2.5rem; height: auto; }
-  & .package-version { font: .78rem var(--font-mono); color: var(--ink-muted); }
+  & .package-version { font: var(--text-xs) var(--font-mono); color: var(--ink-muted); }
   & .icon { margin-left: auto; transition: transform 160ms ease; }
 }
 

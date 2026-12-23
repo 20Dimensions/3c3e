@@ -35,8 +35,8 @@
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-sm);
-    font-size: 0.875rem;
-    font-weight: 500;
+    font-size: var(--text-sm);
+    font-weight: 600;
     cursor: pointer;
 
     &:hover {
@@ -44,7 +44,7 @@
     }
 
     @media (max-width: 480px) {
-      font-size: .8125rem;
+      font-size: var(--text-xs);
       padding: .625rem .5rem;
       gap: .35rem;
     }
@@ -57,7 +57,8 @@
 }
 
 .docs-breadcrumb {
-  font: .9rem/1.5 var(--font-display);
+  font-size: var(--text-sm);
+  line-height: 1.5;
 
   & ol {
     display: flex;
@@ -84,21 +85,13 @@
   & [aria-current] { font-weight: 600; }
 
   @media (max-width: 480px) {
-    font-size: .83rem;
+    font-size: var(--text-xs);
     & li + li::before { margin-inline: .35rem; }
   }
 }
 
 .docs-sidebar {
   display: none;
-  padding: 1rem;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-
-  &.is-open {
-    display: block;
-  }
 
   @media (min-width: 960px) {
     display: block;
@@ -112,7 +105,77 @@
     max-height: calc(100dvh - 6.5rem);
     overflow-y: auto;
   }
+}
 
+.docs-drawer {
+  margin: 0;
+  padding: 1rem 1.25rem 2rem;
+  width: min(88vw, 21rem);
+  max-width: none;
+  height: 100dvh;
+  max-height: 100dvh;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  border: 0;
+  border-right: 1px solid var(--border-subtle);
+  overflow-y: auto;
+
+  &::backdrop {
+    background: color-mix(in srgb, #000 45%, transparent);
+  }
+
+  & .docs-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.1rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  & .docs-drawer-title {
+    margin: 0;
+    font-size: var(--text-base);
+    font-weight: 600;
+  }
+
+  & .docs-drawer-close {
+    display: grid;
+    place-items: center;
+    min-inline-size: 2.5rem;
+    min-block-size: 2.5rem;
+    padding: 0;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--accent-ink);
+      border-color: var(--border-strong);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: translate 200ms ease, overlay 200ms allow-discrete, display 200ms allow-discrete;
+    translate: -100% 0;
+
+    &[open] {
+      translate: 0 0;
+
+      @starting-style {
+        translate: -100% 0;
+      }
+    }
+  }
+}
+
+.docs-sidebar-content {
   & .docs-switcher {
     margin-bottom: 1.25rem;
     padding-bottom: 1.1rem;
@@ -122,112 +185,43 @@
   & .docs-switcher-label,
   & .docs-sidebar-section-label {
     display: block;
-    margin-bottom: 0.45rem;
-    font: .76rem var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: .06em;
+    margin: 0 0 0.5rem;
+    font: 400 var(--text-xs)/1.3 var(--font-mono);
     color: var(--ink-muted);
   }
 
-  & .docs-select {
-    width: 100%;
-    padding: 0.52rem 0.7rem;
-    font-family: var(--font-mono);
-    font-size: 0.81rem;
-    font-weight: 600;
-    line-height: 1.35;
-    color: var(--ink-primary);
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-sm);
-    cursor: pointer;
-    transition: border-color 140ms ease, background-color 140ms ease;
+  & .docs-package-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.25rem;
 
-    &:hover {
-      border-color: var(--ink-muted);
-    }
+    & a {
+      display: block;
+      padding: 0.48rem 0.65rem;
+      border-inline-start: 2px solid transparent;
+      border-radius: var(--radius-xs);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--ink-secondary);
+      text-decoration: none;
 
-    &:focus-visible {
-      outline: 2px solid var(--accent-ink);
-      outline-offset: 2px;
-    }
-
-    & option {
-      background-color: var(--bg-surface);
-      color: var(--ink-primary);
-    }
-
-    @supports (appearance: base-select) {
-      appearance: base-select;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-
-      &::picker(select) {
-        appearance: base-select;
-        margin-block-start: 0.35rem;
-        padding: 0.35rem;
-        background-color: var(--bg-surface);
-        color: var(--ink-primary);
-        border: 1px solid var(--border-strong);
-        border-radius: var(--radius-md);
-        box-shadow: 0 8px 24px color-mix(in srgb, #000 14%, transparent);
+      &:hover {
+        color: var(--accent-ink);
+        background: var(--bg-subtle);
       }
 
-      &::picker-icon {
-        color: var(--ink-muted);
-        font-size: 0.75rem;
-        transition: rotate 150ms ease;
-      }
-
-      &:open::picker-icon {
-        rotate: 180deg;
-      }
-
-      & option {
-        padding: 0.48rem 0.6rem;
-        border-radius: var(--radius-xs);
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-        color: var(--ink-primary);
-        cursor: pointer;
-
-        &:hover {
-          background-color: var(--bg-subtle);
-        }
-
-        &:checked {
-          font-weight: 600;
-          color: var(--accent-ink);
-        }
-
-        &::checkmark {
-          color: var(--accent-ink);
-          font-size: 0.78rem;
-        }
+      &[aria-current="page"] {
+        color: var(--accent-ink);
+        background: var(--accent-tint);
+        border-inline-start-color: var(--accent-ink);
       }
     }
   }
 
   & .docs-sidebar-group + .docs-sidebar-group {
     margin-top: 1.5rem;
-  }
-
-  & .docs-sidebar-title {
-    margin-bottom: 0.45rem;
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    font-weight: 650;
-
-    & a {
-      color: var(--ink-primary);
-      text-decoration: none;
-
-      &[aria-current="page"] {
-        color: var(--accent-ink);
-      }
-    }
   }
 
   & ul {
@@ -238,11 +232,11 @@
     gap: 0.15rem;
   }
 
-  & li a {
+  & .docs-sidebar-group li a {
     display: block;
     padding: .38rem 0;
     border-radius: var(--radius-xs);
-    font-size: .91rem;
+    font-size: var(--text-sm);
     color: var(--ink-muted);
     text-decoration: none;
 

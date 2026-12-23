@@ -95,7 +95,12 @@ export async function loadConfig(
         if (template.startsWith(resolve(root, pagesDir) + sep)) {
             throw new Error("Move llms.template outside pagesDir so it is not discovered as an HTML page.");
         }
-        if (template === resolve(root, outputDir, "llms.txt")) {
+        const resolvedOut = resolve(root, outputDir);
+        const resolvedRoot = resolve(root);
+        if (
+            (resolvedOut !== resolvedRoot && template.startsWith(resolvedOut + sep)) ||
+            template === resolve(resolvedOut, "llms.txt")
+        ) {
             throw new Error("Move llms.template outside outputDir to avoid overwriting the template with /llms.txt.");
         }
         if (llms.include !== undefined && !Array.isArray(llms.include)) {

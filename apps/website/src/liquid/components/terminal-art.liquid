@@ -1,104 +1,128 @@
-<svg class="terminal-art" viewBox="0 0 200 166" aria-hidden="true" focusable="false" shape-rendering="crispEdges" fill="#171d1a">
+<svg class="terminal-art" viewBox="0 0 180 140" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
   <defs>
-    <pattern id="shade" width="2" height="2" patternUnits="userSpaceOnUse">
-      <path d="M0 0h1v1H0zM1 1h1v1H1z" fill="#474e48"/>
+    <pattern id="hero-shade" width="2" height="2" patternUnits="userSpaceOnUse">
+      <path d="M0 0h1v1H0zM1 1h1v1H1z" fill="#3c4840"/>
     </pattern>
-    <pattern id="scan" width="1" height="2" patternUnits="userSpaceOnUse">
-      <path d="M0 0h1v1H0z" fill="#67ffac" opacity=".07"/>
+    <pattern id="hero-scan" width="1" height="2" patternUnits="userSpaceOnUse">
+      <path d="M0 0h1v1H0z" fill="#67ffac" opacity=".06"/>
     </pattern>
-    <path id="spark" d="M5 0h2v3h1v1h1v1h3v2H9v1H8v1H7v3H5V9H4V8H3V7H0V5h3V4h1V3h1z"/>
-    <path id="plus" d="M2 0h1v2h2v1H3v2H2V3H0V2h2z"/>
-    <pattern id="keys" width="7" height="4" patternUnits="userSpaceOnUse">
-      <path d="M0 0h7v4H0z" fill="#252c27"/>
-      <path d="M0 0h6v3H0z" fill="#b5b7aa"/>
-      <path d="M1 0h5v2H1z" fill="#fffdf0"/>
-    </pattern>
-    <path id="vent" d="M0 0h2v10H0zM0 10h2v1H0z"/>
+    <path id="hero-spark" d="M5 0h2v3h1v1h1v1h3v2H9v1H8v1H7v3H5V9H4V8H3V7H0V5h3V4h1V3h1z"/>
+    <path id="hero-cross" d="M2 0h1v2h2v1H3v2H2V3H0V2h2z"/>
   </defs>
 
-  <g fill="var(--accent-ink)">
-    <use href="#spark" x="12" y="46"/>
-    <use href="#spark" x="178" y="80"/>
-    <use href="#plus" x="34" y="5"/>
-  </g>
-  <g fill="var(--ink-primary)">
-    <use href="#plus" x="4" y="94"/>
-    <use href="#plus" x="187" y="29"/>
-    <use href="#plus" x="18" y="25"/>
-  </g>
-
-  <!-- Ground and mouse lead -->
-  <path fill="url(#shade)" opacity=".55" d="M17 130h15v-4h110v-13h31v3h8v3h5v3h-5v4h-12v4h-9v3h-26v3H29v-2H17zM19 157h114v-3h12v-4h13v-4h18v2h5v3h-4v2h-6v2h-9v2h-22v2h-9v2H19z"/>
-  <path fill="none" stroke="var(--ink-primary)" stroke-width="2" d="M163 105h13v1h4v1h3v2h2v2h1v5h-1v2h-2v2h-4v1h-10v1h-9v1h-4v1h-2v2h-2v3h2v2h2v4"/>
-  <path fill="none" stroke="var(--ink-primary)" stroke-width="2" d="M37 114H24v1h-4v2h-2v2h-1v6h1v2h2v2h4v1h7v1h3v2h1v5"/>
-
-  <!-- Plinth, rear case and lid -->
-  <path d="M37 124h92v-7l34-14v11h-4v2h-4v2h-4v2h-4v2h-4v2h-4v2h-3v7H37z"/>
-  <path fill="#82897f" d="M39 126h95v5H39z"/>
-  <path fill="#b2b5a7" d="M39 128h94v2H39z"/>
-  <path d="M33 21h3v-2h4v-2h4v-2h4v-2h4v-2h4V9h4V7h100v1h4v2h2v3h2v95h-2v4h-4v2h-4v2h-4v2h-4v2h-4v2h-4v2h-4v2H33z"/>
-  <path fill="#b7baac" d="M34 22h4v-2h4v-2h4v-2h4v-2h4v-2h4v-2h3V9h98v1h4v2h2v2h1v92h-2v4h-4v2h-4v2h-4v2h-4v2h-4v2h-4v2H38z"/>
-  <path fill="#fffdf0" d="M36 21h4v-2h4v-2h4v-2h4v-2h4v-2h4V9h98v1h5v2h-4v2h-4v2h-4v2h-4v2h-4v2H36z"/>
-  <path fill="#dbdccc" d="M49 19h4v-2h4v-2h4v-2h96v2h-5v2h-4v2h-4v2H49z"/>
-  <path fill="#8a9388" d="M140 25h4v-3h4v-2h4v-2h4v-2h4v-2h4v-1h1v1h1v93h-2v3h-4v2h-4v2h-4v2h-4v2h-4v2h-4z"/>
-  <path fill="url(#shade)" d="M160 16h4v-2h2v93h-2v3h-4v2h-4v2h-4v2h-4v2h-4v2h-4v-19h4v-4h4v-4h4v-4h4V85h4z"/>
-  <path d="M140 23h3v-2h4v-2h4v-2h4v-2h4v-2h4v1h-3v2h-4v2h-4v2h-4v2h-4v2h-4zM146 23h1v94h-1zM162 15h1v95h-1z"/>
-  <path fill="#d2d3bf" d="M147 23h1v93h-1zM142 27h1v91h-1z"/>
-  <g fill="#242b26">
-    <use href="#vent" x="150" y="26"/><use href="#vent" x="153" y="24"/><use href="#vent" x="156" y="22"/><use href="#vent" x="159" y="20"/>
-    <use href="#vent" x="150" y="98"/><use href="#vent" x="153" y="96"/><use href="#vent" x="156" y="94"/><use href="#vent" x="159" y="92"/>
+  <!-- Floating pixel accents -->
+  <g class="hero-layer hero-layer--accents">
+    <g fill="var(--accent-ink)">
+      <use href="#hero-spark" x="8" y="40"/>
+      <use href="#hero-spark" x="160" y="76"/>
+      <use href="#hero-spark" transform="translate(142 12) scale(.66)"/>
+    </g>
+    <g fill="var(--ink-primary)">
+      <use href="#hero-cross" x="28" y="13"/>
+      <use href="#hero-cross" x="166" y="30"/>
+      <use href="#hero-cross" x="18" y="92"/>
+    </g>
   </g>
 
-  <!-- Front case and recessed CRT -->
-  <path d="M37 19h99v1h3v2h2v3h1v96h-2v3h-2v2h-3v1H36v-1h-3v-2h-2v-3h-1V26h1v-3h2v-2h4z"/>
-  <path fill="#faf8e9" d="M38 21h97v1h3v2h1v2h1v94h-2v3h-4v2H37v-1h-3v-3h-2V27h1v-3h2v-2h3z"/>
-  <path fill="#dcdccd" d="M37 24h100v2h2v95h-2v2h-3v1H36v-2h-2V27h1v-2h2z"/>
-  <path fill="#b5b8ab" d="M36 121h97v-1h3v-2h1V27h2v94h-2v2h-3v2H37v-1h-2v-2h1z"/>
-  <path fill="url(#shade)" opacity=".45" d="M35 119h98v-1h2v-3h2V99h2v21h-3v2H35z"/>
-  <path fill="#fffff4" d="M44 30h84v2h3v2h2v60h-2v3h-3v2H44v-2h-3v-2h-2V35h2v-3h3z"/>
-  <path fill="#777e74" d="M44 29h84v2h3v2h2v59h-2v3h-3v2H44v-2h-3v-2h-2V34h2v-3h3z"/>
-  <path fill="#a0a498" d="M41 34h90v59h-2v2h-3v1H45v-1h-2v-2h-2z"/>
-  <path fill="#c6c8b9" d="M131 34v59h-2v2h-3v1H45v-1h-2v-2h2v-2h80V39h2v-2h2v-3z"/>
-  <path fill="#282f2a" d="M45 31h82v1h2v2h-3v2H46v52h-2v3h-2V36h1v-3h2z"/>
-  <path d="M52 33h68v1h4v2h3v3h2v5h1v38h-1v5h-2v3h-3v2h-5v1H53v-1h-5v-2h-3v-3h-2v-5h-1V44h1v-5h2v-3h3v-2h4z"/>
-  <path fill="#0b1814" d="M55 35h62v1h6v2h3v3h1v5h1v33h-1v6h-2v3h-4v2H51v-2h-4v-3h-2v-6h-1V46h1v-5h1v-3h3v-2h6z"/>
-  <path fill="#112d24" d="M56 37h60v1h5v2h3v4h1v39h-2v3h-5v2H54v-1h-4v-3h-3V44h2v-4h3v-2h4z"/>
-  <path fill="#365246" d="M52 38h16v1H54v1h-2v2h-2v4h-1v7h-1v-9h1v-4h3z"/>
-  <g fill="#50ff9b" class="terminal-glyph">
-    <path d="M73 49h6v6h-4v4h-4v4h-4v2h4v4h4v4h4v6h-6v-3h-4v-4h-4v-4h-4v-8h4v-4h4v-4h4z"/>
-    <path d="M87 49h6v3h4v4h4v4h4v8h-4v4h-4v4h-4v3h-6v-6h4v-4h4v-4h4v-2h-4v-4h-4v-4h-4z"/>
-    <path class="terminal-cursor" d="M108 75h11v4h-11z"/>
+  <!-- Stepped pixel dither ground shadow -->
+  <path fill="url(#hero-shade)" opacity=".55" d="M24 120h132v3h10v3h-14v3h-18v3H46v-3H28v-3H14v-3h10z"/>
+
+  <!-- Fanned static-page cards -->
+  <g class="hero-layer hero-layer--cards">
+    <!-- Left fanned static-page card -->
+    <g transform="translate(16 42) rotate(-7 23 29)">
+      <path fill="#171d1a" d="M2 0h42v2h2v54h-2v2H2v-2H0V2h2z"/>
+      <path fill="#ebe9db" d="M2 2h42v54H2z"/>
+      <path fill="#dcdccd" d="M2 2h42v8H2z"/>
+      <path fill="#171d1a" d="M2 10h42v1H2z"/>
+      <path fill="#989f92" d="M5 5h2v2H5zM9 5h2v2H9zM13 5h2v2h-2z"/>
+      <path fill="#d3d5ca" d="M6 16h34v12H6z"/>
+      <path fill="#059669" d="M6 16h4v12H6z"/>
+      <path fill="#8a9388" d="M6 34h28v3H6zM6 40h32v3H6zM6 46h22v3H6z"/>
+      <!-- Checkmark badge -->
+      <g transform="translate(-5 -5)">
+        <path fill="#171d1a" d="M1 0h13v1h1v13h-1v1H1v-1H0V1h1z"/>
+        <path fill="#36e790" d="M2 2h11v11H2z"/>
+        <path fill="#171d1a" d="M4 7h2v2h1V8h1V7h1V6h1V5h2v2h-1v1h-1v1H9v1H8v1H6v-1H5V9H4z"/>
+      </g>
+    </g>
+
+    <!-- Right fanned static-page card -->
+    <g transform="translate(118 40) rotate(7 23 29)">
+      <path fill="#171d1a" d="M2 0h42v2h2v54h-2v2H2v-2H0V2h2z"/>
+      <path fill="#fffdf0" d="M2 2h42v54H2z"/>
+      <path fill="#ebe9db" d="M2 2h42v8H2z"/>
+      <path fill="#171d1a" d="M2 10h42v1H2z"/>
+      <path fill="#989f92" d="M5 5h2v2H5zM9 5h2v2H9zM13 5h2v2h-2z"/>
+      <!-- Miniature pixel photo thumbnail -->
+      <path fill="#171d1a" d="M6 15h34v22H6z"/>
+      <path fill="#aaf6ce" d="M8 17h30v18H8z"/>
+      <path fill="#fffdf0" d="M12 20h5v5h-5z"/>
+      <path fill="#171d1a" d="M8 31h3v-2h3v-3h4v2h3v-3h3v-2h3v-2h3v2h3v3h3v7H8z"/>
+      <path fill="#41ee96" d="M8 32h4v-2h2v-2h3v2h3v-3h3v-2h3v-2h2v2h3v3h3v5H8z"/>
+      <path fill="#059669" d="M20 35v-3h3v-2h3v-2h2v2h3v3h3v2z"/>
+      <path fill="#8a9388" d="M6 42h30v3H6zM6 48h24v3H6z"/>
+      <!-- Checkmark badge -->
+      <g transform="translate(36 -5)">
+        <path fill="#171d1a" d="M1 0h13v1h1v13h-1v1H1v-1H0V1h1z"/>
+        <path fill="#36e790" d="M2 2h11v11H2z"/>
+        <path fill="#171d1a" d="M4 7h2v2h1V8h1V7h1V6h1V5h2v2h-1v1h-1v1H9v1H8v1H6v-1H5V9H4z"/>
+      </g>
+    </g>
   </g>
-  <path fill="url(#scan)" d="M52 36h68v1h4v3h2v5h1v36h-1v5h-3v2h-4v2H53v-1h-5v-2h-2v-6h-1V45h1v-6h3v-2h3z"/>
 
-  <!-- Model lettering, LED and disk slot -->
-  <path fill="#373e36" d="M41 107h5v7h-5v-1h4v-2h-3v-1h3v-2h-4zM48 109h4v1h-3v3h3v1h-4zM54 107h5v7h-5v-1h4v-2h-3v-1h3v-2h-4zM61 109h5v3h-4v1h4v1h-5zM62 110v1h3v-1z" fill-rule="evenodd"/>
-  <path d="M89 107h42v5H89zM78 107h7v5h-7zM122 114h8v3h-8z"/>
-  <path fill="#fffef3" d="M89 112h42v1H89zM78 112h7v1h-7zM122 117h8v1h-8z"/>
-  <path fill="#3af995" d="M79 108h5v3h-5z"/>
-  <path fill="#767e74" d="M90 110h40v1H90zM123 115h6v1h-6z"/>
+  <!-- Centerpiece dark-dominant phosphor build frame -->
+  <g class="hero-layer hero-layer--frame">
+    <!-- Outer stepped pixel chassis -->
+    <path fill="#171d1a" d="M46 20h88v2h2v94h-2v2H46v-2h-2V22h2z"/>
+    <!-- Thin beveled warm-stone rim -->
+    <path fill="#dcdccd" d="M46 22h88v94H46z"/>
+    <path fill="#fffdf0" d="M46 22h88v2H46zM46 22h2v94h-2z"/>
+    <path fill="#989f92" d="M46 114h88v2H46zM132 22h2v94h-2z"/>
 
-  <!-- Keyboard -->
-  <path d="M21 136h112v1h2v6h-2v4h-2v4h-2v4h-2v4H11v-7h2v-4h2v-4h2v-4h2v-3h2z"/>
-  <path fill="#969d92" d="M22 138h111v4h-2v4h-2v4h-2v4h-2v3H13v-4z"/>
-  <path fill="#faf9ed" d="M21 138h111v2h-2v4h-2v4h-2v4h-2v1H13v-1h2v-4h2v-4h2v-4h2z"/>
-  <path fill="#c7cabb" d="M22 139h109v1h-2v4h-2v4h-2v4H15v-3h2v-4h2v-4h3z"/>
-  <path d="M125 153h1v3h-1zM19 147h105v4H19z"/>
-  <path fill="url(#keys)" d="M22 140h105v4H22zM20 144h105v4H20zM18 148h105v3H18z"/>
-  <path fill="#4a514b" d="M17 151h106v1H17zM46 148h43v3H46z"/>
-  <path fill="#fdfcf1" d="M47 148h41v2H47zM22 140h9v2h-9zM20 144h12v2H20zM18 148h11v2H18zM113 144h11v2h-11z"/>
-  <path fill="#16bd73" d="M119 140h7v2h-7z"/>
+    <!-- Recessed phosphor screen -->
+    <path fill="#171d1a" d="M50 26h80v76H50z"/>
+    <path fill="#0b1814" d="M52 28h76v72H52z"/>
+    <path fill="#112d24" d="M53 29h74v70H53z"/>
+    <!-- Subtle top-left screen glare -->
+    <path fill="#365246" d="M55 31h18v1H55zM55 32h1v12h-1z"/>
 
-  <!-- Mouse: rounded palm rest, raised buttons and recessed base -->
-  <g transform="translate(139 132)">
-    <path d="M10 0h13v1h3v2h2v3h1v6h-2v3h-2v3h-2v2h-2v2h-3v1H5v-1H2v-2H0v-9h2V8h2V6h2V3h2V1h2Z"/>
-    <path fill="#777f75" d="M10 2h13v1h2v2h1v2h1v4h-2v3h-2v3h-2v2h-3v1H5v-1H3v-2H2v-6h2V9h2V7h2V4h2Z"/>
-    <path fill="url(#shade)" d="M26 8h1v3h-2v3h-2v3h-2v2h-3v-2h2v-3h2v-3h2V9h2Z"/>
-    <path fill="#b9bdaf" d="M10 2h13v1h2v4h-2v3h-2v3h-1v3h-2v2h-2v1H5v-1H3v-2H2v-5h2V9h2V7h2V4h2Z"/>
-    <path fill="#dcded0" d="M10 2h12v1h2v3h-2v2h-2v2h-1v3h-2v3h-2v1H5v-1H3v-2H2v-3h2V9h2V7h2V4h2Z"/>
-    <path fill="#fffdf0" d="M10 2h12v1h-4v1h-2v2h-2v1H7V6h1V4h2ZM5 9h12v1h-3v1H6v1H5v3H3v-4h2Z"/>
-    <path fill="#474e48" d="M16 2h1v2h-1v2h-1v1h6v1h-2v1H5V8h2V7h7V5h1V4h1Z"/>
-    <path fill="#f7f6e9" d="M18 3h5v1h-1v2h-2v1h-5V6h1V4h2Z"/>
-    <path fill="#343d37" d="M3 19h2v1h13v-1h3v1h-2v1H5v-1H3Z"/>
+    <!-- Exact brand-mark.liquid beveled logo geometry (smooth edges) -->
+    <g class="hero-layer hero-layer--mark">
+      <g transform="translate(71.5 32.9) scale(.38)" shape-rendering="geometricPrecision" fill="none">
+        <polygon fill="#50ff9b" points="15.5,38 18.7,31.5 46.5,2 46.5,21 43.5,27.5 43.5,8.5"/>
+        <polygon fill="#50ff9b" points="26.5,45 31.2,39.8 46.5,55.5 46.5,74.5 43.5,81 43.5,63"/>
+        <polygon fill="#10b981" points="43.5,8.5 15.5,38 15.5,52 43.5,81 43.5,63 26.5,45 43.5,27.5"/>
+        <polygon fill="#50ff9b" points="50.5,19 78.8,48.5 81.8,55 53.5,25.5 53.5,44.5 50.5,38"/>
+        <polygon fill="#50ff9b" points="70.5,62 65.8,56.8 50.5,72.5 50.5,91.5 53.5,98.5 53.5,79.5"/>
+        <polygon fill="#10b981" points="53.5,25.5 81.8,55 81.8,69 53.5,98.5 53.5,79.5 70.5,62 53.5,44.5"/>
+      </g>
+    </g>
+
+    <!-- 3 minimalist pixel-only verification rows (zero text) -->
+    <g transform="translate(0 75)">
+      <path fill="#41ee96" d="M59 2h1v1h1V2h1V1h1V0h1v2h-1v1h-1v1h-1v1h-1V4h-1z"/>
+      <path fill="#285443" d="M68 1h38v3H68z"/>
+      <path fill="#41ee96" d="M117 1h3v3h-3z"/>
+    </g>
+    <g transform="translate(0 82)">
+      <path fill="#41ee96" d="M59 2h1v1h1V2h1V1h1V0h1v2h-1v1h-1v1h-1v1h-1V4h-1z"/>
+      <path fill="#285443" d="M68 1h31v3H68z"/>
+      <path fill="#41ee96" d="M117 1h3v3h-3z"/>
+    </g>
+    <g transform="translate(0 89)">
+      <path fill="#41ee96" d="M59 2h1v1h1V2h1V1h1V0h1v2h-1v1h-1v1h-1v1h-1V4h-1z"/>
+      <path fill="#285443" d="M68 1h42v3H68z"/>
+      <path fill="#41ee96" d="M117 1h3v3h-3z"/>
+    </g>
+
+    <!-- Scanline overlay -->
+    <path fill="url(#hero-scan)" d="M52 28h76v72H52z"/>
+
+    <!-- Bottom bezel LED & subtle vent ticks -->
+    <path fill="#171d1a" d="M51 105h7v5h-7z"/>
+    <path fill="#3af995" d="M52 106h5v3h-5z"/>
+    <path fill="#c8ffde" d="M52 106h2v1h-2z"/>
+    <path fill="#767e74" d="M112 106h2v4h-2zM116 106h2v4h-2zM120 106h2v4h-2zM124 106h2v4h-2z"/>
   </g>
 </svg>

@@ -15,8 +15,30 @@ export interface ImageRequest {
 
 export class ImageStore {
     private requests = new Map<string, ImageRequest>();
+    private baseDir?: string;
+
+    setBaseDir(dir: string) {
+        this.baseDir = dir;
+    }
+
+    getBaseDir(): string | undefined {
+        return this.baseDir;
+    }
 
     add(req: ImageRequest) {
+        const existing = this.requests.get(req.outputPath);
+        if (
+            existing &&
+            (existing.src !== req.src ||
+                existing.position !== req.position ||
+                existing.width !== req.width ||
+                existing.height !== req.height ||
+                existing.format !== req.format)
+        ) {
+            console.warn(
+                `[vite-plugin-liquid-image] Output path collision at "${req.outputPath}" between "${existing.src}" and "${req.src}".`
+            );
+        }
         this.requests.set(req.outputPath, req);
     }
 

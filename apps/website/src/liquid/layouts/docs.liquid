@@ -77,10 +77,8 @@
           <button
             type="button"
             class="docs-drawer-btn"
-            aria-label="{{ i18n.docs.sidebar_toggle }}"
-            data-docs-drawer-toggle
-            aria-expanded="false"
-            aria-controls="docs-sidebar-nav"
+            commandfor="docs-drawer"
+            command="show-modal"
           >
             {% icon 'menu', width: '16', height: '16' %}
             <span>{{ i18n.docs.sidebar_toggle }}</span>
@@ -97,6 +95,7 @@
         </div>
 
         {% render 'docs-sidebar', i18n: i18n, currentIdentifier: page.identifier %}
+        {% render 'docs-sidebar', i18n: i18n, currentIdentifier: page.identifier, mode: 'drawer' %}
 
         <main id="main-content" class="docs-main">
           <article class="docs-article">
@@ -114,6 +113,6 @@
       %}
     </div>
 
-    <script type="module" src="/src/js/main.js"></script>
+    <script type="module" src="/src/ts/main.ts"></script>
   </body>
 </html>

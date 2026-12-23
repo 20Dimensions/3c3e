@@ -3,10 +3,13 @@ import { defineConfig } from 'vite';
 import { liquidSitePlugin } from '@20dimensions/3c3e/vite';
 import { liquidImagePlugin } from '@20dimensions/3c3e-image';
 
-const versions = Object.fromEntries(['core', 'image', 'podcast'].map((name) => {
-  const manifest = new URL(`../../packages/${name}/package.json`, import.meta.url);
-  return [name, JSON.parse(readFileSync(manifest, 'utf8')).version];
-}));
+const versions: Record<string, string> = Object.fromEntries(
+  ['core', 'image', 'podcast'].map((name) => {
+    const manifest = new URL(`../../packages/${name}/package.json`, import.meta.url);
+    const parsed = JSON.parse(readFileSync(manifest, 'utf8')) as { version: string };
+    return [name, parsed.version];
+  }),
+);
 
 export default defineConfig({
   server: {
@@ -18,6 +21,22 @@ export default defineConfig({
     liquidSitePlugin({
       domain: 'https://3c3e.de',
       defaultLanguage: 'en',
+      llms: {
+        template: 'src/liquid/llms.txt.liquid',
+        include: [
+          'home',
+          'docs-core',
+          'packages',
+          'docs-image',
+          'docs-podcast',
+          'compare',
+          'ai-guide',
+          'faq',
+          'showcase',
+          'license',
+          'about',
+        ],
+      },
       strictLinks: true,
       checkAnchors: true,
       warnDirectLinks: true,

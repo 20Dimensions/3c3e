@@ -10,8 +10,8 @@
     "skip_to_content": "Zum Hauptinhalt springen"
   },
   "nav": {
-    "aria_label": "Hauptnavigation",
-    "mobile_aria_label": "Mobile Navigation",
+    "aria_label": "Hauptmenü",
+    "mobile_aria_label": "Mobiles Menü",
     "home_label": "Startseite",
     "docs": "Dokumentation",
     "packages": "Pakete",
@@ -31,6 +31,8 @@
   "actions": {
     "copy_code": "In die Zwischenablage kopieren",
     "copied": "Kopiert",
+    "copy_failed": "Kopieren fehlgeschlagen",
+    "close": "Schließen",
     "starter": "Beispielprojekt",
     "read_docs": "Zur Dokumentation",
     "view_github": "GitHub",
@@ -46,8 +48,8 @@
     "tab_build": "Build-Ausgabe"
   },
   "docs": {
-    "breadcrumb_label": "Brotkrumennavigation",
-    "sidebar_label": "Dokumentationsnavigation",
+    "breadcrumb_label": "Seitenpfad",
+    "sidebar_label": "Dokumentation",
     "sidebar_toggle": "Doku-Menü",
     "switcher_label": "Paket",
     "sections_label": "Auf dieser Seite",
@@ -86,7 +88,7 @@
     "back_home": "Zur Startseite"
   },
   "footer": {
-    "nav_aria": "Footer-Navigation",
+    "nav_aria": "Footer",
     "legal_aria": "Rechtliches",
     "tagline": "Static Site Generator für die Arbeit mit KI-Agenten.",
     "packages_heading": "Pakete",

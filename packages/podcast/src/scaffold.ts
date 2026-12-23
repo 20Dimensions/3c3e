@@ -41,6 +41,7 @@ export interface EpisodeScaffoldInput {
     duration: number;
     image?: string;
     guestName?: string;
+    // TODO: deprecate show-specific pigeonName alias in v1.0
     pigeonName?: string;
     guestBio?: string;
     draft?: boolean;
@@ -167,8 +168,8 @@ export function renderEpisodeLiquid(input: EpisodeScaffoldInput): string {
     const lines = [
         "---",
         "layout: episode",
-        `identifier: ${input.identifier}`,
-        `slug: ${input.slug}`,
+        `identifier: ${JSON.stringify(input.identifier)}`,
+        `slug: ${JSON.stringify(input.slug)}`,
         "priority: 0.8",
         `title: ${JSON.stringify(input.pageTitle)}`,
         `description: ${JSON.stringify(input.description)}`,
@@ -182,7 +183,7 @@ export function renderEpisodeLiquid(input: EpisodeScaffoldInput): string {
 
     lines.push(
         `  episodeCode: ${JSON.stringify(input.episodeCode)}`,
-        `  episodeType: ${input.episodeType}`,
+        `  episodeType: ${JSON.stringify(input.episodeType)}`,
         `  title: ${JSON.stringify(input.title)}`,
         `  summary: ${JSON.stringify(input.summary)}`,
         `  pubDate: ${JSON.stringify(input.pubDate)}`,
@@ -215,7 +216,7 @@ export function renderEpisodeLiquid(input: EpisodeScaffoldInput): string {
 
     lines.push(
         "---",
-        `<h2>Darum geht's in ${input.episodeCode}</h2>`,
+        `<h2>Darum geht's in ${escapeHtmlText(input.episodeCode)}</h2>`,
         `<p>${escapeHtmlText(input.summary)}</p>`,
         "<ul>",
         input.pigeonName
@@ -260,7 +261,8 @@ export async function runNewEpisodeCli(argv: string[]): Promise<void> {
     const flags = parseCliFlags(argv);
     const pagesDir = typeof flags["pages-dir"] === "string" ? flags["pages-dir"] : "src/liquid/pages/episoden";
     const audioDir = typeof flags["audio-dir"] === "string" ? flags["audio-dir"] : "podcasts";
-    const imagesDir = typeof flags["images-dir"] === "string" ? flags["images-dir"] : "src/images/tauben";
+    const imagesDir = typeof flags["images-dir"] === "string" ? flags["images-dir"] : "src/images/episodes";
+    const showTitle = typeof flags.show === "string" ? flags.show.trim() : "";
     const dryRun = flags["dry-run"] === true;
     const force = flags.force === true;
 
@@ -346,16 +348,13 @@ export async function runNewEpisodeCli(argv: string[]): Promise<void> {
         const guestName =
             typeof flags.guest === "string" ? flags.guest.trim() : await ask("Gast-Name (optional)");
 
-        const pigeonName =
-            typeof flags.pigeon === "string"
-                ? flags.pigeon.trim()
-                : await ask("Tauben-Name (optional)");
+        const pigeonName = typeof flags.pigeon === "string" ? flags.pigeon.trim() : "";
 
         const imageInput =
             typeof flags.image === "string"
                 ? flags.image.trim()
                 : rl
-                  ? await ask("Tauben-Bildpfad (optional)", unusedImages[0] || "")
+                  ? await ask("Episoden-Bildpfad (optional)", unusedImages[0] || "")
                   : "";
         const image = imageInput
             ? imageInput.includes("/")
@@ -416,7 +415,7 @@ export async function runNewEpisodeCli(argv: string[]): Promise<void> {
         const rendered = renderEpisodeLiquid({
             identifier: guid,
             slug: fullSlug,
-            pageTitle: `${normalizedTitle} – Bodybuildertauben`,
+            pageTitle: showTitle ? `${normalizedTitle} – ${showTitle}` : normalizedTitle,
             description: summary,
             guid,
             episodeNumber,
@@ -453,10 +452,8 @@ export async function runNewEpisodeCli(argv: string[]): Promise<void> {
         console.log(`Audio-Metadaten: ${byteLength} Bytes · ${duration} Sek. · ${mimeType}`);
         console.log("\nNächste Schritte:");
         console.log("  1. Shownotes & ggf. Kapitel im Liquid-Template ergänzen");
-        console.log("  2. Audio hochladen: docker compose run --rm web node scripts/upload-r2.mjs");
-        console.log(
-            '  3. Prüfen & bauen: docker compose run --rm web sh -c "npm run build && npm run podcast:validate"'
-        );
+        console.log("  2. Audio auf deinen Hosting-Speicher hochladen");
+        console.log("  3. Prüfen & bauen: npx vite build && npx 3c3e-podcast validate dist/feed.xml");
     } finally {
         rl?.close();
     }

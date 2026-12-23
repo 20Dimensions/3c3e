@@ -2,10 +2,10 @@
   position: sticky;
   top: 0;
   z-index: 40;
+  anchor-name: --site-header;
   background: var(--bg-canvas);
   border-bottom: 1px solid var(--border-subtle);
-  font-family: var(--font-display);
-  font-weight: 550;
+  font-weight: 600;
 
   & a {
     text-decoration: none;
@@ -14,6 +14,13 @@
 
   & a:hover, & a[aria-current] {
     color: var(--accent-ink);
+  }
+
+  & .primary-nav a[aria-current],
+  & .mobile-nav-panel a[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: .35em;
   }
 }
 
@@ -50,7 +57,7 @@
 .primary-nav {
   display: flex;
   gap: clamp(1.3rem, 2.8vw, 2.75rem);
-  font-size: .96rem;
+  font-size: var(--text-base);
 
   & a { padding-block: .6rem; }
 }
@@ -72,7 +79,7 @@
 
 .github-link {
   gap: .38rem;
-  font-size: .94rem;
+  font-size: var(--text-base);
 }
 
 .mobile-nav-btn, .mobile-nav-panel { display: none; }
@@ -89,19 +96,62 @@
     display: grid;
     place-items: center;
 
-    & .icon-close, &[aria-expanded="true"] .icon-menu { display: none; }
-    &[aria-expanded="true"] .icon-close { display: block; }
+    & .icon-close { display: none; }
   }
 
-  .mobile-nav-panel:not([hidden]) {
-    display: block;
-    border-top: 1px solid var(--border-subtle);
+  .site-header:has(#mobile-nav-panel:is(:popover-open, .is-open)) .mobile-nav-btn {
+    & .icon-menu { display: none; }
+    & .icon-close { display: block; }
+  }
+
+  .mobile-nav-panel {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--bg-canvas);
+    color: var(--ink-primary);
+    width: 100%;
+    max-width: none;
+    inset: auto;
+    inset-inline: 0;
+    inset-block-start: 4.25rem;
+    inset-block-start: anchor(--site-header bottom);
+
+    &::backdrop {
+      background: transparent;
+    }
+
+    &:is(:popover-open, .is-open) {
+      display: block;
+    }
 
     & nav {
       display: grid;
       padding-block: .65rem;
     }
-    & a { padding-block: .6rem; }
+
+    & a {
+      padding-block: .6rem;
+    }
+  }
+
+  @supports not selector(:popover-open) {
+    .mobile-nav-panel.is-open {
+      position: fixed;
+      z-index: 39;
+    }
+
+    .mobile-nav-panel:not(.is-open) {
+      display: none;
+    }
+  }
+}
+
+@media (min-width: 900px) {
+  .mobile-nav-panel,
+  .mobile-nav-panel:is(:popover-open, .is-open) {
+    display: none;
   }
 }
 

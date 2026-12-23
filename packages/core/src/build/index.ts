@@ -104,7 +104,7 @@ export async function build(options: {
 
         // 3. Pre-render Validate (Guardrails: slug collisions, hygiene, case clashes)
         log("🛡️  Validating guardrails...");
-        const preWarnings = await validate(config, pagesToRender, i18nData, registry);
+        const preWarnings = await validate(config, pagesToRender, i18nData, registry, allPages);
         const allWarnings: ValidationWarning[] = [...preWarnings];
 
         // 4. Render
@@ -135,6 +135,18 @@ export async function build(options: {
         const htmlWarnings = await validateRenderedHtml(config, pagesToRender);
         allWarnings.push(...htmlWarnings);
 
+        // 6. Site-wide files always use the full set of pages.
+        // Run llms.txt before warning/strictLinks checks so broken page_url refs in llms.template are caught.
+        const llmsBrokenRefs: Array<{ target: string | number; sourceFile?: string }> = [];
+        const llms = await generateLlms(config, allPages, i18nData, registry, options.publicDir, llmsBrokenRefs);
+        for (const ref of llmsBrokenRefs) {
+            allWarnings.push({
+                type: "broken-link",
+                message: `Unresolved page reference '${ref.target}'. No page found with this identifier, slug, or alias.`,
+                file: ref.sourceFile,
+            });
+        }
+
         if (!options.silent) {
             printWarnings(allWarnings);
         }
@@ -152,10 +164,8 @@ export async function build(options: {
             }
         }
 
-        // 6. Site-wide files always use the full set of pages.
         log("🗺️  Generating sitemap...");
         await generateSitemap(config, allPages, log);
-        const llms = await generateLlms(config, allPages, i18nData, registry, options.publicDir);
         if (llms !== undefined) log("✅ llms.txt generated");
 
         log("─".repeat(50));

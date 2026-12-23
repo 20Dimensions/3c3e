@@ -40,7 +40,7 @@ export interface StaticSiteConfig {
     /** Directory containing locale JSON files. Default: 'src/liquid/locales' */
     localesDir?: string;
 
-    /** Output directory for generated HTML files. Default: '.' (project root) */
+    /** Output directory for generated HTML files. Default: 'dist' */
     outputDir?: string;
 
     /** Global variables available in every Liquid template via {{ globals.key }}. Optional. */

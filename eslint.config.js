@@ -7,7 +7,7 @@ export default [
     { ignores: ["**/dist/**", "**/.liquid-dev/**", "**/node_modules/**", "**/coverage/**"] },
     { files: ["**/*.{js,mjs,cjs,ts}"] },
     { languageOptions: { globals: globals.node } },
-    { files: ["apps/website/src/js/**/*.js"], languageOptions: { globals: globals.browser } },
+    { files: ["apps/website/src/ts/**/*.ts"], languageOptions: { globals: globals.browser } },
     pluginJs.configs.recommended,
     ...tseslint.configs.recommended,
     eslintConfigPrettier,

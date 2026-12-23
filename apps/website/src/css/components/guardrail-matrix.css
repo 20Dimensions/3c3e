@@ -14,26 +14,45 @@
   & p { max-width: 53ch; }
 }
 
-.filter-bar:not([hidden]) {
+.filter-bar {
   display: flex;
   flex-wrap: wrap;
   gap: .45rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 .filter-btn {
+  display: inline-flex;
+  align-items: center;
   padding: .4rem 0;
   background: none;
   border: 0;
   border-bottom: 2px solid transparent;
   color: var(--ink-secondary);
-  font: 550 .92rem var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
   cursor: pointer;
 
   &:hover { color: var(--accent-ink); }
 
-  &[aria-pressed="true"] {
+  &:has(input:checked) {
     color: var(--accent-ink);
     border-color: currentColor;
+  }
+
+  &:has(input:focus-visible) {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 2px;
+  }
+}
+
+.guardrails-section {
+  &:has(#guardrail-filter-routing:checked) .guardrail-rule:not([data-category="routing"]),
+  &:has(#guardrail-filter-seo:checked) .guardrail-rule:not([data-category="seo"]),
+  &:has(#guardrail-filter-plugins:checked) .guardrail-rule:not([data-category="plugins"]) {
+    display: none;
   }
 }
 
@@ -58,26 +77,28 @@
     list-style: none;
     cursor: pointer;
     padding-block: 1.1rem;
-    font: 600 1.08rem/1.35 var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    line-height: 1.35;
     letter-spacing: -.02em;
 
     &::-webkit-details-marker { display: none; }
     &:hover { color: var(--accent-ink); }
   }
 
-  & .rule-index { font: .85rem var(--font-mono); color: var(--accent-ink); }
+  & .rule-index { font: var(--text-xs) var(--font-mono); color: var(--accent-ink); }
   &[open] .icon { transform: rotate(180deg); color: var(--accent-ink); }
 }
 
 .rule-description {
   padding: 0 1rem 1.35rem var(--inset);
-  font-size: .95rem;
+  font-size: var(--text-sm);
 
   & code { padding: 0; color: var(--accent-ink); border: none; }
   & p { margin-top: .5rem; }
   & .guardrail-severity {
     color: var(--ink-muted);
-    font: .8rem var(--font-mono);
+    font: var(--text-xs) var(--font-mono);
     margin-left: .5rem;
 
     &.is-fatal { color: var(--danger-ink); }
