@@ -4,11 +4,10 @@
   justify-content: center;
   gap: 0.45rem;
   min-height: 2.8rem;
-  font-family: var(--font-display);
   padding: 0.55rem 1.05rem;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
-  font-size: 0.97rem;
+  font-size: var(--text-base);
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
@@ -48,7 +47,9 @@
   display: inline-flex;
   align-items: center;
   gap: .55rem;
-  font: 600 1rem/1.35 var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.35;
   color: var(--ink-primary);
   text-decoration: none;
   padding-block: .6rem;

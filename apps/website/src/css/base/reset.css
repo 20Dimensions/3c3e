@@ -12,7 +12,7 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 1rem;
+  font-size: var(--text-base);
   line-height: 1.6;
   background-color: var(--bg-canvas);
   color: var(--ink-primary);
@@ -79,7 +79,7 @@ a {
   background: var(--ink-primary);
   color: var(--bg-canvas);
   border-radius: var(--radius-sm);
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   text-decoration: none;
 

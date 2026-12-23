@@ -50,7 +50,7 @@
       "domain": "20dimensions.com",
       "image": "src/images/showcase-20dimensions.png",
       "image_alt": "Desktop view of 20dimensions.com built with 3c3e",
-      "stack": "core + image + spritemap",
+      "stack": "core + image",
       "title": "20Dimensions Studio Site",
       "desc": "The studio site shares templates across German and English and bundles icons in a single SVG file."
     },

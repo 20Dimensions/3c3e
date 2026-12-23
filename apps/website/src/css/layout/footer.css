@@ -19,14 +19,15 @@
     gap: 0.5rem;
     color: var(--ink-primary);
     text-decoration: none;
-    font: 700 1.5rem var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
     letter-spacing: -.07em;
   }
 
   & .footer-tagline {
     margin-top: 0.75rem;
     max-width: 28rem;
-    font-size: 0.925rem;
+    font-size: var(--text-sm);
     color: var(--ink-muted);
   }
 
@@ -47,8 +48,8 @@
     transition: color 140ms ease;
 
     & .footer-made-by {
-      font-size: 0.8125rem;
-      font-weight: 500;
+      font-size: var(--text-xs);
+      font-weight: 400;
       line-height: 1;
     }
 
@@ -77,7 +78,7 @@
 
   & .footer-group {
     & h2 {
-      font-size: 0.875rem;
+      font-size: var(--text-sm);
       font-weight: 600;
       color: var(--ink-primary);
       margin-bottom: 0.75rem;
@@ -95,7 +96,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      font-size: 0.885rem;
+      font-size: var(--text-sm);
       color: var(--ink-muted);
       text-decoration: none;
       transition: color 140ms ease;
@@ -115,7 +116,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem 1.25rem;
-    font-size: 0.825rem;
+    font-size: var(--text-xs);
     color: var(--ink-muted);
 
     & .footer-meta {
@@ -165,7 +166,7 @@
 .lang-switch {
   display: inline-flex;
   align-items: center;
-  font: .83rem var(--font-mono);
+  font: var(--text-xs) var(--font-mono);
   color: var(--border-strong);
 
   & a {
@@ -177,7 +178,9 @@
 
     &[aria-current] {
       color: var(--ink-primary);
-      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: .28em;
     }
   }
 }

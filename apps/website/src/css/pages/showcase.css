@@ -62,9 +62,10 @@
     aspect-ratio: 16 / 10;
     display: grid;
     place-items: center;
+    padding: 1rem;
     background: radial-gradient(var(--border-subtle) 1px, transparent 1.2px) center / 12px 12px;
 
-    & svg { width: 61%; }
+    & .terminal-art { width: min(82%, 19rem); }
   }
 
   & .showcase-card-body {
@@ -82,14 +83,13 @@
   gap: 0.5rem;
   margin-bottom: 0.7rem;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
 }
 
 .showcase-domain {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  font-weight: 600;
   text-decoration: none;
 
   &:hover {
@@ -128,7 +128,7 @@
 
     & .showcase-submit-note {
       margin-top: 0.75rem;
-      font-size: 0.875rem;
+      font-size: var(--text-sm);
       color: var(--ink-muted);
     }
   }

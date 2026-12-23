@@ -5,8 +5,7 @@
   anchor-name: --site-header;
   background: var(--bg-canvas);
   border-bottom: 1px solid var(--border-subtle);
-  font-family: var(--font-display);
-  font-weight: 550;
+  font-weight: 600;
 
   & a {
     text-decoration: none;
@@ -58,7 +57,7 @@
 .primary-nav {
   display: flex;
   gap: clamp(1.3rem, 2.8vw, 2.75rem);
-  font-size: .96rem;
+  font-size: var(--text-base);
 
   & a { padding-block: .6rem; }
 }
@@ -80,7 +79,7 @@
 
 .github-link {
   gap: .38rem;
-  font-size: .94rem;
+  font-size: var(--text-base);
 }
 
 .mobile-nav-btn, .mobile-nav-panel { display: none; }

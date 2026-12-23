@@ -46,7 +46,7 @@
 
   & [hidden] { display: none; }
   & textarea { font: inherit; }
-  & .faq-form-status { font-size: 1rem; }
+  & .faq-form-status { font-size: var(--text-base); }
 }
 
 .license-feedback {

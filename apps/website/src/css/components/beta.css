@@ -14,7 +14,7 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   color: var(--ink-muted);
-  font: .81rem/1.5 var(--font-mono);
+  font: var(--text-sm)/1.5 var(--font-mono);
   cursor: pointer;
 
   & code {
@@ -42,7 +42,7 @@
   align-items: center;
   gap: .25rem .55rem;
   margin-top: .9rem;
-  font-size: .9rem;
+  font-size: var(--text-sm);
   color: var(--ink-muted);
 
   & a { display: inline-flex; gap: .3rem; align-items: center; text-decoration: none; }
@@ -55,7 +55,7 @@
 }
 
 @media (max-width: 580px), (min-width: 900px) and (max-width: 1130px) {
-  .install-copy { font-size: .75rem; min-height: 2.8rem; gap: .4rem; padding-inline: .55rem; }
+  .install-copy { font-size: var(--text-xs); min-height: 2.8rem; gap: .4rem; padding-inline: .55rem; }
 }
 
 @media (max-width: 365px) {

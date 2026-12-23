@@ -50,7 +50,7 @@
       "domain": "20dimensions.com",
       "image": "src/images/showcase-20dimensions.png",
       "image_alt": "Desktop-Ansicht von 20dimensions.com auf Basis von 3c3e",
-      "stack": "core + image + spritemap",
+      "stack": "core + image",
       "title": "20Dimensions Studio-Website",
       "desc": "Die Studiowebsite nutzt gemeinsame Templates für Deutsch und Englisch und bündelt ihre Icons in einer SVG-Datei."
     },

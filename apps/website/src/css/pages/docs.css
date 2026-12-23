@@ -9,7 +9,7 @@
     align-items: center;
     gap: .75rem;
     margin-bottom: 1.15rem;
-    font: .85rem var(--font-mono);
+    font: var(--text-sm) var(--font-mono);
     color: var(--ink-muted);
 
     & svg { width: 2rem; height: auto; color: var(--ink-primary); flex-shrink: 0; }
@@ -24,7 +24,7 @@
     }
 
     @media (max-width: 430px) {
-      font-size: .75rem;
+      font-size: var(--text-xs);
       gap: .5rem;
     }
   }
@@ -37,7 +37,7 @@
 
   & .docs-lead {
     margin-top: 0.75rem;
-    font-size: 1.05rem;
+    font-size: var(--text-lg);
     color: var(--ink-secondary);
   }
 }
@@ -84,7 +84,7 @@
 .docs-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.885rem;
+  font-size: var(--text-sm);
   text-align: left;
 
   & th,
@@ -123,8 +123,7 @@
 
   & .guide-step-num {
     font-family: var(--font-mono);
-    font-size: 0.85rem;
-    font-weight: 600;
+    font-size: var(--text-sm);
     font-variant-numeric: tabular-nums;
     color: var(--accent-ink);
     padding-top: 0.15rem;
